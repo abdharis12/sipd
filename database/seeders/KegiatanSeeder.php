@@ -1,0 +1,42 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+class KegiatanSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        //data pertama
+        DB::table('kegiatans')->insert([
+            'kode_rek' => '23.456.7810',
+            'nama_kegiatan' => 'Pengembangan aplikasi berbasis web',
+            'pegawai_nama' => 'Anggun Purwaningsih',
+            'pegawai_jab_nama_jabatan' => 'Staf Kasubbid I',
+            'ben_pegawai_nama' => 'Abdul Haris',
+            'ben_pegawai_jab_nama_jabatan' => 'Bendahara',
+            'jumlah' => '20000000',
+            'ket' => 'tidak ada keterangan'
+        ]);
+
+        //data kedua
+        DB::table('kegiatans')->insert([
+            'kode_rek' => '5.210.525.559.65.58',
+            'nama_kegiatan' => 'Sosialisasi PPh dan Pajak Daerah',
+            'pegawai_nama' => 'Nadia Purnamasari',
+            'pegawai_jab_nama_jabatan' => 'Kasubbid I',
+            'ben_pegawai_nama' => 'Abdul Haris',
+            'ben_pegawai_jab_nama_jabatan' => 'Bendahara',
+            'jumlah' => '50000000',
+            'ket' => 'tidak ada keterangan'
+        ]);
+    }
+}

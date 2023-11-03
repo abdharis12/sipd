@@ -1,0 +1,60 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SppdController;
+use App\Http\Controllers\DasarController;
+use App\Http\Controllers\JabatanController;
+use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\GolonganController;
+use App\Http\Controllers\KegiatanController;
+use App\Http\Controllers\PengikutController;
+use App\Http\Controllers\CetaksppdController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DasarHukumController;
+use App\Http\Controllers\LaporanController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::middleware(['auth'])->group(function(){
+
+    // Route Master Kepegawaian
+    Route::get('/', [DashboardController::class, 'index']);
+    Route::resource('/golongan', GolonganController::class);
+    Route::resource('/jabatan', JabatanController::class);
+    Route::resource('/pegawai', PegawaiController::class);
+
+    // Route SPPD
+    Route::resource('/kegiatan', KegiatanController::class);
+    Route::resource('/sppd', SppdController::class);
+
+    // Route Dasar yg terintegrasi dengan Route SPPD
+    Route::resource('/sppd.dasar', DasarController::class);
+
+    // Route Pengikut yg terintegrasi dengan Route SPPD
+    Route::resource('/sppd.pengikut', PengikutController::class);
+
+    // Route Dasar Hukum
+    Route::resource('/dasar_hukum', DasarHukumController::class);
+
+    // Route Cetak SPPD
+    Route::resource('/cetak_sppd', CetaksppdController::class)->only(['index']);
+    Route::get('/cetak_spt/{id}', [CetaksppdController::class, 'cetak_spt'])->name('cetak_spt');
+    Route::get('/cetak_sppd/{id}', [CetaksppdController::class, 'cetak_sppd'])->name('cetak_sppd');
+    Route::get('/cetak_lampiran/{id}', [CetaksppdController::class, 'cetak_lampiran'])->name('cetak_lampiran');
+
+    // Route Laporan SPPD
+    Route::get('/laporan', [LaporanController::class, 'laporan'])->name('laporan');
+});
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

@@ -1,0 +1,152 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Sppd;
+use App\Models\Dasar;
+use App\Models\Pegawai;
+use App\Models\Kegiatan;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
+class SppdController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //menampilkan data
+        return view('layouts.sppd', [
+            'sppds' => Sppd::all(),
+            'var_pegawai' => Pegawai::all(),
+            'var_kegiatan' => Kegiatan::all(),
+            'tittle' => 'Surat Perintah Perjalanan Dinas'
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //menambahkan data ke dalam tabel
+        return view('layouts.sppd.create', [
+            'var_pegawai' => Pegawai::all(),
+            'var_kegiatan' => Kegiatan::all(),
+            'tittle' => 'Tambah Data SPPD'
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //inisialisasi sebelum menambahkan data ke tabel
+        $validatedData = $request->validate([
+            'no_sppd' => 'required|unique:sppds',
+            'memerintah_pegawai_nama' => 'required',
+            'diperintah_pegawai_nama' => 'required',
+            'tingkat_perjalanan_dinas' => 'required',
+            'maksud' => 'required|max:255',
+            'tempat_berangkat' => 'required',
+            'tempat_tujuan' => 'required',
+            'lama_perjalanan' => 'required',
+            'kendaraan' => 'required',
+            'tgl_berangkat' => 'required|date',
+            'tgl_kembali' => 'required',
+            'kegiatan_kode_rek' => 'required',
+            'tgl_surat' => 'required',
+            'ket' => 'required'
+        ]);
+
+        // memasukan data ke dalam tabel
+        Sppd::create($validatedData);
+        return back()->with('success', 'Data SPPD berhasil ditambahkan!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //redirect data ke 404 jika function tidak kita gunakan
+        abort (404);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Sppd  $sppd)
+    {
+         //memasukan data kedalam form edit
+         return view('layouts.sppd.edit', [
+            'var_sppd' => $sppd,
+            'data_sppd' => Sppd::all(),
+            'var_pegawai' => Pegawai::all(),
+            'var_kegiatan' => Kegiatan::all(),
+            'tittle' => 'Edit Data SPPD'
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //inisialisasi sebelum menambahkan data ke tabel
+        $validatedData = $request->validate([
+            'no_sppd' => 'required|max:255',
+            'memerintah_pegawai_nama' => 'required',
+            'diperintah_pegawai_nama' => 'required',
+            'tingkat_perjalanan_dinas' => 'required',
+            'maksud' => 'required|max:255',
+            'tempat_berangkat' => 'required',
+            'tempat_tujuan' => 'required',
+            'lama_perjalanan' => 'required',
+            'kendaraan' => 'required',
+            'tgl_berangkat' => 'required',
+            'tgl_kembali' => 'required',
+            'kegiatan_kode_rek' => 'required',
+            'tgl_surat' => 'required',
+            'ket' => 'required'
+        ]);
+
+        // memasukan data ke dalam tabel
+        Sppd::where('id', $id)->update($validatedData);
+        return to_route('sppd.index')->with('success', 'Data SPPD berhasil diupdate!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //menghapus data SPPS
+        $request = Sppd::destroy($id);
+        return back()->with('success', 'Data SPPD berhasil dihapus!');
+    }
+
+}

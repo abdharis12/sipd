@@ -1,0 +1,117 @@
+<aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color: #33658A">
+
+    <!-- Brand Logo -->
+    <a href="#" class="brand-link">
+      <img src="{{ asset ('/img/me.png') }}" alt="Bapenda ME" class="brand-image">
+      <span class="brand-text font-weight-light p-nav">E-SPPD ME</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional) -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          <img src="{{ asset ('/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image">
+        </div>
+        <div class="info">
+          <a href="/profile" class="d-block">{{ auth()->user()->name }}</a>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item menu-open">
+            <a href="/" class="nav-link {{ ($tittle === "Dashboard") ? 'active' : '' }}">
+              <i class="bi bi-speedometer mr-3"></i>
+              <p class="p-nav">
+                DASHBOARD
+              </p>
+            </a>
+          </li>
+
+
+        <!-- Kepegaiwaian -->
+        {{-- @can('admin') --}}
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="bi bi-people-fill mr-3"></i>
+                <p class="p-nav">
+                  KEPEGAWAIAN
+                  <i class="fas fa-angle-left right"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="{{ route('golongan.index') }}" class="nav-link {{ Request::is('golongan*') ? 'active' : '' }}"><i class="nav-icon bi bi-sort-alpha-up pl-4"></i><p class="pl-4 p-subnav">Golongan</p></a></li>
+                <li class="nav-item"><a href="{{ route('jabatan.index') }}" class="nav-link {{ Request::is('jabatan*') ? 'active' : '' }}"><i class="nav-icon bi bi-sort-up pl-4"></i><p class="pl-4 p-subnav">Jabatan</p></a></li>
+                <li class="nav-item"><a href="{{ route('pegawai.index') }}" class="nav-link {{ Request::is('pegawai*') ? 'active' : '' }}"><i class="nav-icon bi bi-person-plus-fill pl-4"></i><p class="pl-4 p-subnav">Data Pegawai</p></a></li>
+                {{-- <li class="nav-item"><a href="/kategori-surat" class="nav-link {{ Request::is('kategori-surat*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-exclamation-fill pl-4"></i><p class="pl-4 p-subnav">Kategori Surat</p></a></li>
+                <li class="nav-item"><a href="/pengirim-surat" class="nav-link {{ Request::is('pengirim-surat*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-check-fill pl-4"></i><p class="pl-4 p-subnav">Pengirim Surat</p></a></li>
+                <li class="nav-item"><a href="/tujuan-surat" class="nav-link {{ Request::is('tujuan-surat*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-plus-fill pl-4"></i><p class="pl-4 p-subnav">Tujuan Surat</p></a></li> --}}
+            </ul>
+        </li>
+        {{-- @endcan --}}
+        <!-- /.Kepegawaian -->
+
+        <!-- Agenda -->
+        {{-- <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-copy"></i>
+            <p>
+              Pengagenda
+              <i class="bi bi-file-earmark-plus"></i>
+            </p>
+          </a> --}}
+
+          {{-- <ul class="nav nav-treeview">
+              <li class="nav-item"><a href="{{ route('kegiatan.index') }}" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-table pl-4"></i><p class="pl-4"> Master Kegiatan </p></a></li>
+              <li class="nav-item"><a href="/add_sppd" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-window-plus pl-4"></i><p class="pl-4"> Input SPPD </p></a></li>
+              <li class="nav-item"><a href="/print_sppd" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-printer-fill pl-4"></i><p class="pl-4"> Cetak SPPD </p></a></li>
+              <li class="nav-item"><a href="/report_sppd" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-file-earmark-text-fill pl-4"></i><p class="pl-4"> Laporan SPPD </p></a></li>
+          </ul> --}}
+        </li>
+        <!-- /.Agenda -->
+
+        <!-- Laporan Surat -->
+        {{-- <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-stack pl-1"></i>
+                <p class="pl-1">
+                Arsip Surat
+                <i class="fas fa-angle-left right"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="/add" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-fill pl-4"></i><p class="pl-4">Surat Masuk</p></a></li>
+                <li class="nav-item"><a href="/calender" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-open-fill pl-4"></i><p class="pl-4">Surat Keluar</p></a></li>
+            </ul>
+        </li> --}}
+        <!-- /.Laporan Surat -->
+
+        <!-- SPPD -->
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <i class="bi bi-folder-fill mr-3"></i>
+              <p class="p-nav">
+                SPPD
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+
+            <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="{{ route('kegiatan.index') }}" class="nav-link {{ Request::is('kegiatan*') ? 'active' : '' }}"><i class="nav-icon bi bi-table pl-4"></i><p class="pl-4 p-subnav"> Master Kegiatan </p></a></li>
+                <li class="nav-item"><a href="{{ route('dasar_hukum.index') }}" class="nav-link {{ Request::is('dasar_hukum*') ? 'active' : '' }}"><i class="nav-icon bi bi-card-checklist pl-4"></i><p class="pl-4 p-subnav"> Dasar Hukum </p></a></li>
+                <li class="nav-item"><a href="{{ route('sppd.index') }}" class="nav-link {{ Request::is('sppd*') ? 'active' : '' }}"><i class="nav-icon bi bi-window-plus pl-4"></i><p class="pl-4 p-subnav"> Input SPPD </p></a></li>
+                <li class="nav-item"><a href="{{ route('cetak_sppd.index') }}" class="nav-link {{ Request::is('cetak_sppd*') ? 'active' : '' }}"><i class="nav-icon bi bi-printer-fill pl-4"></i><p class="pl-4 p-subnav"> Cetak SPPD </p></a></li>
+                <li class="nav-item"><a href="{{ route('laporan') }}" class="nav-link {{ Request::is('laporan*') ? 'active' : '' }}"><i class="nav-icon bi bi-file-earmark-text-fill pl-4"></i><p class="pl-4 p-subnav"> Laporan SPPD </p></a></li>
+            </ul>
+          </li>
+         <!-- /.SPPD -->
+
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>

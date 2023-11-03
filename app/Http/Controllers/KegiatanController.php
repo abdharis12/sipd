@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Pegawai;
+use App\Models\Kegiatan;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+
+class KegiatanController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //menampilkan data kegiatan
+        return view ('layouts.kegiatan', [
+            'kegiatan' => Kegiatan::all(),
+            'var_pegawai' => Pegawai::all(),
+            'tittle' => 'Data Kegiatan'
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //menambahkan data kegiatan
+        return view ('layouts.kegiatan.create', [
+            'kegiatan' => Kegiatan::all(),
+            'var_pegawai' => Pegawai::all(),
+            'tittle' => 'Tambah Data Kegiatan'
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //memasukan data kedalam tabel kegiatan
+        $validatedData = $request->validate([
+            'kode_rek' => 'required|max:30|unique:kegiatans',
+            'nama_kegiatan' => 'required|max:255|unique:kegiatans',
+            'pegawai_nama' => 'required',
+            'pegawai_jab_nama_jabatan' => 'required',
+            'ben_pegawai_nama' => 'required',
+            'ben_pegawai_jab_nama_jabatan' => 'required',
+            'jumlah' => '',
+            'ket' => 'required'
+        ]);
+        // limit keterangan
+        // $validatedData['ket'] = Str::limit(strip_tags($request->ket), 10);
+
+        // memasukan data ke dalam tabel
+        Kegiatan::create($validatedData);
+        return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil ditambahkan!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Kegiatan  $kegiatan
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Kegiatan $kegiatan)
+    {
+         //redirect data ke 404 jika function tidak kita gunakan
+         abort (404);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Kegiatan  $kegiatan
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Kegiatan $kegiatan)
+    {
+        //edit data
+        return view('layouts.kegiatan.edit', [
+            'dataKegiatan' => $kegiatan,
+            'kegiatan' => Kegiatan::all(),
+            'pegawais' => Pegawai::all(),
+            'tittle' => 'Edit Data Kegiatan'
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //masukan data ke dalam database
+        $validatedData = $request->validate([
+            'kode_rek' => 'required|max:30',
+            'nama_kegiatan' => 'required|max:255',
+            'pegawai_nama' => 'required',
+            'pegawai_jab_nama_jabatan' => 'required',
+            'jumlah' => '',
+            'ket' => 'required'
+        ]);
+
+        Kegiatan::where('id', $id)
+        ->update($validatedData);
+
+        return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil diupdate!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Request $request, $id)
+    {
+        //hapus data
+        $request = Kegiatan::destroy($id);
+        return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil dihapus!');
+    }
+}

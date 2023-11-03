@@ -1,0 +1,236 @@
+{{-- Modal Boostrap --}}
+<div class="modal fade" id="modal-sppd" style="display: none;" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header c-header">
+          <h4 class="modal-title">Tambah Data Surat Perjalanan Dinas</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">×</span>
+          </button>
+      </div>
+        <div class="modal-body">
+
+          <form action="{{ route('sppd.store') }}" method="post">
+            @csrf
+          <div class="card-body">
+
+              <div class="form-group">
+                <label for="no_sppd">Nomor SPPD *</label>
+                <input type="text" id="no_sppd" name="no_sppd" class="form-control @error('no_sppd') is-invalid @enderror" value="{{ old ('no_sppd') }}" autofocus>
+                @error('no_sppd')
+                  <div class="invalid-feedback">
+                    {{ $message }}
+                  </div>
+                @enderror
+              </div>
+
+              <div class="form-group">
+                  <label for="memerintah_pegawai_nama">Pejabat Pemberi Perintah *</label>
+                  <select id="memerintah_pegawai_nama" name="memerintah_pegawai_nama" class="form-control @error('memerintah_pegawai_nama') is-invalid @enderror">
+                        <option value="">-- Pilih Salah Satu --</option>
+                        @foreach ($var_pegawai as $item)
+                              <option value="{{ $item->jab_nama_jabatan}}" {{ old('memerintah_pegawai_nama') == $item->jab_nama_jabatan ? 'selected' : null }}>
+                                  {{ $item->nama }} - ({{ $item->jab_nama_jabatan}})
+                              </option>
+                        @endforeach
+                  </select>
+                      @error('memerintah_pegawai_nama')
+                      <div class="invalid-feedback">
+                          {{ $message }}
+                      </div>
+                      @enderror
+              </div>
+
+              <div class="form-group">
+                <label for="diperintah_pegawai_nama">Pegawai yang Perintah *</label>
+                <select id="diperintah_pegawai_nama" name="diperintah_pegawai_nama" class="form-control @error('diperintah_pegawai_nama') is-invalid @enderror">
+                      <option value="">-- Pilih Salah Satu --</option>
+                      @foreach ($var_pegawai as $item)
+                            <option value="{{ $item->nama }}" {{ old('diperintah_pegawai_nama') == $item->nama ? 'selected' : null }}>
+                                {{ $item->nama }} - ({{ $item->jab_nama_jabatan}})
+                            </option>
+                      @endforeach
+                </select>
+                    @error('diperintah_pegawai_nama')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+            </div>
+
+              <div class="form-group">
+                  <label for="tingkat_perjalanan_dinas">Tingkat Perjalanan Dinas *</label>
+                  <select id="tingkat_perjalanan_dinas" name="tingkat_perjalanan_dinas" class="form-control @error('tingkat_perjalanan_dinas') is-invalid @enderror" value="{{ old ('tingkat_perjalanan_dinas') }}">
+                    <option value="">-- Pilih Salah Satu --</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                  </select>
+                  @error('tingkat_perjalanan_dinas')
+                  <div class="invalid-feedback">
+                    {{ $message }}
+                  </div>
+                  @enderror
+              </div>
+
+              <div class="form-group">
+                <label for="maksud">Maksud *</label>
+                <textarea id="maksud" name="maksud" class="form-control @error('maksud') is-invalid @enderror" >{{ old ('maksud') }}</textarea>
+                @error('maksud')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+
+              <div class="row justify-content-start">
+              <div class="form-group col-md-6">
+                <label for="tempat_berangkat">Tempat Berangkat *</label>
+                <select id="tempat_berangkat" name="tempat_berangkat" class="form-control @error('tempat_berangkat') is-invalid @enderror" value="{{ old ('tempat_berangkat') }}">
+                  <option value="">-- Pilih Salah Satu --</option>
+                  <option>Muara Enim</option>
+                </select>
+                @error('tempat_berangkat')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="tempat_tujuan">Tempat Tujuan *</label>
+                <input type="text" id="tempat_tujuan" name="tempat_tujuan" class="form-control @error('tempat_tujuan') is-invalid @enderror" value="{{ old ('tempat_tujuan') }}">
+                @error('tempat_tujuan')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+              </div>
+
+              <div class="row justify-content-start">
+              <div class="form-group col-md-6">
+                <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
+                <select id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan') }}">
+                  <option value="">-- Pilih Salah Satu --</option>
+                  <option>1 (Satu) Hari</option>
+                  <option>2 (Dua) Hari</option>
+                  <option>3 (Tiga) Hari</option>
+                  <option>4 (Empat) Hari</option>
+                  <option>5 (Lima) Hari</option>
+                </select>
+                @error('lama_perjalanan')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="kendaraan">Kendaraan *</label>
+                <select id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan') }}">
+                  <option value="">-- Pilih Salah Satu --</option>
+                  <option>BG 21 DZ</option>
+                  <option>BG 211 DZ</option>
+                  <option>BG 212 DZ</option>
+                  <option>BG 213 DZ</option>
+                  <option>BG 214 DZ</option>
+                  <option>BG 215 DZ</option>
+                </select>
+                @error('kendaraan')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+              </div>
+
+              <div class="row justify-content-start">
+              <div class="form-group col-md-6">
+                <label for="tgl_berangkat">Tanggal Berangkat *</label>
+                <div class="input-group date" id="tgl_berangkat" data-target-input="nearest">
+                  <input type="teks" id="tgl_berangkat" name="tgl_berangkat"  class="form-control datetimepicker-input @error('tgl_berangkat') is-invalid @enderror" data-target="#tgl_berangkat" value="{{ old ('tgl_berangkat') }}">
+                  <div class="input-group-append" data-target="#tgl_berangkat" data-toggle="datetimepicker">
+                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                  </div>
+                </div>
+                @error('tgl_berangkat')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="tgl_kembali">Tanggal Kembali *</label>
+                <div class="input-group date" id="tgl_kembali" data-target-input="nearest">
+                  <input type="teks" id="input_tgl_kembali" name="tgl_kembali"  class="form-control datetimepicker-input @error('tgl_kembali') is-invalid @enderror" data-target="#tgl_kembali" value="{{ old ('tgl_kembali') }}">
+                  <div class="input-group-append" data-target="#tgl_kembali" data-toggle="datetimepicker">
+                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                  </div>
+                </div>
+                @error('tgl_kembali')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+              </div>
+
+              <div class="row justify-content-start">
+              <div class="form-group col-md-6">
+                <label for="kegiatan_kode_rek">Kode Rekening *</label>
+                <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
+                      <option value="">-- Pilih Salah Satu --</option>
+                      @foreach ($var_kegiatan as $item)
+                            <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
+                                {{ $item->kode_rek }}
+                            </option>
+                      @endforeach
+                </select>
+                    @error('kegiatan_kode_rek')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+              </div>
+
+              <div class="form-group col-md-6">
+                  <label for="tgl_surat">Tanggal Surat *</label>
+
+                  <div class="input-group date" id="tgl_surat" data-target-input="nearest">
+                    <input type="teks" id="tgl_surat" name="tgl_surat"  class="form-control datetimepicker-input @error('tgl_surat') is-invalid @enderror" data-target="#tgl_surat" value="{{ old ('tgl_surat') }}">
+                    <div class="input-group-append" data-target="#tgl_surat" data-toggle="datetimepicker">
+                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                  </div>
+                  @error('tgl_surat')
+                  <div class="invalid-feedback">
+                    {{ $message }}
+                  </div>
+                  @enderror
+              </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ket">Keterangan *</label>
+                <input type="text" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket') }}">
+                @error('ket')
+                <div class="invalid-feedback">
+                  {{ $message }}
+                </div>
+                @enderror
+              </div>
+
+            </div><!-- /.card-body -->
+              <div class="form-group modal-footer justify-content-between">
+                <a href="{{ route('sppd.index') }}" class="btn btn-secondary">Kembali</a>
+                <input type="submit" value="Tambah Data" class="btn btn-primary">
+              </div>
+          </form>
+      </div><!-- /.modal-body -->
+    </div> <!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal-fade -->
+<!-- Development with love by Abdul Haris -->
