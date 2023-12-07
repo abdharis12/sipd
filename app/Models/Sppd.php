@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
+
 use App\Models\Dasar;
 use App\Models\Pegawai;
 use App\Models\Kegiatan;
@@ -10,6 +10,7 @@ use App\Models\Pengikut;
 use App\Models\Cetaksppd;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\hasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 
@@ -28,7 +29,7 @@ class Sppd extends Model
 
     public function kegiatan()
     {
-        return $this->hasOne(Kegiatan::class, 'kegiatan_kode_rek');
+        return $this->belongsTo(Kegiatan::class, 'kegiatan_kode_rek', 'kode_rek');
     }
 
     public function dasar(): HasMany

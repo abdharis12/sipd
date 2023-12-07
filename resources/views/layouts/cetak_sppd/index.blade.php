@@ -60,7 +60,7 @@
                         <td>
                             <a href="{{ route('cetak_spt', $sppd->id) }}" class="btn btn-xs btn-success mb-1">Cetak SPT</a><br>
                             <a href="{{ route('cetak_sppd', $sppd->id) }}" class="btn btn-xs btn-warning mb-1 text-dark">Cetak SPPD</a>
-                            <a href="{{ route('cetak_lampiran', $sppd->id) }}" class="btn btn-xs btn-danger mb-1 nav-link">Cetak Lampiran</a>
+                            <a href="{{ route('cetak_lampiran', $sppd->id) }}" class="btn btn-xs btn-danger mb-1">Cetak Lampiran</a>
                         </td>
                       </tr>
                     @endforeach

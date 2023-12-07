@@ -18,7 +18,7 @@ class CetaksppdController extends Controller
         // menampilkan semua data
         return view('layouts.cetak_sppd.index', [
             'tittle' => 'Cetak Surat Perintah Perjalanan Dinas',
-            'sppds' => Sppd::all()
+            'sppds' => Sppd::get()
             ]);
     }
 

@@ -21,11 +21,11 @@
         </div>
         <div class="col-sm-6">
           <button class="btn btn-info float-right mr-2" onclick="printData()">
-            <i class="bi bi-printer-fill pr-2"></i> 
+            <i class="bi bi-printer-fill pr-2"></i>
             Cetak - Simpan SPT
           </button>
           <a href="{{ route('cetak_sppd.index') }}" type="button" class="btn btn-outline-primary float-right mr-2">
-            <i class="bi bi-arrow-left-circle pr-2"></i> 
+            <i class="bi bi-arrow-left-circle pr-2"></i>
             Kembali
           </a>
         </div>
@@ -89,53 +89,10 @@
                                 </td>
                             </tr>
                           </table>
-                        @endforeach                      
+                        @endforeach
                     </td>
                   </tr>
                 </table>
-
-                {{-- <table class="table table-borderless">
-                  <tr>
-                    <td style="width: 9%">Dasar</td>
-                    <td style="width: 1%">:</td>
-                    <td style="width: 90%">
-                      @php
-                        $isEmpty = true; // Inisialisasi variabel untuk mengecek data dasar kosong
-                      @endphp
-                      @foreach ($sppds->dasar as $item)
-                        <table class="table no-gap-table">
-                          <tr>
-                            <td style="width: 1%">
-                              {{ $loop->iteration }}. <br>
-                            </td>
-                            <td style="width: 99%">
-                              {{ $item->dasar }}<br>
-                            </td>
-                          </tr>
-                        </table>
-                        @php
-                          if (!empty(trim($item->dasar))) {
-                            $isEmpty = false; // Ubah variabel jika ada data dasar yang tidak kosong
-                          }
-                        @endphp
-                      @endforeach
-                
-                      @if ($isEmpty)
-                        <script>
-                          document.addEventListener("DOMContentLoaded", function() {
-                            Swal.fire({
-                              icon: 'warning', // Ubah ikon menjadi 'warning'
-                              title: 'Peringatan!', // Ubah judul menjadi 'Peringatan!'
-                              text: 'Dasar SPT tidak boleh kosong.'
-                            }).then(function() {
-                                window.location.href = '/sppd'; // Pengalihan ke halaman setelah alert ditutup
-                              });
-                          });
-                        </script>
-                      @endif
-                    </td>
-                  </tr>
-                </table> --}}
 
                 <table class="table table-borderless">
                   <tr>
@@ -154,13 +111,13 @@
                           Pangkat/Gol <br>
                           Jabatan
                         </td>
-                     
+
                         <td style="width: 1%">
                           : <br>
                           : <br>
                           :
                         </td>
-                     
+
                         <td style="width: 90%">
                           {{ $sppds->diperintah_pegawai_nama }}<br>
                           {{ $pegawais->pangkat_gol }} <br>
@@ -214,14 +171,14 @@
                       <table class="table no-gap-table">
                         <tr>
                           <td style="width: 13%">
-                              Nama <br> 
-                              NIP <br> 
+                              Nama <br>
+                              NIP <br>
                               Jabatan
                           </td>
                           <td style="width: 1%">
                               : <br>
                               : <br>
-                              :  
+                              :
                           </td>
                           <td style="width: 85%">
                               {{ $item->nama_pengikut }} <br>
@@ -233,7 +190,7 @@
                       @endforeach
                     </td>
                   </tr>
-                </table>  
+                </table>
 
                 <table class="table table-borderless">
                   <tr>
@@ -266,7 +223,7 @@
                     </td>
                   </tr>
                 </table>
-  
+
             </div>
             <!-- /.card-body -->
           </div>

@@ -50,6 +50,7 @@
                       <th>Nama PPTK *</th>
                       <th>Bendahara *</th>
                       <th>Jumlah Anggaran *</th>
+                      <th>Sisa Anggaran *</th>
                       <th>Action</th>
                     </tr>
                 </thead>
@@ -62,6 +63,13 @@
                         <td>{{ $item->pegawai_nama  }}<br><span class="badge rounded-pill text-dark bg-success px-2 py-1">{{ $item->pegawai_jab_nama_jabatan }}</span></td>
                         <td>{{ $item->ben_pegawai_nama }}<br><span class="badge rounded-pill text-dark bg-success px-2 py-1">{{ $item->ben_pegawai_jab_nama_jabatan }}</span></td>
                         <td>{{ Str::rupiah($item->jumlah) }}</td>
+                        <td>
+                            @if ($item->sppds->isNotEmpty())
+                                {{ Str::rupiah($item->jumlah - $item->sppds->sum('kegiatan_nilai')) }}
+                            @else
+                                Anggaran Full
+                            @endif
+                        </td>
                         <td>
                             <a class="btn btn-info btn-sm mb-1" href="{{ route('kegiatan.edit', $item->id) }}">
                               <i class="fas fa-pencil-alt">

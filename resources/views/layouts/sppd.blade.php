@@ -47,6 +47,7 @@
                       <th>Tgl Berangkat *</th>
                       <th>Tempat Kegiatan *</th>
                       <th>Kode Rekening *</th>
+                      <th>Nilai Anggaran *</th>
                       <th>Data *</th>
                       <th>Action</th>
                     </tr>
@@ -60,6 +61,7 @@
                         <td>{{ $sppd->tgl_berangkat->translatedFormat('d F Y') }}</td>
                         <td>{{ $sppd->tempat_tujuan }}</td>
                         <td>{{ $sppd->kegiatan_kode_rek }}</td>
+                        <td>{{ Str::rupiah($sppd->kegiatan_nilai) }}</td>
 
                         <td>
                             <a href="{{ route('sppd.dasar.index', $sppd) }}" class="btn btn-xs btn-success mb-1">Dasar</a><br>

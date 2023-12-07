@@ -85,133 +85,144 @@
               </div>
 
               <div class="row justify-content-start">
-              <div class="form-group col-md-6">
-                <label for="tempat_berangkat">Tempat Berangkat *</label>
-                <select id="tempat_berangkat" name="tempat_berangkat" class="form-control @error('tempat_berangkat') is-invalid @enderror" value="{{ old ('tempat_berangkat') }}">
-                  <option value="">-- Pilih Salah Satu --</option>
-                  <option>Muara Enim</option>
-                </select>
-                @error('tempat_berangkat')
-                <div class="invalid-feedback">
-                  {{ $message }}
+                <div class="form-group col-md-6">
+                    <label for="tempat_berangkat">Tempat Berangkat *</label>
+                    <select id="tempat_berangkat" name="tempat_berangkat" class="form-control @error('tempat_berangkat') is-invalid @enderror" value="{{ old ('tempat_berangkat') }}">
+                    <option value="">-- Pilih Salah Satu --</option>
+                    <option>Muara Enim</option>
+                    </select>
+                    @error('tempat_berangkat')
+                    <div class="invalid-feedback">
+                    {{ $message }}
+                    </div>
+                    @enderror
                 </div>
-                @enderror
-              </div>
 
-              <div class="form-group col-md-6">
-                <label for="tempat_tujuan">Tempat Tujuan *</label>
-                <input type="text" id="tempat_tujuan" name="tempat_tujuan" class="form-control @error('tempat_tujuan') is-invalid @enderror" value="{{ old ('tempat_tujuan') }}">
-                @error('tempat_tujuan')
-                <div class="invalid-feedback">
-                  {{ $message }}
+                <div class="form-group col-md-6">
+                    <label for="tempat_tujuan">Tempat Tujuan *</label>
+                    <input type="text" id="tempat_tujuan" name="tempat_tujuan" class="form-control @error('tempat_tujuan') is-invalid @enderror" value="{{ old ('tempat_tujuan') }}">
+                    @error('tempat_tujuan')
+                    <div class="invalid-feedback">
+                    {{ $message }}
+                    </div>
+                    @enderror
                 </div>
-                @enderror
-              </div>
-              </div>
-
-              <div class="row justify-content-start">
-              <div class="form-group col-md-6">
-                <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
-                <select id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan') }}">
-                  <option value="">-- Pilih Salah Satu --</option>
-                  <option>1 (Satu) Hari</option>
-                  <option>2 (Dua) Hari</option>
-                  <option>3 (Tiga) Hari</option>
-                  <option>4 (Empat) Hari</option>
-                  <option>5 (Lima) Hari</option>
-                </select>
-                @error('lama_perjalanan')
-                <div class="invalid-feedback">
-                  {{ $message }}
-                </div>
-                @enderror
-              </div>
-
-              <div class="form-group col-md-6">
-                <label for="kendaraan">Kendaraan *</label>
-                <select id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan') }}">
-                  <option value="">-- Pilih Salah Satu --</option>
-                  <option>BG 21 DZ</option>
-                  <option>BG 211 DZ</option>
-                  <option>BG 212 DZ</option>
-                  <option>BG 213 DZ</option>
-                  <option>BG 214 DZ</option>
-                  <option>BG 215 DZ</option>
-                </select>
-                @error('kendaraan')
-                <div class="invalid-feedback">
-                  {{ $message }}
-                </div>
-                @enderror
-              </div>
               </div>
 
               <div class="row justify-content-start">
-              <div class="form-group col-md-6">
-                <label for="tgl_berangkat">Tanggal Berangkat *</label>
-                <div class="input-group date" id="tgl_berangkat" data-target-input="nearest">
-                  <input type="teks" id="tgl_berangkat" name="tgl_berangkat"  class="form-control datetimepicker-input @error('tgl_berangkat') is-invalid @enderror" data-target="#tgl_berangkat" value="{{ old ('tgl_berangkat') }}">
-                  <div class="input-group-append" data-target="#tgl_berangkat" data-toggle="datetimepicker">
-                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                  </div>
+                <div class="form-group col-md-6">
+                    <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
+                    <select id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan') }}">
+                    <option value="">-- Pilih Salah Satu --</option>
+                    <option>1 (Satu) Hari</option>
+                    <option>2 (Dua) Hari</option>
+                    <option>3 (Tiga) Hari</option>
+                    <option>4 (Empat) Hari</option>
+                    <option>5 (Lima) Hari</option>
+                    </select>
+                    @error('lama_perjalanan')
+                    <div class="invalid-feedback">
+                    {{ $message }}
+                    </div>
+                    @enderror
                 </div>
-                @error('tgl_berangkat')
-                <div class="invalid-feedback">
-                  {{ $message }}
-                </div>
-                @enderror
-              </div>
 
-              <div class="form-group col-md-6">
-                <label for="tgl_kembali">Tanggal Kembali *</label>
-                <div class="input-group date" id="tgl_kembali" data-target-input="nearest">
-                  <input type="teks" id="input_tgl_kembali" name="tgl_kembali"  class="form-control datetimepicker-input @error('tgl_kembali') is-invalid @enderror" data-target="#tgl_kembali" value="{{ old ('tgl_kembali') }}">
-                  <div class="input-group-append" data-target="#tgl_kembali" data-toggle="datetimepicker">
-                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                  </div>
+                <div class="form-group col-md-6">
+                    <label for="kendaraan">Kendaraan *</label>
+                    <select id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan') }}">
+                    <option value="">-- Pilih Salah Satu --</option>
+                    <option>BG 21 DZ</option>
+                    <option>BG 211 DZ</option>
+                    <option>BG 212 DZ</option>
+                    <option>BG 213 DZ</option>
+                    <option>BG 214 DZ</option>
+                    <option>BG 215 DZ</option>
+                    </select>
+                    @error('kendaraan')
+                    <div class="invalid-feedback">
+                    {{ $message }}
+                    </div>
+                    @enderror
                 </div>
-                @error('tgl_kembali')
-                <div class="invalid-feedback">
-                  {{ $message }}
-                </div>
-                @enderror
-              </div>
               </div>
 
               <div class="row justify-content-start">
-              <div class="form-group col-md-6">
-                <label for="kegiatan_kode_rek">Kode Rekening *</label>
-                <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
-                      <option value="">-- Pilih Salah Satu --</option>
-                      @foreach ($var_kegiatan as $item)
-                            <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
-                                {{ $item->kode_rek }}
-                            </option>
-                      @endforeach
-                </select>
-                    @error('kegiatan_kode_rek')
+                <div class="form-group col-md-6">
+                    <label for="tgl_berangkat">Tanggal Berangkat *</label>
+                    <div class="input-group date" id="tgl_berangkat" data-target-input="nearest">
+                    <input type="teks" id="tgl_berangkat" name="tgl_berangkat"  class="form-control datetimepicker-input @error('tgl_berangkat') is-invalid @enderror" data-target="#tgl_berangkat" value="{{ old ('tgl_berangkat') }}">
+                    <div class="input-group-append" data-target="#tgl_berangkat" data-toggle="datetimepicker">
+                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                    </div>
+                    @error('tgl_berangkat')
+                    <div class="invalid-feedback">
+                    {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="tgl_kembali">Tanggal Kembali *</label>
+                    <div class="input-group date" id="tgl_kembali" data-target-input="nearest">
+                    <input type="teks" id="input_tgl_kembali" name="tgl_kembali"  class="form-control datetimepicker-input @error('tgl_kembali') is-invalid @enderror" data-target="#tgl_kembali" value="{{ old ('tgl_kembali') }}">
+                    <div class="input-group-append" data-target="#tgl_kembali" data-toggle="datetimepicker">
+                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                    </div>
+                    @error('tgl_kembali')
+                    <div class="invalid-feedback">
+                    {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+              </div>
+
+              <div class="row justify-content-start">
+                <div class="form-group col-md-6">
+                    <label for="kegiatan_kode_rek">Kode Rekening *</label>
+                    <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
+                        <option value="">-- Pilih Salah Satu --</option>
+                        @foreach ($var_kegiatan as $item)
+                                <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
+                                    {{ $item->kode_rek }}
+                                </option>
+                        @endforeach
+                    </select>
+                        @error('kegiatan_kode_rek')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label for="kegiatan_nilai">Anggaran yang Dibutuhkan *</label>
+
+                    <input type="text" id="kegiatan_nilai" name="kegiatan_nilai" class="form-control @error('kegiatan_nilai') is-invalid @enderror" value="{{ old ('kegiatan_nilai') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
+                    @error('kegiatan_nilai')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
                     @enderror
+                </div>
               </div>
 
-              <div class="form-group col-md-6">
-                  <label for="tgl_surat">Tanggal Surat *</label>
+              <div class="form-group">
+                <label for="tgl_surat">Tanggal Surat *</label>
 
-                  <div class="input-group date" id="tgl_surat" data-target-input="nearest">
+                <div class="input-group date" id="tgl_surat" data-target-input="nearest">
                     <input type="teks" id="tgl_surat" name="tgl_surat"  class="form-control datetimepicker-input @error('tgl_surat') is-invalid @enderror" data-target="#tgl_surat" value="{{ old ('tgl_surat') }}">
                     <div class="input-group-append" data-target="#tgl_surat" data-toggle="datetimepicker">
                         <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                     </div>
-                  </div>
-                  @error('tgl_surat')
-                  <div class="invalid-feedback">
+                </div>
+                @error('tgl_surat')
+                <div class="invalid-feedback">
                     {{ $message }}
-                  </div>
-                  @enderror
-              </div>
-              </div>
+                </div>
+                @enderror
+            </div>
 
               <div class="form-group">
                 <label for="ket">Keterangan *</label>

@@ -357,7 +357,14 @@
     }
 </script>
 
-{{-- Input mask --}}
+{{-- Input mask Anggaran --}}
+<script>
+    $(document).ready(function(){
+        $('#kegiatan_nilai').inputmask()
+    })
+</script>
+
+{{-- Input mask Jumlah --}}
 <script>
     $(document).ready(function(){
         $('#jumlah').inputmask()

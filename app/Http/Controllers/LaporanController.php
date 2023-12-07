@@ -8,7 +8,6 @@ use Illuminate\Routing\Controller;
 class LaporanController extends Controller
 {
     public function laporan (){
-
         $laporan_sppd = Sppd::with('pengikuts')
         ->get();
 

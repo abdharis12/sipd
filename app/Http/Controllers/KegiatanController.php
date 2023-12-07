@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Models\Pegawai;
 use App\Models\Kegiatan;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -19,8 +19,8 @@ class KegiatanController extends Controller
     {
         //menampilkan data kegiatan
         return view ('layouts.kegiatan', [
-            'kegiatan' => Kegiatan::all(),
-            'var_pegawai' => Pegawai::all(),
+            'kegiatan' => Kegiatan::with('sppds')->get(),
+            'var_pegawai' => Pegawai::get(),
             'tittle' => 'Data Kegiatan'
         ]);
     }
@@ -34,8 +34,8 @@ class KegiatanController extends Controller
     {
         //menambahkan data kegiatan
         return view ('layouts.kegiatan.create', [
-            'kegiatan' => Kegiatan::all(),
-            'var_pegawai' => Pegawai::all(),
+            'kegiatan' => Kegiatan::get(),
+            'var_pegawai' => Pegawai::get(),
             'tittle' => 'Tambah Data Kegiatan'
         ]);
     }

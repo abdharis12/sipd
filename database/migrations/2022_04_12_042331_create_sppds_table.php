@@ -27,9 +27,9 @@ return new class extends Migration
             $table->timestamp('tgl_berangkat')->nullable();
             $table->timestamp('tgl_kembali')->nullable();
             $table->string('kegiatan_kode_rek');
+            $table->decimal('kegiatan_nilai', 20, 2);
             $table->timestamp('tgl_surat')->nullable();
             $table->string('ket');
-            // $table->foreignId('dasar_id')->nullable();
             $table->timestamps();
         });
     }

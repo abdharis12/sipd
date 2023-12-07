@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Sppd;
-use App\Models\Dasar;
 use App\Models\Pegawai;
 use App\Models\Kegiatan;
 use Illuminate\Http\Request;
@@ -20,9 +19,9 @@ class SppdController extends Controller
     {
         //menampilkan data
         return view('layouts.sppd', [
-            'sppds' => Sppd::all(),
-            'var_pegawai' => Pegawai::all(),
-            'var_kegiatan' => Kegiatan::all(),
+            'sppds' => Sppd::get(),
+            'var_pegawai' => Pegawai::get(),
+            'var_kegiatan' => Kegiatan::get(),
             'tittle' => 'Surat Perintah Perjalanan Dinas'
         ]);
     }
@@ -36,8 +35,8 @@ class SppdController extends Controller
     {
         //menambahkan data ke dalam tabel
         return view('layouts.sppd.create', [
-            'var_pegawai' => Pegawai::all(),
-            'var_kegiatan' => Kegiatan::all(),
+            'var_pegawai' => Pegawai::get(),
+            'var_kegiatan' => Kegiatan::get(),
             'tittle' => 'Tambah Data SPPD'
         ]);
     }
@@ -64,6 +63,7 @@ class SppdController extends Controller
             'tgl_berangkat' => 'required|date',
             'tgl_kembali' => 'required',
             'kegiatan_kode_rek' => 'required',
+            'kegiatan_nilai' => 'required',
             'tgl_surat' => 'required',
             'ket' => 'required'
         ]);
@@ -97,9 +97,9 @@ class SppdController extends Controller
          //memasukan data kedalam form edit
          return view('layouts.sppd.edit', [
             'var_sppd' => $sppd,
-            'data_sppd' => Sppd::all(),
-            'var_pegawai' => Pegawai::all(),
-            'var_kegiatan' => Kegiatan::all(),
+            'data_sppd' => Sppd::get(),
+            'var_pegawai' => Pegawai::get(),
+            'var_kegiatan' => Kegiatan::get(),
             'tittle' => 'Edit Data SPPD'
         ]);
     }
@@ -127,6 +127,7 @@ class SppdController extends Controller
             'tgl_berangkat' => 'required',
             'tgl_kembali' => 'required',
             'kegiatan_kode_rek' => 'required',
+            'kegiatan_nilai' => 'required',
             'tgl_surat' => 'required',
             'ket' => 'required'
         ]);
