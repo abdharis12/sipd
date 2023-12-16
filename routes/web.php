@@ -55,8 +55,9 @@ Route::middleware(['auth'])->group(function(){
 
     // Route Laporan SPPD
     Route::get('/laporan', [LaporanController::class, 'laporan'])->name('laporan');
+    Route::get('/cari_laporan', [LaporanController::class, 'cari_laporan'])->name('cari_laporan');
 });
 
-Auth::routes();
+// Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

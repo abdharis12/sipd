@@ -385,6 +385,14 @@
       $('#tgl_surat').datetimepicker({
         format: 'Y/M/D'
       });
+      //Date picker
+      $('#tgl_awal').datetimepicker({
+        format: 'Y/M/D'
+      });
+      //Date picker
+      $('#tgl_akhir').datetimepicker({
+        format: 'Y/M/D'
+      });
 </script>
 
 {{-- Select options --}}

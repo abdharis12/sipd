@@ -36,6 +36,39 @@
             </div>
             <!-- /.card-header -->
             <div class="card-body">
+
+            <form action="{{ route('cari_laporan') }}" method="get">
+                @csrf
+                <div class="row justify-content-md-center align-items-end mb-4">
+                    <div class="form-group col-md-5">
+                        <label for="tgl_awal">Tanggal Awal *</label>
+
+                        <div class="input-group date" id="tgl_awal" data-target-input="nearest">
+                            <input type="teks" id="tgl_awal" name="tgl_awal"  class="form-control datetimepicker-input" data-target="#tgl_awal">
+
+                            <div class="input-group-append" data-target="#tgl_awal" data-toggle="datetimepicker">
+                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-md-5">
+                        <label for="tgl_akhir">Tanggal Akhir *</label>
+                        <div class="input-group date" id="tgl_akhir" data-target-input="nearest">
+                            <input type="teks" id="input_tgl_akhir" name="tgl_akhir"  class="form-control datetimepicker-input" data-target="#tgl_akhir">
+
+                            <div class="input-group-append" data-target="#tgl_akhir" data-toggle="datetimepicker">
+                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group col-md-2">
+                        <input type="submit" value="Cari Laporan Bulanan" class="btn btn-primary">
+                    </div>
+                </div>
+            </form>
+
               <table id="table1" class="table table-bordered table-striped">
                 <thead>
                     <tr>
