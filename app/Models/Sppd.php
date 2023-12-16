@@ -12,8 +12,7 @@ use App\Models\Divisi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\hasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
-
+use Illuminate\Support\Facades\DB;
 
 class Sppd extends Model
 {
@@ -58,13 +57,31 @@ class Sppd extends Model
         return $this->belongsTo(Divisi::class, 'divisi_id');
     }
 
-    public static function boot(){
+    public static function boot()
+    {
         parent::boot();
 
-        static::creating(function($model){
-            $model->no_sppd = Sppd::where('divisi_id', $model->divisi_id)->max('no_sppd') + 1;
-            $model->full_no_sppd = '094/' . str_pad($model->no_sppd, 4, '0', STR_PAD_LEFT) . '/' . $model->divisi->kode_bidang . '/' . date('Y');
+        static::creating(function ($model) {
+            DB::beginTransaction();
+
+            try {
+                $model->no_sppd = static::generateNoSppd($model->divisi_id);
+                $model->full_no_sppd = '094/' . str_pad($model->no_sppd, 4, '0', STR_PAD_LEFT) . '/' . $model->divisi->kode_bidang . '/' . date('Y');
+
+                DB::commit();
+            } catch (\Exception $e) {
+                // Tangani exception, log, atau batalkan transaksi
+                DB::rollBack();
+                throw $e;
+            }
         });
+    }
+
+    // Metode baru untuk menghasilkan no_sppd
+    protected static function generateNoSppd($divisiId)
+    {
+        $maxNoSppd = static::where('divisi_id', $divisiId)->max('no_sppd') ?? 0;
+        return $maxNoSppd + 1;
     }
 
 }

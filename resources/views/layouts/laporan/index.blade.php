@@ -51,7 +51,7 @@
                     @foreach ($laporan_sppd as $item)
                       <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $item->no_sppd }}</td>
+                        <td>{{ $item->full_no_sppd }}</td>
                         <td>{{ $item->maksud }}</td>
                         <td>{{ $item->tempat_tujuan }}</td>
                         <td>{{ $item->tgl_berangkat->translatedFormat('d F Y') }}</td>
