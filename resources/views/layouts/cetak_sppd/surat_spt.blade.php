@@ -69,7 +69,7 @@
 
                 <table class="table table-borderless mb-4">
                   <tr>
-                    <td colspan="2" class="judul_sppd">SURAT PERINTAH TUGAS<br>Nomor : {{ $sppds->no_sppd }}</td>
+                    <td colspan="2" class="judul_sppd">SURAT PERINTAH TUGAS<br>Nomor : {{ $sppds->full_no_sppd }}</td>
                   </tr>
                 </table>
 

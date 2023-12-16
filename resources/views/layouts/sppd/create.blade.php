@@ -14,32 +14,41 @@
             @csrf
           <div class="card-body">
 
-              <div class="form-group">
-                <label for="no_sppd">Nomor SPPD *</label>
-                <input type="text" id="no_sppd" name="no_sppd" class="form-control @error('no_sppd') is-invalid @enderror" value="{{ old ('no_sppd') }}" autofocus>
-                @error('no_sppd')
-                  <div class="invalid-feedback">
-                    {{ $message }}
-                  </div>
-                @enderror
-              </div>
+            <div class="form-group">
+                <label for="divisi_id">Bidang For No SPPD *</label>
 
-              <div class="form-group">
-                  <label for="memerintah_pegawai_nama">Pejabat Pemberi Perintah *</label>
-                  <select id="memerintah_pegawai_nama" name="memerintah_pegawai_nama" class="form-control @error('memerintah_pegawai_nama') is-invalid @enderror">
-                        <option value="">-- Pilih Salah Satu --</option>
-                        @foreach ($var_pegawai as $item)
-                              <option value="{{ $item->jab_nama_jabatan}}" {{ old('memerintah_pegawai_nama') == $item->jab_nama_jabatan ? 'selected' : null }}>
-                                  {{ $item->nama }} - ({{ $item->jab_nama_jabatan}})
-                              </option>
-                        @endforeach
-                  </select>
-                      @error('memerintah_pegawai_nama')
-                      <div class="invalid-feedback">
-                          {{ $message }}
-                      </div>
-                      @enderror
-              </div>
+                <select id="divisi_id" name="divisi_id" class="form-control @error('divisi_id') is-invalid @enderror">
+                      <option value="">-- Pilih Salah Satu --</option>
+                      @foreach ($divisi as $item)
+                            <option value="{{ $item->id }}" {{ old('divisi_id') == $item->id ? 'selected' : null }}>
+                                {{ $item->kode_bidang }}
+                            </option>
+                      @endforeach
+                </select>
+                    @error('divisi_id')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="memerintah_pegawai_nama">Pejabat Pemberi Perintah *</label>
+
+                <select id="memerintah_pegawai_nama" name="memerintah_pegawai_nama" class="form-control @error('memerintah_pegawai_nama') is-invalid @enderror">
+                      <option value="">-- Pilih Salah Satu --</option>
+                      @foreach ($var_pegawai as $item)
+                            <option value="{{ $item->jab_nama_jabatan }}" {{ old('memerintah_pegawai_nama') == $item->jab_nama_jabatan ? 'selected' : null }}>
+                                {{ $item->nama }} - ({{ $item->jab_nama_jabatan}})
+                            </option>
+                      @endforeach
+                </select>
+                    @error('memerintah_pegawai_nama')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+            </div>
 
               <div class="form-group">
                 <label for="diperintah_pegawai_nama">Pegawai yang Perintah *</label>

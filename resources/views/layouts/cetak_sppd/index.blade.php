@@ -52,7 +52,7 @@
                     @foreach ($sppds as $sppd)
                       <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $sppd->no_sppd }}</td>
+                        <td>{{ $sppd->full_no_sppd }}</td>
                         <td>{{ $sppd->maksud }}</td>
                         <td>{{ \Carbon\Carbon::parse($sppd->tgl_berangkat)->format('Y') }}</td>
                         <td>{{ $sppd->tempat_tujuan }}</td>

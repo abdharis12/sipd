@@ -21,11 +21,11 @@
         </div>
         <div class="col-sm-6">
           <button class="btn btn-info float-right mr-2" onclick="printData()">
-            <i class="bi bi-printer-fill pr-2"></i> 
+            <i class="bi bi-printer-fill pr-2"></i>
             Cetak - Simpan SPPD
           </button>
           <a href="{{ route('cetak_sppd.index') }}" type="button" class="btn btn-outline-primary float-right mr-2">
-            <i class="bi bi-arrow-left-circle pr-2"></i> 
+            <i class="bi bi-arrow-left-circle pr-2"></i>
             Kembali
           </a>
         </div>
@@ -77,7 +77,7 @@
                     <td></td>
                     <td>Nomor</td>
                     <td>:</td>
-                    <td>{{ $sppds->no_sppd }}</td>
+                    <td>{{ $sppds->full_no_sppd }}</td>
                   </tr>
                 </table>
 
@@ -109,17 +109,17 @@
                     <td style="width: 1%">
                       a. <br>
                       b. <br>
-                      c.  
+                      c.
                     </td>
                     <td>
                       Pangkat dan Golongan Menurut PP No. 6 Tahun 1977 <br>
                       Jabatan <br>
-                      Tingkat menurut peraturan Perjalanan Dinas  
+                      Tingkat menurut peraturan Perjalanan Dinas
                     </td>
                     <td style="width: 52%">
                       {{ $pegawais->pangkat_gol }} <br>
                       {{ $pegawais->jab_nama_jabatan }} <br>
-                      {{ $sppds->tingkat_perjalanan_dinas }} 
+                      {{ $sppds->tingkat_perjalanan_dinas }}
                     </td>
                   </tr>
 
@@ -138,7 +138,7 @@
                     <td style="width: 1%">6.</td>
                     <td style="width: 1%">
                       a. <br>
-                      b.  
+                      b.
                     </td>
                     <td>
                       Tempat berangkat <br>
@@ -146,7 +146,7 @@
                     </td>
                     <td style="width: 52%">
                       {{ $sppds->tempat_berangkat }} <br>
-                      {{ $sppds->tempat_tujuan }} 
+                      {{ $sppds->tempat_tujuan }}
                     </td>
                   </tr>
 
@@ -155,20 +155,20 @@
                     <td style="width: 1%">
                       a. <br>
                       b. <br>
-                      c.  
+                      c.
                     </td>
                     <td>
                       Lamanya Perjalanan Dinas <br>
                       Tanggal berangkat <br>
-                      Tanggal harus kembali 
+                      Tanggal harus kembali
                     </td>
                     <td style="width: 52%">
                       {{ $sppds->lama_perjalanan }} <br>
                       {{ $sppds->tgl_berangkat->translatedFormat('d F Y') }} <br>
-                      {{ $sppds->tgl_kembali->translatedFormat('d F Y') }} 
+                      {{ $sppds->tgl_kembali->translatedFormat('d F Y') }}
                     </td>
                   </tr>
-                
+
                   <tr>
                     <td style="width: 1%">
                       8.
@@ -184,12 +184,12 @@
                   <tr>
                     <td style="width: 1%"></td>
                     <td colspan="2" class="pengikut_alert">
-                      @foreach ($sppds->pengikuts as $key => $item) 
+                      @foreach ($sppds->pengikuts as $key => $item)
                         {{ chr($key + 97) }}. {{ $item->nama_pengikut }}<br>
                       @endforeach
                     </td>
                     <td style="width: 52%">
-                      @foreach ($sppds->pengikuts as $item) 
+                      @foreach ($sppds->pengikuts as $item)
                         {{ $item->jabatan_pengikut }}<br>
                       @endforeach
                     </td>
@@ -209,7 +209,7 @@
                     <td style="width: 1%"></td>
                     <td>
                         a. <br>
-                        b. 
+                        b.
                     </td>
                     <td>
                         Instansi<br>
@@ -254,7 +254,7 @@
 
                     </td>
                   </tr>
-                </table>   
+                </table>
             </div>
             <!-- /.card-body -->
           </div>

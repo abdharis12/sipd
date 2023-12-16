@@ -8,9 +8,9 @@ use App\Models\Pegawai;
 use App\Models\Kegiatan;
 use App\Models\Pengikut;
 use App\Models\Cetaksppd;
+use App\Models\Divisi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\hasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 
@@ -51,6 +51,20 @@ class Sppd extends Model
     public function laporan(): HasMany
     {
         return $this->hasMany(Laporan::class, 'sppd_id');
+    }
+
+    public function divisi()
+    {
+        return $this->belongsTo(Divisi::class, 'divisi_id');
+    }
+
+    public static function boot(){
+        parent::boot();
+
+        static::creating(function($model){
+            $model->no_sppd = Sppd::where('divisi_id', $model->divisi_id)->max('no_sppd') + 1;
+            $model->full_no_sppd = '094/' . str_pad($model->no_sppd, 4, '0', STR_PAD_LEFT) . '/' . $model->divisi->kode_bidang . '/' . date('Y');
+        });
     }
 
 }

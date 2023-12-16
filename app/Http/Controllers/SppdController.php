@@ -7,6 +7,8 @@ use App\Models\Pegawai;
 use App\Models\Kegiatan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Divisi;
+use Illuminate\Support\Facades\View;
 
 class SppdController extends Controller
 {
@@ -19,7 +21,8 @@ class SppdController extends Controller
     {
         //menampilkan data
         return view('layouts.sppd', [
-            'sppds' => Sppd::get(),
+            'sppds' => Sppd::with('divisi')->get(),
+            'divisi' => Divisi::get(),
             'var_pegawai' => Pegawai::get(),
             'var_kegiatan' => Kegiatan::get(),
             'tittle' => 'Surat Perintah Perjalanan Dinas'
@@ -35,8 +38,6 @@ class SppdController extends Controller
     {
         //menambahkan data ke dalam tabel
         return view('layouts.sppd.create', [
-            'var_pegawai' => Pegawai::get(),
-            'var_kegiatan' => Kegiatan::get(),
             'tittle' => 'Tambah Data SPPD'
         ]);
     }
@@ -51,7 +52,7 @@ class SppdController extends Controller
     {
         //inisialisasi sebelum menambahkan data ke tabel
         $validatedData = $request->validate([
-            'no_sppd' => 'required|unique:sppds',
+            // 'no_sppd' => 'required|unique:sppds',
             'memerintah_pegawai_nama' => 'required',
             'diperintah_pegawai_nama' => 'required',
             'tingkat_perjalanan_dinas' => 'required',
@@ -65,7 +66,8 @@ class SppdController extends Controller
             'kegiatan_kode_rek' => 'required',
             'kegiatan_nilai' => 'required',
             'tgl_surat' => 'required',
-            'ket' => 'required'
+            'ket' => 'required',
+            'divisi_id' => 'required'
         ]);
 
         // memasukan data ke dalam tabel
@@ -146,7 +148,7 @@ class SppdController extends Controller
     public function destroy($id)
     {
         //menghapus data SPPS
-        $request = Sppd::destroy($id);
+        Sppd::destroy($id);
         return back()->with('success', 'Data SPPD berhasil dihapus!');
     }
 

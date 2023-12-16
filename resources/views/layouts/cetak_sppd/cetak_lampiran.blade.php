@@ -48,7 +48,7 @@
                     <td style="width: 50%"></td>
                     <td style="width: 20%">SPPD No.</td>
                     <td style="width: 1%">:</td>
-                    <td>{{ $sppds->no_sppd }}</td>
+                    <td>{{ $sppds->full_no_sppd }}</td>
                   </tr>
                   <tr>
                     <td></td>

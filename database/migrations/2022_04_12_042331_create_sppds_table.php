@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('sppds', function (Blueprint $table) {
             $table->id();
-            $table->string('no_sppd');
+            $table->string('no_sppd')->nullable();
             $table->string('memerintah_pegawai_nama');
             $table->string('diperintah_pegawai_nama');
             $table->string('tingkat_perjalanan_dinas');
@@ -30,6 +30,8 @@ return new class extends Migration
             $table->decimal('kegiatan_nilai', 20, 2);
             $table->timestamp('tgl_surat')->nullable();
             $table->string('ket');
+            $table->string('divisi_id')->nullable();
+            $table->string('full_no_sppd')->nullable();
             $table->timestamps();
         });
     }

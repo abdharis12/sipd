@@ -11,6 +11,7 @@ use App\Http\Controllers\PengikutController;
 use App\Http\Controllers\CetaksppdController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DasarHukumController;
+use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\LaporanController;
 
 /*
@@ -31,6 +32,7 @@ Route::middleware(['auth'])->group(function(){
     Route::resource('/golongan', GolonganController::class);
     Route::resource('/jabatan', JabatanController::class);
     Route::resource('/pegawai', PegawaiController::class);
+    Route::resource('/divisi', DivisiController::class);
 
     // Route SPPD
     Route::resource('/kegiatan', KegiatanController::class);

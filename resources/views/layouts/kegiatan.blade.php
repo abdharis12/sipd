@@ -64,8 +64,43 @@
                         <td>{{ $item->ben_pegawai_nama }}<br><span class="badge rounded-pill text-dark bg-success px-2 py-1">{{ $item->ben_pegawai_jab_nama_jabatan }}</span></td>
                         <td>{{ Str::rupiah($item->jumlah) }}</td>
                         <td>
+                            @php
+                                $totalJumlah = $item->jumlah;
+                                $totalSppdNilai = $item->sppds->sum('kegiatan_nilai');
+                            @endphp
+
                             @if ($item->sppds->isNotEmpty())
-                                {{ Str::rupiah($item->jumlah - $item->sppds->sum('kegiatan_nilai')) }}
+                                @php
+                                    try {
+                                        DB::beginTransaction();
+
+                                        // Lakukan pengurangan dengan transaksi
+                                        $totalJumlah -= $totalSppdNilai;
+
+                                        // Pengecekan apakah nilai setelah pengurangan negatif
+                                        if ($totalJumlah < 0) {
+                                            // throw new \Exception("Melebihi Anggaran");
+                                            throw ValidationException::withMessages(['error' => 'Melebihi Anggaran']);
+
+                                        }
+                                        DB::commit();
+
+                                    } catch (\Exception $e) {
+                                        // Rollback jika terjadi exception
+                                        DB::rollBack();
+
+                                        // Tangani exception sesuai kebutuhan Anda
+                                        if ($e instanceof QueryException) {
+                                            // Tangani exception yang terkait dengan query
+                                            echo "Database error: " . $e->getMessage();
+                                        } else {
+                                            // Tangani exception umum
+                                            echo "Opps! : " . $e->getMessage();
+                                        }
+                                    }
+                                @endphp
+
+                                {{ Str::rupiah($totalJumlah) }}
                             @else
                                 Anggaran Full
                             @endif

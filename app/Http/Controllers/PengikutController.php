@@ -18,12 +18,16 @@ class PengikutController extends Controller
      */
     public function index(Sppd $sppd)
     {
-        //Menampilkan data tabel pengikut
+        // Menggunakan eager loading untuk memuat relasi 'pengikuts'
+        $pengikuts = Pengikut::with('sppd')
+        ->where('sppd_id', $sppd->id)
+        ->get();
+
         return view('layouts.pengikut', [
             'tittle' => 'Pegawai Pengikut',
             'sppd' => $sppd,
-            'pengikuts' => Pengikut::where('sppd_id', $sppd->id)->get()
-            ]);
+            'pengikuts' => $pengikuts
+        ]);
     }
 
     /**

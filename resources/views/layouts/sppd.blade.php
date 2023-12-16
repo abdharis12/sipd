@@ -56,7 +56,7 @@
                     @foreach ($sppds as $sppd)
                       <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $sppd->no_sppd }}</td>
+                        <td>{{ $sppd->full_no_sppd }}</td>
                         <td>{{ $sppd->maksud }}</td>
                         <td>{{ $sppd->tgl_berangkat->translatedFormat('d F Y') }}</td>
                         <td>{{ $sppd->tempat_tujuan }}</td>
