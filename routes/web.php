@@ -13,6 +13,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DasarHukumController;
 use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\LaporanController;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +59,6 @@ Route::middleware(['auth'])->group(function(){
     Route::get('/cari_laporan', [LaporanController::class, 'cari_laporan'])->name('cari_laporan');
 });
 
-// Auth::routes();
+Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
