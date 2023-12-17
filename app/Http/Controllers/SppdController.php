@@ -102,6 +102,7 @@ class SppdController extends Controller
             'data_sppd' => Sppd::get(),
             'var_pegawai' => Pegawai::get(),
             'var_kegiatan' => Kegiatan::get(),
+            'var_divisi' => Divisi::get(),
             'tittle' => 'Edit Data SPPD'
         ]);
     }
@@ -117,7 +118,7 @@ class SppdController extends Controller
     {
         //inisialisasi sebelum menambahkan data ke tabel
         $validatedData = $request->validate([
-            'no_sppd' => 'required|max:255',
+            // 'no_sppd' => 'required|max:255',
             'memerintah_pegawai_nama' => 'required',
             'diperintah_pegawai_nama' => 'required',
             'tingkat_perjalanan_dinas' => 'required',

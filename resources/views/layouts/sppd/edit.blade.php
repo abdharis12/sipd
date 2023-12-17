@@ -22,16 +22,16 @@
             <div class="card-body">
 
                 <div class="form-group">
-                  <label for="full_no_sppd">Nomor SPPD *</label>
+                  <label for="divisi_id">Nomor SPPD *</label>
 
                   <input
                         value="{{ old ('full_no_sppd', $var_sppd->full_no_sppd) }}"
                         type="text"
-                        id="full_no_sppd"
-                        name="full_no_sppd"
-                        class="form-control @error('full_no_sppd') is-invalid @enderror" autofocus disabled>
+                        id="divisi_id"
+                        name="divisi_id"
+                        class="form-control @error('divisi_id') is-invalid @enderror" disabled>
 
-                  @error('full_no_sppd')
+                  @error('divisi_id')
                     <div class="invalid-feedback">
                       {{ $message }}
                     </div>
@@ -73,14 +73,22 @@
                 </div>
 
                 <div class="form-group">
-                      <label for="tingkat_perjalanan_dinas">Lama Perjalanan Dinas *</label>
-                      <input type="text" id="tingkat_perjalanan_dinas" name="tingkat_perjalanan_dinas" class="form-control @error('tingkat_perjalanan_dinas') is-invalid @enderror" value="{{ old ('tingkat_perjalanan_dinas', $var_sppd->tingkat_perjalanan_dinas) }}">
-                      @error('tingkat_perjalanan_dinas')
-                      <div class="invalid-feedback">
+                    <label for="tingkat_perjalanan_dinas">Tingkat Perjalanan Dinas *</label>
+
+                    <select id="tingkat_perjalanan_dinas" name="tingkat_perjalanan_dinas" class="form-control @error('tingkat_perjalanan_dinas') is-invalid @enderror">
+                        <option value="A" {{ old('tingkat_perjalanan_dinas', $var_sppd->tingkat_perjalanan_dinas) == 'A' ? 'selected' : '' }}>A</option>
+                        <option value="B" {{ old('tingkat_perjalanan_dinas', $var_sppd->tingkat_perjalanan_dinas) == 'B' ? 'selected' : '' }}>B</option>
+                        <option value="C" {{ old('tingkat_perjalanan_dinas', $var_sppd->tingkat_perjalanan_dinas) == 'C' ? 'selected' : '' }}>C</option>
+                        <option value="D" {{ old('tingkat_perjalanan_dinas', $var_sppd->tingkat_perjalanan_dinas) == 'D' ? 'selected' : '' }}>D</option>
+                    </select>
+
+                    @error('tingkat_perjalanan_dinas')
+                    <div class="invalid-feedback">
                         {{ $message }}
-                      </div>
-                      @enderror
+                    </div>
+                    @enderror
                 </div>
+
 
                 <div class="form-group">
                   <label for="maksud">Maksud *</label>
@@ -117,7 +125,14 @@
                 <div class="row justify-content-start">
                     <div class="form-group col-md-6">
                         <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
-                        <input type="text" id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan', $var_sppd->lama_perjalanan) }}">
+
+                        <select id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan') }}">
+                            <option value="1 (Satu) Hari" {{ old('lama_perjalanan', $var_sppd->lama_perjalanan) == '1 (Satu) Hari' ? 'selected' : '' }}>1 (Satu) Hari</option>
+                            <option value="2 (Dua) Hari" {{ old('lama_perjalanan', $var_sppd->lama_perjalanan) == '2 (Dua) Hari' ? 'selected' : '' }}>2 (Dua) Hari</option>
+                            <option value="3 (Tiga) Hari" {{ old('lama_perjalanan', $var_sppd->lama_perjalanan) == '3 (Tiga) Hari' ? 'selected' : '' }}>3 (Tiga) Hari</option>
+                            <option value="4 (Empat) Hari" {{ old('lama_perjalanan', $var_sppd->lama_perjalanan) == '4 (Empat) Hari' ? 'selected' : '' }}>4 (Empat) Hari</option>
+                            <option value="5 (Lima) Hari" {{ old('lama_perjalanan', $var_sppd->lama_perjalanan) == '5 (Lima) Hari' ? 'selected' : '' }}>5 (Lima) Hari</option>
+                        </select>
                         @error('lama_perjalanan')
                         <div class="invalid-feedback">
                         {{ $message }}
@@ -127,7 +142,15 @@
 
                     <div class="form-group col-md-6">
                     <label for="kendaraan">Kendaraan *</label>
-                    <input type="text" id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan', $var_sppd->kendaraan) }}">
+
+                    <select id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan', $var_sppd->kendaraan) }}">
+                        <option value="BG 21 DZ" {{ old ('kendaraan', $var_sppd->kendaraan) == 'BG 21 DZ' ? 'selected' : '' }}>BG 21 DZ</option>
+                        <option value="BG 211 DZ" {{ old ('kendaraan', $var_sppd->kendaraan) == 'BG 211 DZ' ? 'selected' : '' }}>BG 211 DZ</option>
+                        <option value="BG 212 DZ" {{ old ('kendaraan', $var_sppd->kendaraan) == 'BG 212 DZ' ? 'selected' : '' }}>BG 212 DZ</option>
+                        <option value="BG 213 DZ" {{ old ('kendaraan', $var_sppd->kendaraan) == 'BG 213 DZ' ? 'selected' : '' }}>BG 213 DZ</option>
+                        <option value="BG 214 DZ" {{ old ('kendaraan', $var_sppd->kendaraan) == 'BG 214 DZ' ? 'selected' : '' }}>BG 214 DZ</option>
+                        <option value="BG 215 DZ" {{ old ('kendaraan', $var_sppd->kendaraan) == 'BG 215 DZ' ? 'selected' : '' }}>BG 215 DZ</option>
+                    </select>
                     @error('kendaraan')
                     <div class="invalid-feedback">
                         {{ $message }}

@@ -122,12 +122,12 @@
                 <div class="form-group col-md-6">
                     <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
                     <select id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan') }}">
-                    <option value="">-- Pilih Salah Satu --</option>
-                    <option>1 (Satu) Hari</option>
-                    <option>2 (Dua) Hari</option>
-                    <option>3 (Tiga) Hari</option>
-                    <option>4 (Empat) Hari</option>
-                    <option>5 (Lima) Hari</option>
+                        <option value="">-- Pilih Salah Satu --</option>
+                        <option>1 (Satu) Hari</option>
+                        <option>2 (Dua) Hari</option>
+                        <option>3 (Tiga) Hari</option>
+                        <option>4 (Empat) Hari</option>
+                        <option>5 (Lima) Hari</option>
                     </select>
                     @error('lama_perjalanan')
                     <div class="invalid-feedback">
@@ -139,13 +139,13 @@
                 <div class="form-group col-md-6">
                     <label for="kendaraan">Kendaraan *</label>
                     <select id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan') }}">
-                    <option value="">-- Pilih Salah Satu --</option>
-                    <option>BG 21 DZ</option>
-                    <option>BG 211 DZ</option>
-                    <option>BG 212 DZ</option>
-                    <option>BG 213 DZ</option>
-                    <option>BG 214 DZ</option>
-                    <option>BG 215 DZ</option>
+                        <option value="">-- Pilih Salah Satu --</option>
+                        <option>BG 21 DZ</option>
+                        <option>BG 211 DZ</option>
+                        <option>BG 212 DZ</option>
+                        <option>BG 213 DZ</option>
+                        <option>BG 214 DZ</option>
+                        <option>BG 215 DZ</option>
                     </select>
                     @error('kendaraan')
                     <div class="invalid-feedback">
