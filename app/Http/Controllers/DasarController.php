@@ -56,8 +56,8 @@ class DasarController extends Controller
 
         // Menambah dan inisialisasi data ke dalam tabel
         $dasar = Dasar::create($validatedData + ['sppd_id' => $sppd->id]);
-        
-        // menampilkan pesan atau alert      
+
+        // menampilkan pesan atau alert
         return to_route('sppd.dasar.index', $sppd)->with('success', 'Data Dasar berhasil ditambahkan!');
     }
 
@@ -130,3 +130,6 @@ class DasarController extends Controller
         return to_route('sppd.dasar.index', $sppd)->with('success', 'Data Dasar berhasil dihapus!');
     }
 }
+
+
+//Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id

@@ -41,7 +41,7 @@
               <div class="icon">
                 <i class="ion ion-person-stalker"></i>
               </div>
-              <a href="{{ route('pegawai.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+              <a href="{{ route('pegawai.index') }}" class="small-box-footer">Info lebih lengkap <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
           <!-- ./col -->
@@ -56,7 +56,7 @@
               <div class="icon">
                 <i class="ion ion-filing"></i>
               </div>
-              <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+              <a href="{{ route('sppd.index') }}" class="small-box-footer">Info lebih lengkap <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
           <!-- ./col -->
@@ -64,14 +64,14 @@
             <!-- small box -->
             <div class="small-box bg-warning">
               <div class="inner">
-                <h3>{{ $total_sppd }}</h3>
+                <h3>{{ Str::rupiah($total_biaya_spd) }}</h3>
 
-                <p>Total Surat</p>
+                <p>Total Biaya Perjalanan Dinas</p>
               </div>
               <div class="icon">
-                <i class="ion ion-document-text"></i>
+                <i class="ion ion-cash"></i>
               </div>
-              <a href="{{ route('pegawai.index') }}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+              <a href="{{ route('pegawai.index') }}" class="small-box-footer">Info lebih lengkap <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
           <!-- ./col -->
@@ -81,32 +81,39 @@
               <div class="inner">
                 <h3>{{ Str::rupiah($total_anggaran) }}</h3>
 
-                <p>Total Anggaran /Tahun</p>
+                <p>Total Anggaran</p>
               </div>
               <div class="icon">
                 <i class="ion ion-cash"></i>
               </div>
-              <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+              <a href="{{ route('kegiatan.index') }}" class="small-box-footer">Info lebih lengkap <i class="fas fa-arrow-circle-right"></i></a>
             </div>
           </div>
           <!-- ./col -->
         </div>
         <!-- /.row -->
 
-        <div class="card card-primary">
-          <div class="card-header">
-            <h3 class="card-title">Hallo, Selamat Datang</h3>
-          </div>
-          <div class="card-body">
-            <div class="row">
-                <div class="col-lg-6 p-5">
-                    <div id="barChart"></div>
-                </div>
-                <div class="col-lg-6 p-5">
-                    <div id="pieChart"></div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Grafik Anggaran Kegiatan</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="chart"></div>
+                    </div>
                 </div>
             </div>
-          </div>
+            <div class="col-lg-6">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Grafik SPPD Per Bulan</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="chart_bar"></div>
+                    </div>
+                </div>
+            </div>
         </div>
 
 
@@ -115,114 +122,98 @@
     <!-- /.content -->
   </div>
 @include('partials.footer')
+
 @endsection
 
 @section('script')
-<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="{{ asset('achart/dist/apexcharts.min.js') }}"></script>
+
+<link rel="stylesheet" href="{{ asset('achart/dist/apexcharts.css') }}" />
 
 <script>
-    Highcharts.chart('barChart', {
-    chart: {
-        type: 'column'
-    },
-    title: {
-        text: 'Total SPPD per Bulan'
-    },
-    xAxis: {
-        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Des']
-    },
-    credits: {
-        enabled: false
-    },
-    plotOptions: {
-        column: {
-            borderRadius: '25%'
+    var options = {
+        series: @json($jumlah),
+        chart: {
+            width: 700,
+            type: 'pie',
+            toolbar: {
+                show: true,
+            },
+            export: {
+                png: {
+                    filename: 'Grafik Anggaaran Kegiatan',
+                    enabled: true
+                }
+            }
+        },
+
+        labels: @json($kegiatan),
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            chart: {
+              width: 200
+            }
+          }
+        }],
+
+        tooltip: {
+          y: {
+            formatter: function (val) {
+              return val.toLocaleString("id-ID",{style:"currency", currency:"IDR"});
+            }
+          }
         }
-    },
-    series: [{
-        name: 'John',
-        data: [5, 3, 4, 7, 2, 2, 4, 4, 6, 5, 4, 1]
-    }, {
-        name: 'Jane',
-        data: [2, -2, -3, 2, 1, 2, 10, 9, 3, 6, 5, 4]
-    }, {
-        name: 'Joe',
-        data: [3, 4, 4, -2, 5, 2, 1, 4, 4, 9, 4, 9]
-    }]
-});
+
+    };
+
+        var chart = new ApexCharts(document.querySelector("#chart"), options);
+        chart.render();
 </script>
 
 <script>
-    Highcharts.chart('pieChart', {
-    chart: {
-        type: 'pie'
-    },
-    title: {
-        text: 'Total Anggaran per Rekening'
-    },
-    tooltip: {
-        valueSuffix: '%'
-    },
-    credits: {
-        enabled: false
-    },
+    var options = {
+          series: [{
+          name: 'Jumlah SPPD Per Bulan',
+          data: @json($total_bulan)
+        }],
 
-    plotOptions: {
-        series: {
-            allowPointSelect: true,
-            cursor: 'pointer',
-            dataLabels: [{
-                enabled: true,
-                distance: 20
-            }, {
-                enabled: true,
-                distance: -40,
-                format: '{point.percentage:.1f}%',
-                style: {
-                    fontSize: '1.2em',
-                    textOutline: 'none',
-                    opacity: 0.7
-                },
-                filter: {
-                    operator: '>',
-                    property: 'percentage',
-                    value: 10
-                }
-            }]
+          chart: {
+          type: 'bar',
+          height: 375,
+        },
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            endingShape: 'rounded'
+          },
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          show: true,
+          width: 2,
+          colors: ['transparent']
+        },
+        xaxis: {
+          categories: @json($bulan),
+        },
+        fill: {
+          opacity: 1
+        },
+        tooltip: {
+          y: {
+            formatter: function (val) {
+              return val + " SPPD"
+            }
+          }
         }
-    },
-    series: [
-        {
-            name: 'Percentage',
-            colorByPoint: true,
-            data: [
-                {
-                    name: 'Water',
-                    y: 55.02
-                },
-                {
-                    name: 'Fat',
-                    sliced: true,
-                    selected: true,
-                    y: 26.71
-                },
-                {
-                    name: 'Carbohydrates',
-                    y: 1.09
-                },
-                {
-                    name: 'Protein',
-                    y: 15.5
-                },
-                {
-                    name: 'Ash',
-                    y: 1.68
-                }
-            ]
-        }
-    ]
-});
+        };
 
+        var chart = new ApexCharts(document.querySelector("#chart_bar"), options);
+        chart.render()
 </script>
 @endsection
 

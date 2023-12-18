@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -24,7 +25,8 @@ class KegiatanSeeder extends Seeder
             'ben_pegawai_nama' => 'Abdul Haris',
             'ben_pegawai_jab_nama_jabatan' => 'Bendahara',
             'jumlah' => '20000000',
-            'ket' => 'tidak ada keterangan'
+            'ket' => 'tidak ada keterangan',
+            'created_at' => Carbon::now()->format('Y-m-d')
         ]);
 
         //data kedua
@@ -36,7 +38,8 @@ class KegiatanSeeder extends Seeder
             'ben_pegawai_nama' => 'Abdul Haris',
             'ben_pegawai_jab_nama_jabatan' => 'Bendahara',
             'jumlah' => '50000000',
-            'ket' => 'tidak ada keterangan'
+            'ket' => 'tidak ada keterangan',
+            'created_at' => Carbon::now()->format('Y-m-d')
         ]);
     }
 }

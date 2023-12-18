@@ -34,11 +34,11 @@
             <div class="card-header">
               <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
               <a href="{{ route('dasar_hukum.create') }}" type="button" class="btn btn-primary float-right">
-                <i class="bi bi-plus-circle pr-2"></i> 
+                <i class="bi bi-plus-circle pr-2"></i>
                 Master Dasar Hukum
-              </a>   
+              </a>
             </div>
-      
+
             <!-- /.card-header -->
             <div class="card-body">
               <table id="table1" class="table table-bordered table-striped">
@@ -61,7 +61,7 @@
                             </i>
                             Edit
                           </a>
-               
+
                           <form action="{{ route('dasar_hukum.destroy', $dasarhukum->id) }}" method="post" class="d-inline" id="delete{{ $dasarhukum->id }}">
                               @method('DELETE')
                               @csrf
@@ -70,9 +70,9 @@
                                   Hapus
                               </a>
                           </form>
-                          
+
                         </td>
-                      </tr>                   
+                      </tr>
                   @endforeach
                 </tbody>
               </table>
@@ -89,7 +89,8 @@
   </section>
   <!-- /.content -->
 </div>
-<!-- /.content-wrapper --> 
+<!-- /.content-wrapper -->
 @include('partials.footer')
 @endsection
-<!-- Development with love by Abdul Haris -->
+
+<!-- Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id -->

@@ -10,6 +10,7 @@ use App\Models\Pengikut;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Pegawai extends Model
 {
@@ -51,9 +52,14 @@ class Pegawai extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function sppd(): HasOne
+    public function sppdDiperintah()
     {
-        return $this->hasOne(Sppd::class, 'memerintah_pegawai_nama', 'nama');
+        return $this->hasMany(Sppd::class, 'diperintah_pegawai_nama', 'nama');
+    }
+
+    public function sppdMemerintah()
+    {
+        return $this->hasMany(Sppd::class, 'memerintah_pegawai_nama', 'jab_nama_jabatan');
     }
 
     /**

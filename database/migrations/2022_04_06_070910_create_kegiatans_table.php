@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('pegawai_jab_nama_jabatan');
             $table->string('ben_pegawai_nama');
             $table->string('ben_pegawai_jab_nama_jabatan');
-            $table->decimal('jumlah', 20, 2)->nullable();
+            $table->bigInteger('jumlah')->nullable();
             $table->string('ket');
             $table->timestamps();
         });

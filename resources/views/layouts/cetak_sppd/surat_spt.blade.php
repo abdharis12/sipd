@@ -119,9 +119,9 @@
                         </td>
 
                         <td style="width: 90%">
-                          {{ $sppds->diperintah_pegawai_nama }}<br>
-                          {{ $pegawais->pangkat_gol }} <br>
-                          {{ $pegawais->jab_nama_jabatan }}
+                          {{ $pegawais->diperintahPegawai->nama }}<br>
+                          {{ $pegawais->diperintahPegawai->pangkat_gol }} <br>
+                          {{ $pegawais->diperintahPegawai->jab_nama_jabatan }}
                         </td>
                       </table>
                     </td>
@@ -217,9 +217,9 @@
                       <br>
                       <br>
                       <br>
-                      <strong><b><u>{{ $kabans->nama }}</u></b></strong><br>
-                      {{ $kabans->pangkat_gol }}<br>
-                      NIP : {{ $kabans->nip }}
+                      <strong><b><u>{{ $kabans->memerintahPegawai->nama }}</u></b></strong><br>
+                      {{ $kabans->memerintahPegawai->pangkat_gol }}<br>
+                      NIP : {{ $kabans->memerintahPegawai->nip }}
                     </td>
                   </tr>
                 </table>

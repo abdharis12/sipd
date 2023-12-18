@@ -96,6 +96,6 @@
 @endsection
 
 
-<!-- Development with love by Abdul Haris -->
+<!-- Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id -->
 
 

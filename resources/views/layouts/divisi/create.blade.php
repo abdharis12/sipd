@@ -37,7 +37,7 @@
 
         <div class="form-group modal-footer justify-content-between">
             <a href="{{ route('divisi.index') }}" class="btn btn-secondary">Kembali</a>
-            <input type="submit" value="Tambah Data" class="btn btn-primary">
+            <input type="submit" value="Tambah Data" class="btn btn-primary" id="submitButton" onclick="disableButton()">
         </div>
 
         </div>
@@ -47,3 +47,11 @@
     <!-- /.modal-dialog -->
 </div>
 
+@section('script')
+<script>
+    function disableButton() {
+        var submitButton = document.getElementById('submitButton');
+        submitButton.classList.add('disabled');
+    }
+</script>
+@endsection

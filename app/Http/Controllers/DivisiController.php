@@ -117,3 +117,6 @@ class DivisiController extends Controller
         return back()->with('success', 'Data Divisi berhasil dihapus!');
     }
 }
+
+
+//Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id

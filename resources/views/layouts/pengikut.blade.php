@@ -18,7 +18,7 @@
       <div class="row mb-2">
         <div class="col">
           <h3>{{ $tittle }}</h3>
-          <div class="mr-4 mt-2">NO. SPPD : {{ $sppd->no_sppd }}</div> 
+          <div class="mr-4 mt-2">NO. SPPD : {{ $sppd->no_sppd }}</div>
         </div>
       </div>
     </div><!-- /.container-fluid -->
@@ -35,15 +35,15 @@
             <div class="card-header">
               <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
               <a href="{{ route('sppd.pengikut.create', $sppd) }}" type="button" class="btn btn-primary float-right">
-                <i class="bi bi-plus-circle pr-2"></i> 
+                <i class="bi bi-plus-circle pr-2"></i>
                 Data Pengikut
-              </a>   
+              </a>
               <a href="{{ route('sppd.index') }}" type="button" class="btn btn-outline-primary float-right mr-2">
-                <i class="bi bi-arrow-left-circle pr-2"></i> 
+                <i class="bi bi-arrow-left-circle pr-2"></i>
                 Kembali ke SPPD
-              </a> 
+              </a>
             </div>
-      
+
             <!-- /.card-header -->
             <div class="card-body">
               <table id="table1" class="table table-bordered table-striped">
@@ -69,7 +69,7 @@
                             </i>
                             Edit
                           </a>
-               
+
                           <form action="{{ route('sppd.pengikut.destroy', ['sppd' => $sppd, 'pengikut' => $item]) }}" method="post" class="d-inline" id="delete{{ $item->id }}">
                               @method('DELETE')
                               @csrf
@@ -78,9 +78,9 @@
                                   Hapus
                               </a>
                           </form>
-                          
+
                         </td>
-                      </tr>                   
+                      </tr>
                   @endforeach
 
                 </tbody>
@@ -98,7 +98,8 @@
   </section>
   <!-- /.content -->
 </div>
-<!-- /.content-wrapper --> 
+<!-- /.content-wrapper -->
 @include('partials.footer')
 @endsection
-<!-- Development with love by Abdul Haris -->
+
+<!-- Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id -->

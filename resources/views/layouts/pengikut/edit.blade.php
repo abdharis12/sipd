@@ -31,62 +31,39 @@
           <div class="card-body">
 
             <div class="form-group select_box">
-              <label for="nip_pengikut">NIP Pengikut *</label>
-              <select data-live-search="true" id="nip_pengikut" name="nip_pengikut" class="form-control @error('nip_pengikut') is-invalid @enderror">
-                <option>-- Pilih Salah Satu --</option>
-                @foreach ($pegawais as $item)
-                    <option value="{{ $item->nip }}" {{ old('nip_pengikut', $pengikut->nip_pengikut) == $item->nip ? 'selected' : null }}>
-                      {{ $item->nip }}
-                    </option>
-                @endforeach
-              </select>
-              @error('nip_pengikut')
-                <div class="invalid-feedback">
-                   {{ $message }}                                    
-                </div>
-              @enderror
-            </div> 
-
-            <div class="form-group select_box">
                 <label for="nama_pengikut">Nama Pengikut *</label>
                 <select data-live-search="true" id="nama_pengikut" name="nama_pengikut" class="form-control @error('nama_pengikut') is-invalid @enderror">
-                  <option>-- Pilih Salah Satu --</option>
+
                   @foreach ($pegawais as $item)
-                      <option value="{{ $item->nama }}" {{ old('nama_pengikut', $pengikut->nama_pengikut) == $item->nama ? 'selected' : null }}>
+                      <option value="{{ $item->nama }}" data-nip="{{ $item->nip }}" data-jabatan="{{ $item->jab_nama_jabatan }}" {{ old('nama_pengikut', $pengikut->nama_pengikut) == $item->nama ? 'selected' : null }}>
                         {{ $item->nama }}
                       </option>
                   @endforeach
                 </select>
                 @error('nama_pengikut')
                   <div class="invalid-feedback">
-                     {{ $message }}                                    
+                     {{ $message }}
                   </div>
                 @enderror
-            </div> 
-  
-            <div class="form-group select_box">
-              <label for="jabatan_pengikut">Jabatan *</label>
-              <select data-live-search="true" id="jabatan_pengikut" name="jabatan_pengikut" class="form-control @error('jabatan_pengikut') is-invalid @enderror">
-                <option>-- Pilih Salah Satu --</option>
-                @foreach ($pegawais as $item)
-                    <option value="{{ $item->jab_nama_jabatan }}" {{ old('jabatan_pengikut', $pengikut->jabatan_pengikut) == $item->jab_nama_jabatan ? 'selected' : null }}>
-                      {{ $item->jab_nama_jabatan }}
-                    </option>
-                @endforeach
-              </select>
-              @error('jabatan_pengikut')
-                <div class="invalid-feedback">
-                   {{ $message }}                                    
-                </div>
-              @enderror
-            </div> 
-              
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">NIP</label>
+
+                <input name="nip_pengikut" id="nip_pengikut" class="form-control form-control-lg input" value="{{ old('nip_pengikut', $pengikut->nip_pengikut) }}" type="text" readonly> <!-- Tambahkan atribut readonly -->
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Jabatan</label>
+                <input name="jabatan_pengikut" id="jabatan_pengikut" class="form-control form-control-lg input" value="{{ old('jabatan_pengikut', $pengikut->jabatan_pengikut) }}" type="text" readonly> <!-- Tambahkan atribut readonly -->
+            </div>
+
               <div class="form-group justify-content-between">
                 <a href="{{ route('sppd.pengikut.index', $sppd) }}" class="btn btn-secondary">Kembali</a>
                 <input type="submit" value="Simpan Data" class="btn btn-primary">
               </div>
 
-          </div><!-- /.card-body -->   
+          </div><!-- /.card-body -->
           </form>
 
         </div>  <!-- /.card -->

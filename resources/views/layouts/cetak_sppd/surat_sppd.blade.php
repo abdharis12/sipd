@@ -101,7 +101,7 @@
                   <tr>
                     <td style="width: 1%">2.</td>
                     <td colspan="2">Nama / NIP Pegawai yang diperintah</td>
-                    <td style="width: 52%">{{ $sppds->diperintah_pegawai_nama }} <br> {{ $pegawais->nip }}</td>
+                    <td style="width: 52%">{{ $sppds->diperintah_pegawai_nama }} <br> {{ $pegawais->diperintahPegawai->nip }}</td>
                   </tr>
 
                   <tr>
@@ -117,8 +117,8 @@
                       Tingkat menurut peraturan Perjalanan Dinas
                     </td>
                     <td style="width: 52%">
-                      {{ $pegawais->pangkat_gol }} <br>
-                      {{ $pegawais->jab_nama_jabatan }} <br>
+                      {{ $pegawais->diperintahPegawai->pangkat_gol }} <br>
+                      {{ $pegawais->diperintahPegawai->jab_nama_jabatan }} <br>
                       {{ $sppds->tingkat_perjalanan_dinas }}
                     </td>
                   </tr>
@@ -248,9 +248,9 @@
                       <br>
                       <br>
                       <br>
-                      <strong><b><u>{{ $kabans->nama }}</u></b></strong><br>
-                      {{ $kabans->pangkat_gol }}<br>
-                      NIP : {{ $kabans->nip }}
+                      <strong><b><u>{{ $kabans->memerintahPegawai->nama }}</u></b></strong><br>
+                      {{ $kabans->memerintahPegawai->pangkat_gol }}<br>
+                      NIP : {{ $kabans->memerintahPegawai->nip }}
 
                     </td>
                   </tr>

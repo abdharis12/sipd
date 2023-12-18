@@ -269,9 +269,9 @@
                       <br>
                       <br>
                       <br>
-                      <strong><b><u>{{ $kabans->nama }}</u></b></strong><br>
-                      {{ $kabans->pangkat_gol }}<br>
-                      NIP : {{ $kabans->nip }}
+                      <strong><b><u>{{ $kabans->memerintahPegawai->nama }}</u></b></strong><br>
+                      {{ $kabans->memerintahPegawai->pangkat_gol }}<br>
+                      NIP : {{ $kabans->memerintahPegawai->nip }}
 
                     </td>
                   </tr>

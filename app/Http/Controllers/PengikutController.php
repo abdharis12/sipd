@@ -20,8 +20,8 @@ class PengikutController extends Controller
     {
         // Menggunakan eager loading untuk memuat relasi 'pengikuts'
         $pengikuts = Pengikut::with('sppd')
-        ->where('sppd_id', $sppd->id)
-        ->get();
+                                ->where('sppd_id', $sppd->id)
+                                ->get();
 
         return view('layouts.pengikut', [
             'tittle' => 'Pegawai Pengikut',
