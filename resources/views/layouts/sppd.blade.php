@@ -29,6 +29,16 @@
       <div class="row">
         <div class="col-12">
 
+            <!-- error handle all validations -->
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+            <!-- error handle all validations -->
+
           <!-- /.card -->
           <div class="card">
             <div class="card-header">

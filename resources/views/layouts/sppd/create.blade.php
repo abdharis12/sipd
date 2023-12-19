@@ -67,21 +67,23 @@
                     @enderror
             </div>
 
-              <div class="form-group">
-                  <label for="tingkat_perjalanan_dinas">Tingkat Perjalanan Dinas *</label>
-                  <select id="tingkat_perjalanan_dinas" name="tingkat_perjalanan_dinas" class="form-control @error('tingkat_perjalanan_dinas') is-invalid @enderror" value="{{ old ('tingkat_perjalanan_dinas') }}">
+            <div class="form-group">
+                <label for="tingkat_perjalanan_dinas">Tingkat Perjalanan Dinas *</label>
+                <select id="tingkat_perjalanan_dinas"
+                        name="tingkat_perjalanan_dinas"
+                        class="form-control @error('tingkat_perjalanan_dinas') is-invalid @enderror">
                     <option value="">-- Pilih Salah Satu --</option>
-                    <option>A</option>
-                    <option>B</option>
-                    <option>C</option>
-                    <option>D</option>
-                  </select>
-                  @error('tingkat_perjalanan_dinas')
-                  <div class="invalid-feedback">
+                    <option value="A" {{ old('tingkat_perjalanan_dinas') == 'A' ? 'selected' : '' }}>A</option>
+                    <option value="B" {{ old('tingkat_perjalanan_dinas') == 'B' ? 'selected' : '' }}>B</option>
+                    <option value="C" {{ old('tingkat_perjalanan_dinas') == 'C' ? 'selected' : '' }}>C</option>
+                    <option value="D" {{ old('tingkat_perjalanan_dinas') == 'D' ? 'selected' : '' }}>D</option>
+                </select>
+                @error('tingkat_perjalanan_dinas')
+                <div class="invalid-feedback">
                     {{ $message }}
-                  </div>
-                  @enderror
-              </div>
+                </div>
+                @enderror
+            </div>
 
               <div class="form-group">
                 <label for="maksud">Maksud *</label>
@@ -96,9 +98,9 @@
               <div class="row justify-content-start">
                 <div class="form-group col-md-6">
                     <label for="tempat_berangkat">Tempat Berangkat *</label>
-                    <select id="tempat_berangkat" name="tempat_berangkat" class="form-control @error('tempat_berangkat') is-invalid @enderror" value="{{ old ('tempat_berangkat') }}">
+                    <select id="tempat_berangkat" name="tempat_berangkat" class="form-control @error('tempat_berangkat') is-invalid @enderror">
                     <option value="">-- Pilih Salah Satu --</option>
-                    <option>Muara Enim</option>
+                    <option value="Muara Enim" {{ old('tempat_berangkat') == 'Muara Enim' ? 'selected' : '' }}>Muara Enim</option>
                     </select>
                     @error('tempat_berangkat')
                     <div class="invalid-feedback">
@@ -121,35 +123,39 @@
               <div class="row justify-content-start">
                 <div class="form-group col-md-6">
                     <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
-                    <select id="lama_perjalanan" name="lama_perjalanan" class="form-control @error('lama_perjalanan') is-invalid @enderror" value="{{ old ('lama_perjalanan') }}">
+                    <select id="lama_perjalanan"
+                            name="lama_perjalanan"
+                            class="form-control @error('lama_perjalanan') is-invalid @enderror">
                         <option value="">-- Pilih Salah Satu --</option>
-                        <option>1 (Satu) Hari</option>
-                        <option>2 (Dua) Hari</option>
-                        <option>3 (Tiga) Hari</option>
-                        <option>4 (Empat) Hari</option>
-                        <option>5 (Lima) Hari</option>
+                        <option value="1 (Satu) Hari" {{ old('lama_perjalanan') == '1 (Satu) Hari' ? 'selected' : '' }}>1 (Satu) Hari</option>
+                        <option value="2 (Dua) Hari" {{ old('lama_perjalanan') == '2 (Dua) Hari' ? 'selected' : '' }}>2 (Dua) Hari</option>
+                        <option value="3 (Tiga) Hari" {{ old('lama_perjalanan') == '3 (Tiga) Hari' ? 'selected' : '' }}>3 (Tiga) Hari</option>
+                        <option value="4 (Empat) Hari" {{ old('lama_perjalanan') == '4 (Empat) Hari' ? 'selected' : '' }}>4 (Empat) Hari</option>
+                        <option value="5 (Lima) Hari" {{ old('lama_perjalanan') == '5 (Lima) Hari' ? 'selected' : '' }}>5 (Lima) Hari</option>
                     </select>
                     @error('lama_perjalanan')
                     <div class="invalid-feedback">
-                    {{ $message }}
+                        {{ $message }}
                     </div>
                     @enderror
                 </div>
 
                 <div class="form-group col-md-6">
                     <label for="kendaraan">Kendaraan *</label>
-                    <select id="kendaraan" name="kendaraan" class="form-control @error('kendaraan') is-invalid @enderror" value="{{ old ('kendaraan') }}">
+                    <select id="kendaraan"
+                            name="kendaraan"
+                            class="form-control @error('kendaraan') is-invalid @enderror">
                         <option value="">-- Pilih Salah Satu --</option>
-                        <option>BG 21 DZ</option>
-                        <option>BG 211 DZ</option>
-                        <option>BG 212 DZ</option>
-                        <option>BG 213 DZ</option>
-                        <option>BG 214 DZ</option>
-                        <option>BG 215 DZ</option>
+                        <option value="BG 21 DZ" {{ old('kendaraan') == 'BG 21 DZ' ? 'selected' : '' }}>BG 21 DZ</option>
+                        <option value="BG 211 DZ" {{ old('kendaraan') == 'BG 211 DZ' ? 'selected' : '' }}>BG 211 DZ</option>
+                        <option value="BG 212 DZ" {{ old('kendaraan') == 'BG 212 DZ' ? 'selected' : '' }}>BG 212 DZ</option>
+                        <option value="BG 213 DZ" {{ old('kendaraan') == 'BG 213 DZ' ? 'selected' : '' }}>BG 213 DZ</option>
+                        <option value="BG 214 DZ" {{ old('kendaraan') == 'BG 214 DZ' ? 'selected' : '' }}>BG 214 DZ</option>
+                        <option value="BG 215 DZ" {{ old('kendaraan') == 'BG 215 DZ' ? 'selected' : '' }}>BG 215 DZ</option>
                     </select>
                     @error('kendaraan')
                     <div class="invalid-feedback">
-                    {{ $message }}
+                        {{ $message }}
                     </div>
                     @enderror
                 </div>
