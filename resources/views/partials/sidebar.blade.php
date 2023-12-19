@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color: #33658A">
 
     <!-- Brand Logo -->
-    <a href="#" class="brand-link">
+    <a href="/" class="brand-link">
       <img src="{{ asset ('/img/me.png') }}" alt="Bapenda ME" class="brand-image">
       <span class="brand-text font-weight-light p-nav">E-SPPD ME</span>
     </a>
@@ -14,7 +14,7 @@
           <img src="{{ asset ('/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image">
         </div>
         <div class="info">
-          <a href="/profile" class="d-block">{{ auth()->user()->name }}</a>
+          <a href="{{ route('profile') }}" class="d-block">{{ auth()->user()->name }}</a>
         </div>
       </div>
 

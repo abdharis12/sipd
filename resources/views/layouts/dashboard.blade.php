@@ -1,4 +1,4 @@
-@extends('main')
+@extends('main', ['title' => 'Dashboard'])
 
 @section('main-content')
 
@@ -130,6 +130,7 @@
 
 <link rel="stylesheet" href="{{ asset('achart/dist/apexcharts.css') }}" />
 
+{{-- script utk Apexchart --}}
 <script>
     var options = {
         series: @json($jumlah),
@@ -200,6 +201,7 @@
         xaxis: {
           categories: @json($bulan),
         },
+
         fill: {
           opacity: 1
         },

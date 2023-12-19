@@ -7,7 +7,7 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
   {{-- <title>E-SPPD | {{ $tittle }}</title> --}}
-  <title>{{ config('app.name', 'E-SPPD') }} </title>
+  <title>{{ $title ?? config('app.name') }}</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">

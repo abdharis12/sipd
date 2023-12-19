@@ -1,4 +1,4 @@
-@extends('main')
+@extends('main', ['title' => 'Surat Perintah Perjalanan Dinas'])
 
 @section('main-content')
 

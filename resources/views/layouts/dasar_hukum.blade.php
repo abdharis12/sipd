@@ -1,4 +1,4 @@
-@extends('main')
+@extends('main', ['title' => 'Dasar Hukum'])
 
 @section('main-content')
 

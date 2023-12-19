@@ -1,4 +1,4 @@
-@extends('main')
+@extends('main', ['title' => 'Input Jabatan'])
 
 @section('main-content')
 

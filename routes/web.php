@@ -13,6 +13,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DasarHukumController;
 use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UpdatePasswordController;
 use Illuminate\Support\Facades\Auth;
 
 /*
@@ -27,6 +29,14 @@ use Illuminate\Support\Facades\Auth;
 */
 
 Route::middleware(['auth'])->group(function(){
+
+    //user profile
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
+    Route::put('/update', [ProfileController::class, 'update'])->name('profile.update');
+
+    //user update Password
+    Route::get('/edit-password', [UpdatePasswordController::class, 'edit'])->name('changepass');
+    Route::put('/edit-password', [UpdatePasswordController::class, 'update']);
 
     // Route Master Kepegawaian
     Route::get('/', [DashboardController::class, 'index']);

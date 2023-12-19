@@ -9,42 +9,19 @@
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
 
-      <!-- Notifications Dropdown Menu -->
-      <li class="nav-item dropdown">
-        <a class="nav-link" data-toggle="dropdown" href="#">
-          <i class="far fa-bell"></i>
-          <span class="badge badge-warning navbar-badge">15</span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-          <span class="dropdown-item dropdown-header">15 Notifications</span>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="fas fa-envelope mr-2"></i> 4 new messages
-            <span class="float-right text-muted text-sm">3 mins</span>
-          </a>
-        </div>
-      </li>
-      <!-- End Notifications Dropdown Menu -->
-
-      <!-- Fullscreen -->
-      <li class="nav-item">
-        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
-          <i class="fas fa-expand-arrows-alt"></i>
-        </a>
-      </li>
-      <!-- End Fullscreen -->
-
       {{-- Autentification Login --}}
       @auth
         <li class="nav-item dropdown">
           <a class="nav-link" data-toggle="dropdown" href="#">Hallo, {{ auth()->user()->name }}</a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-              <span class="dropdown-item dropdown-header">Welcome Back</span>
+              <span class="dropdown-item dropdown-header">Selamat Datang Kembali</span>
               <div class="dropdown-divider"></div>
-              <a href="/profile" class="dropdown-item">
-                <i class="bi bi-person-hearts mr-2"></i> Profile
-              </a>
-
+                <a href="{{ route('profile') }}" class="dropdown-item">
+                    <i class="bi bi-person-hearts mr-2"></i> Profil
+                </a>
+                <a href="{{ route('changepass') }}" class="dropdown-item">
+                    <i class="bi bi-key-fill mr-2"></i> Ganti Password
+                </a>
               <div class="dropdown-divider"></div>
               <form action="/logout" method="post">
                 @csrf
@@ -57,6 +34,14 @@
         </li>
       @endauth
       {{-- Autentification Login --}}
+
+        <!-- Fullscreen -->
+        <li class="nav-item">
+            <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+              <i class="fas fa-expand-arrows-alt"></i>
+            </a>
+        </li>
+        <!-- End Fullscreen -->
 
     </ul>
   </nav>
