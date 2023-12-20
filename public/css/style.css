@@ -227,3 +227,47 @@ table {
     font-size: 0.8rem;
     padding-left: 0px;
 }
+
+input[type="file"] {
+    display: none;
+}
+
+.upload-avatar {
+    display: inline-block;
+    text-transform: uppercase;
+    color: #fff;
+    background: #33658a;
+    border-radius: 5px;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    box-shadow: 5px 5px 5px rgba(5, 131, 248, 0.336);
+}
+
+label i {
+    font-size: large;
+    margin-right: 10px;
+}
+
+.upload-avatar:active {
+    transform: scale(0.9);
+}
+
+.user-panel img {
+    height: 2.1rem;
+    width: 2.1rem;
+}
+
+.d-flex {
+    align-items: center;
+}
+
+.user-panel,
+.user-panel .info {
+    overflow: hidden;
+    white-space: normal;
+    font-size: small;
+}

@@ -36,7 +36,7 @@
             </div>
             <!-- /.card-header -->
             <div class="card-body">
-                <form action="{{ route('profile.update') }}" method="post">
+                <form action="{{ route('profile.update') }}" method="post" enctype="multipart/form-data">
                     @method('PUT')
                     @csrf
                     <div class="row justify-content-center">
@@ -45,12 +45,29 @@
                             <div class="card mb-4 mb-xl-0">
                                 <div class="card-header bg-info">Foto Profil</div>
                                 <div class="card-body text-center">
+
                                     <!-- Profile picture image-->
-                                    <img class="img-account-profile rounded-circle mb-2" src="{{ asset ('/img/user2-160x160.jpg') }}" alt="">
+                                    @if(auth()->user()->avatar && Storage::exists(auth()->user()->avatar))
+                                        <img class="img-account-profile rounded-circle mb-2" src="{{ asset('storage/' . auth()->user()->avatar) }}" height="160px" width="160px">
+                                    @else
+                                        <img class="img-account-profile rounded-circle mb-2" src="{{ asset(auth()->user()->avatar) }}">
+                                    @endif
+
                                     <!-- Profile picture help block-->
-                                    <div class="small font-italic text-muted mb-4">JPG atau PNG maximal ukuran 5 MB</div>
+                                    <div class="small font-italic text-muted mb-4">JPG atau PNG maximal ukuran 3 MB</div>
+
                                     <!-- Profile picture upload button-->
-                                    <button class="btn btn-primary" type="button">Unggah Foto Profil</button>
+                                    <div class="form-group">
+                                        <label for="avatar" class="upload-avatar"><i class="bi bi-cloud-plus-fill"></i>Unggah Foto
+                                            <input value="{{ old ('avatar', auth()->user()->avatar) }}" type="file" class="form-control @error('avatar') is-invalid @enderror" name="avatar" id="avatar">
+                                        </label>
+                                        @error('avatar')
+                                        <div class="invalid-feedback">
+                                        {{ $message }}
+                                        </div>
+                                        @enderror
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
@@ -93,18 +110,25 @@
                                             </div>
                                         @enderror
                                     </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary" type="submit">Rubah Biodata</button>
+                </form>
 
-                                    <!-- Profile edit button-->
-                                    <button class="btn btn-primary" type="submit">Rubah Biodata</button>
+                                        <form action="{{ route('user.destroy', auth()->user()->id) }}" method="POST" enctype="multipart/form-data" id="delete{{ auth()->user()->id }}">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <a href="#" class="btn btn-danger swal-confirm" data-id="{{ auth()->user()->id }}">Hapus Akun</a>
+
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-
-
-
-                  </form>
             </div>
             <!-- /.card-body -->
           </div>
@@ -122,6 +146,5 @@
 @include('layouts.divisi.create')
 @include('partials.footer')
 @endsection
-
 
 <!-- Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id -->

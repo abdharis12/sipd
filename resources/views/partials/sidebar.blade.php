@@ -9,10 +9,15 @@
     <!-- Sidebar -->
     <div class="sidebar">
       <!-- Sidebar user panel (optional) -->
-      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+      <div class="user-panel my-3 pb-3 d-flex">
         <div class="image">
-          <img src="{{ asset ('/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image">
+            @if(auth()->user()->avatar && Storage::exists(auth()->user()->avatar))
+                <img class="rounded-circle" width="160px" height="260px" src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="User Avatar">
+            @else
+                <img class="img-circle elevation-2" src="{{ asset(auth()->user()->avatar) }}">
+            @endif
         </div>
+
         <div class="info">
           <a href="{{ route('profile') }}" class="d-block">{{ auth()->user()->name }}</a>
         </div>

@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function(){
     //user profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::put('/update', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('user.destroy');
 
     //user update Password
     Route::get('/edit-password', [UpdatePasswordController::class, 'edit'])->name('changepass');
