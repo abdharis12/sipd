@@ -17,17 +17,15 @@ return new class extends Migration
             $table->id();
             $table->string('no_sppd');
             $table->string('memerintah_pegawai_nama');
-            $table->string('diperintah_pegawai_nama');
             $table->string('tingkat_perjalanan_dinas');
             $table->string('maksud');
             $table->string('kendaraan');
             $table->string('tempat_berangkat');
             $table->string('tempat_tujuan');
-            $table->string('lama_perjalanan');
+            $table->integer('lama_perjalanan');
             $table->timestamp('tgl_berangkat')->nullable();
             $table->timestamp('tgl_kembali')->nullable();
             $table->string('kegiatan_kode_rek');
-            $table->decimal('kegiatan_nilai', 20, 2);
             $table->timestamp('tgl_surat')->nullable();
             $table->string('ket');
             $table->unsignedBigInteger('divisi_id')->nullable()->constrained()->onDelete('cascade');

@@ -16,8 +16,8 @@ class Jabatan extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function pegawai(): HasOne
+    public function pegawai()
     {
-        return $this->hasOne(Pegawai::class, 'jab_nama_jabatan');
+        return $this->belongsTo(Pegawai::class);
     }
 }

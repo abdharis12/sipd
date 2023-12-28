@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AcuanBiayaController;
+use App\Http\Controllers\AcuanTransportasiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SppdController;
 use App\Http\Controllers\DasarController;
@@ -11,9 +13,11 @@ use App\Http\Controllers\PengikutController;
 use App\Http\Controllers\CetaksppdController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DasarHukumController;
+use App\Http\Controllers\DiperintahController;
 use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RincianBiayaController;
 use App\Http\Controllers\UpdatePasswordController;
 use Illuminate\Support\Facades\Auth;
 
@@ -30,12 +34,12 @@ use Illuminate\Support\Facades\Auth;
 
 Route::middleware(['auth'])->group(function(){
 
-    //user profile
+    // user profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::put('/update', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('user.destroy');
 
-    //user update Password
+    // user update Password
     Route::get('/edit-password', [UpdatePasswordController::class, 'edit'])->name('changepass');
     Route::put('/edit-password', [UpdatePasswordController::class, 'update']);
 
@@ -46,6 +50,11 @@ Route::middleware(['auth'])->group(function(){
     Route::resource('/pegawai', PegawaiController::class);
     Route::resource('/divisi', DivisiController::class);
 
+    // Route Rincian Biaya
+    Route::resource('/sppd.rincian_biaya', RincianBiayaController::class);
+    Route::resource('/acuan_biaya', AcuanBiayaController::class);
+    Route::resource('/acuan_transportasi', AcuanTransportasiController::class);
+
     // Route SPPD
     Route::resource('/kegiatan', KegiatanController::class);
     Route::resource('/sppd', SppdController::class);
@@ -55,6 +64,9 @@ Route::middleware(['auth'])->group(function(){
 
     // Route Pengikut yg terintegrasi dengan Route SPPD
     Route::resource('/sppd.pengikut', PengikutController::class);
+
+    // Route Diperintah yg terintegrasi dengan Route SPPD
+    Route::resource('/sppd.diperintah', DiperintahController::class);
 
     // Route Dasar Hukum
     Route::resource('/dasar_hukum', DasarHukumController::class);

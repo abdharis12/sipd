@@ -256,11 +256,6 @@ label i {
     transform: scale(0.9);
 }
 
-.user-panel img {
-    height: 2.1rem;
-    width: 2.1rem;
-}
-
 .d-flex {
     align-items: center;
 }
@@ -270,4 +265,31 @@ label i {
     overflow: hidden;
     white-space: normal;
     font-size: small;
+}
+
+.nav ul li {
+    font-size: 14px;
+}
+
+.nav-sidebar > .nav-item .nav-icon {
+    margin-left: 0.02rem;
+    font-size: 1rem;
+    margin-right: 0.2rem;
+    text-align: center;
+}
+
+.p-subnav {
+    font-size: small;
+    padding-left: 6px;
+    font-weight: lighter;
+}
+
+/* image profile */
+.user-panel img {
+    height: 6rem;
+    width: 6rem;
+}
+
+.form-text {
+    font-size: x-small;
 }

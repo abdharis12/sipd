@@ -26,7 +26,7 @@ class PegawaiSeeder extends Seeder
         ]);
 
         DB::table('pegawais')->insert([
-            'nip' => '12345555610',
+            'nip' => '    12345678910',
             'nama' => 'Suhardi, S.E',
             'pangkat_gol' => 'Pembina - IV/a',
             'jab_nama_jabatan' => 'Sekretaris Pendapatan Daerah',

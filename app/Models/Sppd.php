@@ -21,10 +21,10 @@ class Sppd extends Model
     protected $dates = ['tgl_berangkat' , 'tgl_kembali'];
 
     // Relasi antar Tabel
-    // public function pegawai()
-    // {
-    //     return $this->belongsToMany(Pegawai::class, 'nama', 'memerintah_pegawai_nama');
-    // }
+    public function diperintahs()
+    {
+        return $this->hasMany(Diperintah::class, 'sppd_id');
+    }
 
     public function kegiatan()
     {
@@ -55,11 +55,6 @@ class Sppd extends Model
     public function divisi()
     {
         return $this->belongsTo(Divisi::class, 'divisi_id');
-    }
-
-    public function diperintahPegawai()
-    {
-        return $this->belongsTo(Pegawai::class, 'diperintah_pegawai_nama', 'nama');
     }
 
     public function memerintahPegawai()

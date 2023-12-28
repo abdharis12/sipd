@@ -36,7 +36,7 @@ class CetaksppdController extends Controller
                             ->where('id', $id)
                             ->first(),
 
-            'pegawais' => Sppd::with('diperintahPegawai')->first(),
+            'pegawai' => Sppd::with('diperintahs')->first(),
             'kabans' => Sppd::with('memerintahPegawai')->first()
         ]);
     }

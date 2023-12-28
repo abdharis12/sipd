@@ -42,7 +42,6 @@ class DashboardController extends Controller
             "jumlah_pegawai" => Pegawai::count(),
             "total_sppd" => Sppd::count(),
             "total_anggaran" => Kegiatan::sum('jumlah'),
-            "total_biaya_spd" => Sppd::sum('kegiatan_nilai'),
             "kegiatan" => $kegiatan,
             "jumlah" => $jumlah,
             "bulan" => $bulan,

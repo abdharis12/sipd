@@ -17,7 +17,13 @@ class PegawaiFactory extends Factory
     public function definition()
     {
         return [
-            //
+            'nip' => $this->faker->randomNumber(9, true),
+            'nama' => $this->faker->name(),
+            'pangkat_gol' => $this->faker->sentence(5),
+            'jab_nama_jabatan' => $this->faker->sentence(5),
+            'alamat' => $this->faker->sentence(5),
+            'no_hp'	=> $this->faker->numberBetween(1, 10),
+            'email' => $this->faker->unique()->safeEmail(),
         ];
     }
 }

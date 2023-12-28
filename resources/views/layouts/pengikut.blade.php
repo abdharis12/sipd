@@ -1,4 +1,4 @@
-@extends('main', ['title' => 'Input Pengikut'])
+@extends('main', ['title' => 'Data Pengikut'])
 
 @section('main-content')
 
@@ -46,7 +46,7 @@
 
             <!-- /.card-header -->
             <div class="card-body">
-              <table id="table1" class="table table-bordered table-striped">
+              <table id="tablepengikut" class="table table-bordered table-striped">
                 <thead>
                     <tr>
                       <th>#</th>

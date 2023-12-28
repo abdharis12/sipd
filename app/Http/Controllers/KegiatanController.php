@@ -126,10 +126,10 @@ class KegiatanController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Request $request, $id)
+    public function destroy($id)
     {
         //hapus data
-        $request = Kegiatan::destroy($id);
+        Kegiatan::destroy($id);
         return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil dihapus!');
     }
 }

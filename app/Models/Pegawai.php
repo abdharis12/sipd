@@ -22,9 +22,10 @@ class Pegawai extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function golongan(): BelongsTo
+
+    public function pegawai(): HasOne
     {
-        return $this->belongsTo(Golongan::class);
+        return $this->hasOne(Golongan::class, 'golongan',  'pangkat_gol');
     }
 
     /**
@@ -32,9 +33,9 @@ class Pegawai extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function jabatan(): BelongsTo
+    public function jabatan(): HasOne
     {
-        return $this->belongsTo(Jabatan::class);
+        return $this->hasOne(Jabatan::class, 'nama_jabatan', 'jab_nama_jabatan');
     }
 
     /**

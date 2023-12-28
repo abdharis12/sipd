@@ -105,7 +105,8 @@
               <div class="form-group col-md-12">
                 <label for="jumlah">Jumlah</label>
                       <input type="text" id="jumlah" name="jumlah" class="form-control @error('jumlah') is-invalid @enderror" value="{{ old ('jumlah') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
-                @error('jumlah')
+
+                      @error('jumlah')
                 <div class="invalid-feedback">
                   {{ $message }}
                 </div>

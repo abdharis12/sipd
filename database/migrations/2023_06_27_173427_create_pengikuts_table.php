@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('pengikuts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('sppd_id');
+            $table->unsignedBigInteger('sppd_id')->constrained('sppds')->onDelete('cascade');
             $table->string('nip_pengikut');
             $table->string('nama_pengikut');
             $table->string('jabatan_pengikut');

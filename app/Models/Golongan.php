@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Pegawai;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Golongan extends Model
 {
@@ -16,8 +17,8 @@ class Golongan extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function pegawai(): HasOne
+    public function pegawai(): HasMany
     {
-        return $this->hasOne(Pegawai::class);
+        return $this->hasMany(Pegawai::class);
     }
 }

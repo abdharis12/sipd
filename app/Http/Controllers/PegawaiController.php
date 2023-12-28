@@ -7,6 +7,7 @@ use App\Models\Pegawai;
 use App\Models\Golongan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Prophecy\Doubler\Generator\Node\ReturnTypeNode;
 
 class PegawaiController extends Controller
 {
@@ -89,7 +90,6 @@ class PegawaiController extends Controller
         //memasukan data kedalam form edit
         return view('layouts.pegawai.edit', [
             'pegawai' => $pegawai,
-            'data' => Pegawai::all(),
             'golongan_peg' => Golongan::all(),
             'jabatan_peg' => Jabatan::all(),
             'tittle' => 'Edit Data Pegawai'

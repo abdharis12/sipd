@@ -31,7 +31,7 @@
                 <input value="{{ old ('nip', $pegawai->nip) }}" type="text" id="nip" name="nip" class="form-control @error('nip') is-invalid @enderror" autofocus>
                 @error('nip')
                   <div class="invalid-feedback">
-                    {{ $message }}                                    
+                    {{ $message }}
                   </div>
                 @enderror
               </div>
@@ -41,7 +41,7 @@
                   <input type="text" id="nama" name="nama" class="form-control @error('nama') is-invalid @enderror" value="{{ old ('nama', $pegawai->nama) }}">
                   @error('nama')
                   <div class="invalid-feedback">
-                    {{ $message }}                                    
+                    {{ $message }}
                   </div>
                   @enderror
                 </div>
@@ -62,7 +62,7 @@
                       </div>
                   @enderror
               </div>
-              
+
               <div class="form-group">
                 <label for="jab_nama_jabatan">Jabatan</label>
                 <select id="jab_nama_jabatan" name="jab_nama_jabatan" class="form-control @error('jab_nama_jabatan') is-invalid @enderror">
@@ -75,7 +75,7 @@
                 </select>
                     @error('jab_nama_jabatan')
                     <div class="invalid-feedback">
-                        {{ $message }}                                    
+                        {{ $message }}
                     </div>
                     @enderror
               </div>
@@ -85,37 +85,37 @@
                 <textarea id="alamat" name="alamat" class="form-control @error('alamat') is-invalid @enderror">{{ old ('alamat', $pegawai->alamat) }}</textarea>
                 @error('alamat')
                 <div class="invalid-feedback">
-                  {{ $message }}                                    
+                  {{ $message }}
                 </div>
                 @enderror
-              </div> 
+              </div>
 
               <div class="form-group">
                   <label for="no_hp">No Handphone</label>
                   <input type="text" id="no_hp" name="no_hp" class="form-control @error('no_hp') is-invalid @enderror" value="{{ old ('no_hp', $pegawai->no_hp) }}">
                   @error('no_hp')
                   <div class="invalid-feedback">
-                    {{ $message }}                                    
+                    {{ $message }}
                   </div>
                   @enderror
-              </div> 
+              </div>
 
               <div class="form-group">
                   <label for="email">Email</label>
                   <input type="text" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old ('email', $pegawai->email) }}">
                   @error('email')
                   <div class="invalid-feedback">
-                    {{ $message }}                                    
+                    {{ $message }}
                   </div>
                   @enderror
-              </div> 
+              </div>
 
               <div class="form-group justify-content-between">
                   <a href="{{ route('pegawai.index') }}" class="btn btn-secondary">Kembali</a>
                   <input type="submit" value="Simpan Data" class="btn btn-primary">
               </div>
-            </div><!-- /.card-body --> 
-                   
+            </div><!-- /.card-body -->
+
         </div>  <!-- /.card -->
       </div><!-- /.col -->
     </div><!-- /.row -->

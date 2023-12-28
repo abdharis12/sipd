@@ -31,8 +31,6 @@
   <link rel="stylesheet" href="{{ asset ('template/plugins/daterangepicker/daterangepicker.css') }}">
   <!-- summernote -->
   <link rel="stylesheet" href="{{ asset ('template/plugins/summernote/summernote-bs4.min.css') }}">
-  <!-- full calender -->
-  <link rel="stylesheet" href="{{ asset ('template/plugins/fullcalendar/main.css') }}">
   <!-- DataTables -->
   <link rel="stylesheet" href="{{ asset ('template/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css') }}">
   <link rel="stylesheet" href="{{ asset ('template/plugins/datatables-responsive/css/responsive.bootstrap4.min.css') }}">
@@ -84,9 +82,6 @@
 <!-- daterangepicker -->
 <script src="{{ asset ('template/plugins/moment/moment.min.js') }}"></script>
 <script src="{{ asset ('template/plugins/daterangepicker/daterangepicker.js') }}"></script>
-<!-- fullCalendar 2.2.5 -->
-<script src="{{ asset ('template/plugins/fullcalendar/main.js') }}"></script>
-<script src="{{ asset ('template/plugins/moment/moment.min.js') }}"></script>
 <!-- Tempusdominus Bootstrap 4 -->
 <script src="{{ asset ('template/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js') }}"></script>
 <!-- Summernote -->
@@ -371,6 +366,13 @@
     })
 </script>
 
+{{-- Input mask biaya transportasi --}}
+<script>
+    $(document).ready(function(){
+        $('#biaya_transportasi').inputmask()
+    })
+</script>
+
 {{-- Date TimePicker --}}
 <script>
       //Date picker
@@ -454,6 +456,48 @@
             $('#jabatan_pengikut').val(jabatan);
         });
     });
+</script>
+
+{{-- Inputan Otomatis Diperintah --}}
+<script>
+    $(document).ready(function () {
+        // Fungsi ini akan dipanggil saat pengguna memilih nama pengikut
+        $('#nama_diperintah').on('change', function () {
+            // Dapatkan nilai yang dipilih oleh pengguna
+            var selectedOption = $(this).find('option:selected');
+
+            // Ambil nilai NIP, pangkat dan Jabatan dari atribut data
+            var nip = selectedOption.data('nip');
+            var jabatan = selectedOption.data('jabatan');
+            var pangkat = selectedOption.data('pangkat');
+
+            // Isi nilai NIP dan Jabatan ke input sesuai
+            $('#nip_diperintah').val(nip);
+            $('#jabatan_diperintah').val(jabatan);
+            $('#pangkat_gol_diperintah').val(pangkat);
+        });
+    });
+</script>
+
+{{-- Input mask biaya penginapan --}}
+<script>
+    $(document).ready(function(){
+        $('.dd').inputmask()
+    })
+</script>
+
+{{-- Input mask biaya kendaraan --}}
+<script>
+    $(document).ready(function(){
+        $('#biaya_kendaraan').inputmask()
+    })
+</script>
+
+{{-- Input mask biaya inap --}}
+<script>
+    $(document).ready(function(){
+        $('#biaya_inap').inputmask()
+    })
 </script>
 
 @yield('script')

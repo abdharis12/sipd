@@ -17,7 +17,7 @@ class GolonganSeeder extends Seeder
     {
         //data pertama
         DB::table('golongans')->insert([
-            'golongan' => 'IV / b',
+            'golongan' => 'IV/b',
             'nama_golongan' => 'Pembina Tingkat I',
             'uraian' => 'Kepala Badan Pendapatan Daerah',
             'updated_at' => now(),
@@ -26,7 +26,7 @@ class GolonganSeeder extends Seeder
 
         //data pertama
         DB::table('golongans')->insert([
-            'golongan' => 'IV / a',
+            'golongan' => 'IV/a',
             'nama_golongan' => 'Pembina',
             'uraian' => 'Sekretaris Pendapatan Daerah',
             'updated_at' => now(),
@@ -35,16 +35,16 @@ class GolonganSeeder extends Seeder
 
         //data pertama
         DB::table('golongans')->insert([
-            'golongan' => 'III / d',
+            'golongan' => 'III/d',
             'nama_golongan' => 'Penata Tingkat I',
             'uraian' => 'Kepala Bidang Pendapatan Daerah',
             'updated_at' => now(),
             'created_at' => now()
         ]);
-        
+
         //data pertama
         DB::table('golongans')->insert([
-            'golongan' => 'III / c',
+            'golongan' => 'III/c',
             'nama_golongan' => 'Penata',
             'uraian' => 'Kasubbid',
             'updated_at' => now(),
@@ -53,7 +53,7 @@ class GolonganSeeder extends Seeder
 
         //data pertama
         DB::table('golongans')->insert([
-            'golongan' => 'III / b',
+            'golongan' => 'III/b',
             'nama_golongan' => 'Penata Muda Tingkat I',
             'uraian' => 'Kasubbid',
             'updated_at' => now(),
@@ -62,7 +62,7 @@ class GolonganSeeder extends Seeder
 
         //data kedua
         DB::table('golongans')->insert([
-            'golongan' => 'III / a',
+            'golongan' => 'III/a',
             'nama_golongan' => 'Penata Muda',
             'uraian' => 'Staf',
             'updated_at' => now(),

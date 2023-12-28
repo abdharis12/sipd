@@ -119,9 +119,9 @@
                         </td>
 
                         <td style="width: 90%">
-                          {{ $pegawais->diperintahPegawai->nama }}<br>
-                          {{ $pegawais->diperintahPegawai->pangkat_gol }} <br>
-                          {{ $pegawais->diperintahPegawai->jab_nama_jabatan }}
+                          {{ $pegawai->diperintahs->nama_diperintah }}<br>
+                          {{ $pegawai->diperintahs->pangkat_gol_diperintah }} <br>
+                          {{ $pegawai->diperintahs->jabatan_diperintah }}
                         </td>
                       </table>
                     </td>

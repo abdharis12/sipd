@@ -1,18 +1,10 @@
 @extends('main')
-
 @section('main-content')
+@include('partials.navbar')
+@include('partials.sidebar')
 
-  <!-- Navbar -->
-    @include('partials.navbar')
-  <!-- /.navbar -->
-
-  <!-- Main Sidebar -->
-    @include('partials.sidebar')
-  <!--/.Main Sidebar -->
-
- <!-- Content Wrapper. Contains page content -->
- <div class="content-wrapper">
-  <!-- Content Header (Page header) -->
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
 
   <!-- Main content -->
   <section class="content">

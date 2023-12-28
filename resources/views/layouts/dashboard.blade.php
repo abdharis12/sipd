@@ -64,7 +64,7 @@
             <!-- small box -->
             <div class="small-box bg-warning">
               <div class="inner">
-                <h3>{{ Str::rupiah($total_biaya_spd) }}</h3>
+                <h3>ff</h3>
 
                 <p>Total Biaya Perjalanan Dinas</p>
               </div>
@@ -79,7 +79,7 @@
             <!-- small box -->
             <div class="small-box bg-danger">
               <div class="inner">
-                <h3>{{ Str::rupiah($total_anggaran) }}</h3>
+                <h3>ff</h3>
 
                 <p>Total Anggaran</p>
               </div>

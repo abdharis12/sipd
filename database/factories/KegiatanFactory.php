@@ -18,6 +18,14 @@ class KegiatanFactory extends Factory
     {
         return [
             //
+            'kode_rek' => $this->faker->randomNumber(9, true),
+            'nama_kegiatan' => $this->faker->name(),
+            'pegawai_nama' => \App\Models\Pegawai::factory()->create()->nama,
+            'pegawai_jab_nama_jabatan' => \App\Models\Pegawai::factory()->create()->jab_nama_jabatan,
+            'ben_pegawai_nama' => \App\Models\Pegawai::factory()->create()->nama,
+            'ben_pegawai_jab_nama_jabatan' => \App\Models\Pegawai::factory()->create()->jab_nama_jabatan,
+            'jumlah' => rand(1000000, 20000000),
+            'ket' => $this->faker->sentence(1),
         ];
     }
 }

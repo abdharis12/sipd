@@ -8,7 +8,6 @@ use App\Models\Kegiatan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Divisi;
-use Illuminate\Support\Facades\View;
 
 class SppdController extends Controller
 {
@@ -21,10 +20,12 @@ class SppdController extends Controller
     {
         //menampilkan data
         return view('layouts.sppd', [
-            'sppds' => Sppd::with('divisi')->get(),
-            'divisi' => Divisi::get(),
-            'var_pegawai' => Pegawai::get(),
-            'var_kegiatan' => Kegiatan::get(),
+            'sppds' => Sppd::with('divisi')
+                            ->get(),
+
+            'divisi' => Divisi::select('id', 'kode_bidang')->get(),
+            'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
+            'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
             'tittle' => 'Surat Perintah Perjalanan Dinas'
         ]);
     }
@@ -54,7 +55,6 @@ class SppdController extends Controller
         $validatedData = $request->validate([
             // 'no_sppd' => 'required|unique:sppds',
             'memerintah_pegawai_nama' => 'required',
-            'diperintah_pegawai_nama' => 'required',
             'tingkat_perjalanan_dinas' => 'required',
             'maksud' => 'required|max:255',
             'tempat_berangkat' => 'required',
@@ -64,7 +64,6 @@ class SppdController extends Controller
             'tgl_berangkat' => 'required|date',
             'tgl_kembali' => 'required',
             'kegiatan_kode_rek' => 'required',
-            'kegiatan_nilai' => 'required',
             'tgl_surat' => 'required',
             'ket' => 'required',
             'divisi_id' => 'required'
@@ -99,10 +98,9 @@ class SppdController extends Controller
          //memasukan data kedalam form edit
          return view('layouts.sppd.edit', [
             'var_sppd' => $sppd,
-            'data_sppd' => Sppd::get(),
-            'var_pegawai' => Pegawai::get(),
-            'var_kegiatan' => Kegiatan::get(),
-            'var_divisi' => Divisi::get(),
+            'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
+            'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
+            'divisi' => Divisi::select('id', 'kode_bidang')->get(),
             'tittle' => 'Edit Data SPPD'
         ]);
     }
@@ -120,7 +118,6 @@ class SppdController extends Controller
         $validatedData = $request->validate([
             // 'no_sppd' => 'required|max:255',
             'memerintah_pegawai_nama' => 'required',
-            'diperintah_pegawai_nama' => 'required',
             'tingkat_perjalanan_dinas' => 'required',
             'maksud' => 'required|max:255',
             'tempat_berangkat' => 'required',
@@ -130,7 +127,6 @@ class SppdController extends Controller
             'tgl_berangkat' => 'required',
             'tgl_kembali' => 'required',
             'kegiatan_kode_rek' => 'required',
-            'kegiatan_nilai' => 'required',
             'tgl_surat' => 'required',
             'ket' => 'required'
         ]);

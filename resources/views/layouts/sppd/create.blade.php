@@ -50,23 +50,6 @@
                     @enderror
             </div>
 
-              <div class="form-group">
-                <label for="diperintah_pegawai_nama">Pegawai yang Perintah *</label>
-                <select id="diperintah_pegawai_nama" name="diperintah_pegawai_nama" class="form-control @error('diperintah_pegawai_nama') is-invalid @enderror">
-                      <option value="">-- Pilih Salah Satu --</option>
-                      @foreach ($var_pegawai as $item)
-                            <option value="{{ $item->nama }}" {{ old('diperintah_pegawai_nama') == $item->nama ? 'selected' : null }}>
-                                {{ $item->nama }} - ({{ $item->jab_nama_jabatan}})
-                            </option>
-                      @endforeach
-                </select>
-                    @error('diperintah_pegawai_nama')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                    @enderror
-            </div>
-
             <div class="form-group">
                 <label for="tingkat_perjalanan_dinas">Tingkat Perjalanan Dinas *</label>
                 <select id="tingkat_perjalanan_dinas"
@@ -77,6 +60,8 @@
                     <option value="B" {{ old('tingkat_perjalanan_dinas') == 'B' ? 'selected' : '' }}>B</option>
                     <option value="C" {{ old('tingkat_perjalanan_dinas') == 'C' ? 'selected' : '' }}>C</option>
                     <option value="D" {{ old('tingkat_perjalanan_dinas') == 'D' ? 'selected' : '' }}>D</option>
+                    <option value="E" {{ old('tingkat_perjalanan_dinas') == 'E' ? 'selected' : '' }}>E</option>
+                    <option value="F" {{ old('tingkat_perjalanan_dinas') == 'F' ? 'selected' : '' }}>F</option>
                 </select>
                 @error('tingkat_perjalanan_dinas')
                 <div class="invalid-feedback">
@@ -122,47 +107,6 @@
 
               <div class="row justify-content-start">
                 <div class="form-group col-md-6">
-                    <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
-                    <select id="lama_perjalanan"
-                            name="lama_perjalanan"
-                            class="form-control @error('lama_perjalanan') is-invalid @enderror">
-                        <option value="">-- Pilih Salah Satu --</option>
-                        <option value="1 (Satu) Hari" {{ old('lama_perjalanan') == '1 (Satu) Hari' ? 'selected' : '' }}>1 (Satu) Hari</option>
-                        <option value="2 (Dua) Hari" {{ old('lama_perjalanan') == '2 (Dua) Hari' ? 'selected' : '' }}>2 (Dua) Hari</option>
-                        <option value="3 (Tiga) Hari" {{ old('lama_perjalanan') == '3 (Tiga) Hari' ? 'selected' : '' }}>3 (Tiga) Hari</option>
-                        <option value="4 (Empat) Hari" {{ old('lama_perjalanan') == '4 (Empat) Hari' ? 'selected' : '' }}>4 (Empat) Hari</option>
-                        <option value="5 (Lima) Hari" {{ old('lama_perjalanan') == '5 (Lima) Hari' ? 'selected' : '' }}>5 (Lima) Hari</option>
-                    </select>
-                    @error('lama_perjalanan')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                    @enderror
-                </div>
-
-                <div class="form-group col-md-6">
-                    <label for="kendaraan">Kendaraan *</label>
-                    <select id="kendaraan"
-                            name="kendaraan"
-                            class="form-control @error('kendaraan') is-invalid @enderror">
-                        <option value="">-- Pilih Salah Satu --</option>
-                        <option value="BG 21 DZ" {{ old('kendaraan') == 'BG 21 DZ' ? 'selected' : '' }}>BG 21 DZ</option>
-                        <option value="BG 211 DZ" {{ old('kendaraan') == 'BG 211 DZ' ? 'selected' : '' }}>BG 211 DZ</option>
-                        <option value="BG 212 DZ" {{ old('kendaraan') == 'BG 212 DZ' ? 'selected' : '' }}>BG 212 DZ</option>
-                        <option value="BG 213 DZ" {{ old('kendaraan') == 'BG 213 DZ' ? 'selected' : '' }}>BG 213 DZ</option>
-                        <option value="BG 214 DZ" {{ old('kendaraan') == 'BG 214 DZ' ? 'selected' : '' }}>BG 214 DZ</option>
-                        <option value="BG 215 DZ" {{ old('kendaraan') == 'BG 215 DZ' ? 'selected' : '' }}>BG 215 DZ</option>
-                    </select>
-                    @error('kendaraan')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                    @enderror
-                </div>
-              </div>
-
-              <div class="row justify-content-start">
-                <div class="form-group col-md-6">
                     <label for="tgl_berangkat">Tanggal Berangkat *</label>
                     <div class="input-group date" id="tgl_berangkat" data-target-input="nearest">
                     <input type="teks" id="tgl_berangkat" name="tgl_berangkat"  class="form-control datetimepicker-input @error('tgl_berangkat') is-invalid @enderror" data-target="#tgl_berangkat" value="{{ old ('tgl_berangkat') }}">
@@ -195,33 +139,62 @@
 
               <div class="row justify-content-start">
                 <div class="form-group col-md-6">
-                    <label for="kegiatan_kode_rek">Kode Rekening *</label>
-                    <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
+                    <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
+                    <select id="lama_perjalanan"
+                            name="lama_perjalanan"
+                            class="form-control @error('lama_perjalanan') is-invalid @enderror">
                         <option value="">-- Pilih Salah Satu --</option>
-                        @foreach ($var_kegiatan as $item)
-                                <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
-                                    {{ $item->kode_rek }}
-                                </option>
-                        @endforeach
+                        <option value="1" {{ old('lama_perjalanan') == '1' ? 'selected' : '' }}>1 (Satu) Hari</option>
+                        <option value="2" {{ old('lama_perjalanan') == '2' ? 'selected' : '' }}>2 (Dua) Hari</option>
+                        <option value="3" {{ old('lama_perjalanan') == '3' ? 'selected' : '' }}>3 (Tiga) Hari</option>
+                        <option value="4" {{ old('lama_perjalanan') == '4' ? 'selected' : '' }}>4 (Empat) Hari</option>
+                        <option value="5" {{ old('lama_perjalanan') == '5' ? 'selected' : '' }}>5 (Lima) Hari</option>
                     </select>
-                        @error('kegiatan_kode_rek')
-                        <div class="invalid-feedback">
-                            {{ $message }}
-                        </div>
-                        @enderror
+                    @error('lama_perjalanan')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
                 </div>
 
                 <div class="form-group col-md-6">
-                    <label for="kegiatan_nilai">Anggaran yang Dibutuhkan *</label>
-
-                    <input type="text" id="kegiatan_nilai" name="kegiatan_nilai" class="form-control @error('kegiatan_nilai') is-invalid @enderror" value="{{ old ('kegiatan_nilai') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
-                    @error('kegiatan_nilai')
+                    <label for="kendaraan">Kendaraan *</label>
+                    <select id="kendaraan"
+                            name="kendaraan"
+                            class="form-control @error('kendaraan') is-invalid @enderror">
+                        <option value="">-- Pilih Salah Satu --</option>
+                        <option value="BG 21 DZ" {{ old('kendaraan') == 'BG 21 DZ' ? 'selected' : '' }}>BG 21 DZ</option>
+                        <option value="BG 211 DZ" {{ old('kendaraan') == 'BG 211 DZ' ? 'selected' : '' }}>BG 211 DZ</option>
+                        <option value="BG 212 DZ" {{ old('kendaraan') == 'BG 212 DZ' ? 'selected' : '' }}>BG 212 DZ</option>
+                        <option value="BG 213 DZ" {{ old('kendaraan') == 'BG 213 DZ' ? 'selected' : '' }}>BG 213 DZ</option>
+                        <option value="BG 214 DZ" {{ old('kendaraan') == 'BG 214 DZ' ? 'selected' : '' }}>BG 214 DZ</option>
+                        <option value="BG 215 DZ" {{ old('kendaraan') == 'BG 215 DZ' ? 'selected' : '' }}>BG 215 DZ</option>
+                    </select>
+                    @error('kendaraan')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
                     @enderror
                 </div>
               </div>
+
+            <div class="form-group col-md-12">
+                <label for="kegiatan_kode_rek">Kode Rekening *</label>
+                <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
+                    <option value="">-- Pilih Salah Satu --</option>
+                        @foreach ($var_kegiatan as $item)
+                                <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
+                                    {{ $item->kode_rek }}
+                                </option>
+                        @endforeach
+                </select>
+                    @error('kegiatan_kode_rek')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+            </div>
+
 
               <div class="form-group">
                 <label for="tgl_surat">Tanggal Surat *</label>
@@ -260,3 +233,5 @@
   </div><!-- /.modal-dialog -->
 </div><!-- /.modal-fade -->
 <!-- Development with love by Abdul Haris -->
+
+
