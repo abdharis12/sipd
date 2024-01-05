@@ -47,7 +47,7 @@
 
         <div class="form-group modal-footer justify-content-between">
             <a href="{{ route('golongan.index') }}" class="btn btn-secondary">Kembali</a>
-            <input type="submit" value="Tambah Data" class="btn btn-primary">
+            <input type="submit" value="Simpan Data Golongan" class="btn btn-primary">
         </div>
 
         </div>

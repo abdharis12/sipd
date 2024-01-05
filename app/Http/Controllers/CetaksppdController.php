@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Sppd;
-use App\Models\Pegawai;
 use App\Http\Controllers\Controller;
 
 class CetaksppdController extends Controller
@@ -22,22 +21,21 @@ class CetaksppdController extends Controller
             ]);
     }
 
-    public function cetak_spt($id)
+    public function cetak_spt(Sppd $sppd)
     {
         // Mengecek keamanan dan melakukan redirect ke halaman 404 jika id sppd tidak sama dengan sppd_id
-        $sppd = Sppd::find($id);
-        if (!$sppd || $sppd->id != $id) {
+        $_sppd = Sppd::find($sppd->id);
+        if (!$_sppd || $sppd->id != $_sppd->id) {
             abort(404);
         }
 
         return view('layouts.cetak_sppd.surat_spt',[
             'tittle' => 'Cetak Surat Perintah Tugas',
-            'sppds' => Sppd::with('dasar', 'pengikuts')
-                            ->where('id', $id)
+            'sppds' => Sppd::with('dasar', 'pengikuts', 'diperintahs')
+                            ->where('id', $sppd->id)
                             ->first(),
 
-            'pegawai' => Sppd::with('diperintahs')->first(),
-            'kabans' => Sppd::with('memerintahPegawai')->first()
+            'kabans' => Sppd::with('memerintahPegawai')->find($sppd->id)
         ]);
     }
 
@@ -50,12 +48,11 @@ class CetaksppdController extends Controller
 
         return view('layouts.cetak_sppd.surat_sppd',[
             'tittle' => 'Cetak Surat Perintah Perjalanan Dinas',
-            'sppds' => Sppd::with('dasar', 'pengikuts')
+            'sppds' => Sppd::with('dasar', 'pengikuts', 'diperintahs')
                             ->where('id', $id)
                             ->first(),
 
-            'pegawais' => Sppd::with('diperintahPegawai')->first(),
-            'kabans' => Sppd::with('memerintahPegawai')->first()
+            'kabans' => Sppd::with('memerintahPegawai')->find($id)
         ]);
     }
 
@@ -69,12 +66,11 @@ class CetaksppdController extends Controller
 
         return view('layouts.cetak_sppd.cetak_lampiran',[
             'tittle' => 'Cetak Lampiran',
-            'sppds' => Sppd::with('dasar', 'pengikuts')
+            'sppds' => Sppd::with('dasar', 'pengikuts', 'diperintahs')
                             ->where('id', $id)
                             ->first(),
 
-            'pegawais' => Sppd::with('diperintahPegawai')->first(),
-            'kabans' => Sppd::with('memerintahPegawai')->first()
+            'kabans' => Sppd::with('memerintahPegawai')->find($id)
         ]);
     }
 }

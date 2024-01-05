@@ -59,7 +59,7 @@ class Sppd extends Model
 
     public function memerintahPegawai()
     {
-        return $this->belongsTo(Pegawai::class, 'memerintah_pegawai_nama', 'jab_nama_jabatan');
+        return $this->hasOne(Pegawai::class, 'jab_nama_jabatan', 'memerintah_pegawai_nama');
     }
 
     public static function boot()
@@ -77,7 +77,7 @@ class Sppd extends Model
             } catch (\Exception $e) {
                 // Tangani exception, log, atau batalkan transaksi
                 DB::rollBack();
-                throw $e;
+                throw new \Exception('data SPPD gagal disimpan ' . $e->getMessage());
             }
         });
     }

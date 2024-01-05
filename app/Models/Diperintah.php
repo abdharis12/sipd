@@ -13,7 +13,7 @@ class Diperintah extends Model
     protected $guarded = ['id'];
 
     public function sppd(){
-        return $this->belongsTo(Sppd::class, 'sppd_id', 'id');
+        return $this->belongsTo(Sppd::class, 'sppd_id');
     }
 
     public function pegawai(){

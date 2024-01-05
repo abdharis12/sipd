@@ -106,7 +106,7 @@
                 </div><!-- /.card-body -->
                     <div class="form-group modal-footer justify-content-between">
                         <a href="{{ route('pegawai.index') }}" class="btn btn-secondary">Kembali</a>
-                        <input type="submit" value="Tambah Data" class="btn btn-primary">
+                        <input type="submit" value="Simpan Data Pegawai" class="btn btn-primary">
                     </div>
                 </form>
             </div><!-- /.modal-body -->

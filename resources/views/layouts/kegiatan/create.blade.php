@@ -115,7 +115,7 @@
 
               <div class="form-group col-md-12">
                   <label for="ket">Keterangan</label>
-                  <input type="hidden" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket') }}">
+                  <input type="text" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket') }}">
                   <trix-editor input="ket"></trix-editor>
                   @error('ket')
                   <div class="invalid-feedback">
@@ -128,7 +128,7 @@
 
             <div class="form-group modal-footer justify-content-between">
               <a href="{{ route('kegiatan.index') }}" class="btn btn-secondary">Kembali</a>
-              <input type="submit" value="Tambah Data" class="btn btn-primary">
+              <input type="submit" value="Simpan Data Kegiatan" class="btn btn-primary">
             </div>
 
             </form>

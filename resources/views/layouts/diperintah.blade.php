@@ -34,7 +34,7 @@
           <div class="card">
             <div class="card-header">
               <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
-              <a href="{{ route('sppd.diperintah.create', $sppd_index->id) }}" type="button" class="btn btn-primary float-right">
+              <a href="{{ route('sppd.diperintah.create', $sppd_index->id) }}" type="button" class="btn btn-primary float-right" id="createButton">
                 <i class="bi bi-plus-circle pr-2"></i>
                 Data Pegawai Diperintah
               </a>
@@ -52,10 +52,7 @@
                       <th>#</th>
                       <th>Pegawai yang Diperintah</th>
                       <th>Jabatan</th>
-                      <th>Golongan Perjalanan Dinas</th>
-                      <th>Uang Harian</th>
-                      <th>Inap (/Malam)</th>
-                      <th>Jumlah</th>
+                      <th>Pangkat / Golongan</th>
                       <th>Action</th>
                     </tr>
                 </thead>
@@ -66,10 +63,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $item->nama_diperintah }}</td>
                         <td>{{ $item->jabatan_diperintah }}</td>
-                        <td>{{ $item->gol_perjalanan_dinas }}</td>
-                        <td>{{ $item->uang_harian }}</td>
-                        <td>{{ $item->malam_inap }}</td>
-                        <td>{{ $item->jumlah_diperintah }}</td>
+                        <td>{{ $item->pangkat_gol_diperintah }}</td>
 
                         <td>
                           <a href="{{ route('sppd.diperintah.edit', [$sppd_index->id, $item->id]) }}" class="btn btn-info btn-sm mb-1">
@@ -108,6 +102,25 @@
 </div>
 <!-- /.content-wrapper -->
 @include('partials.footer')
+@endsection
+
+
+@section('script')
+<script>
+    // Memperoleh tombol "Data Pengikut"
+    const createButton = document.getElementById('createButton');
+
+    // Memperoleh tabel
+    const table = document.getElementById('tablediperintah');
+
+    // Memeriksa jumlah baris dalam tabel
+    if (table && table.rows.length > 1) {
+        createButton.classList.add('disabled');
+        createButton.onclick = function(event) {
+            event.preventDefault();
+        };
+    }
+</script>
 @endsection
 
 <!-- Developed with ❤️ by Abdul Haris https://abdul-haris.ahda.my.id -->

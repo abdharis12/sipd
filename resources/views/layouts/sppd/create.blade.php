@@ -3,7 +3,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header c-header">
-          <h4 class="modal-title">Tambah Data Surat Perjalanan Dinas</h4>
+          <h4 class="modal-title">Tambah Data Surat Perintah Perjalanan Dinas</h4>
           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">×</span>
           </button>
@@ -140,21 +140,27 @@
               <div class="row justify-content-start">
                 <div class="form-group col-md-6">
                     <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
-                    <select id="lama_perjalanan"
-                            name="lama_perjalanan"
-                            class="form-control @error('lama_perjalanan') is-invalid @enderror">
-                        <option value="">-- Pilih Salah Satu --</option>
-                        <option value="1" {{ old('lama_perjalanan') == '1' ? 'selected' : '' }}>1 (Satu) Hari</option>
-                        <option value="2" {{ old('lama_perjalanan') == '2' ? 'selected' : '' }}>2 (Dua) Hari</option>
-                        <option value="3" {{ old('lama_perjalanan') == '3' ? 'selected' : '' }}>3 (Tiga) Hari</option>
-                        <option value="4" {{ old('lama_perjalanan') == '4' ? 'selected' : '' }}>4 (Empat) Hari</option>
-                        <option value="5" {{ old('lama_perjalanan') == '5' ? 'selected' : '' }}>5 (Lima) Hari</option>
-                    </select>
-                    @error('lama_perjalanan')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                    <div class="d-flex">
+                        <select id="lama_perjalanan"
+                                name="lama_perjalanan"
+                                class="form-control @error('lama_perjalanan') is-invalid @enderror">
+                            <option value="">-- Pilih Salah Satu --</option>
+                            <option value="1" {{ old('lama_perjalanan') == '1' ? 'selected' : '' }}>1 (Satu)</option>
+                            <option value="2" {{ old('lama_perjalanan') == '2' ? 'selected' : '' }}>2 (Dua)</option>
+                            <option value="3" {{ old('lama_perjalanan') == '3' ? 'selected' : '' }}>3 (Tiga)</option>
+                            <option value="4" {{ old('lama_perjalanan') == '4' ? 'selected' : '' }}>4 (Empat)</option>
+                            <option value="5" {{ old('lama_perjalanan') == '5' ? 'selected' : '' }}>5 (Lima)</option>
+                        </select>
+                        @error('lama_perjalanan')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+
+                        <div class="input-group-append">
+                            <span class="input-group-text" id="basic-addon2">Hari</span>
+                        </div>
                     </div>
-                    @enderror
                 </div>
 
                 <div class="form-group col-md-6">
@@ -225,13 +231,15 @@
             </div><!-- /.card-body -->
               <div class="form-group modal-footer justify-content-between">
                 <a href="{{ route('sppd.index') }}" class="btn btn-secondary">Kembali</a>
-                <input type="submit" value="Tambah Data" class="btn btn-primary">
+                <input type="submit" value="Simpan Data Perjalanan Dinas" class="btn btn-primary">
               </div>
           </form>
       </div><!-- /.modal-body -->
     </div> <!-- /.modal-content -->
   </div><!-- /.modal-dialog -->
 </div><!-- /.modal-fade -->
+
+
 <!-- Development with love by Abdul Haris -->
 
 

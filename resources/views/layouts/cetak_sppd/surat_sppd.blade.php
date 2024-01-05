@@ -101,7 +101,9 @@
                   <tr>
                     <td style="width: 1%">2.</td>
                     <td colspan="2">Nama / NIP Pegawai yang diperintah</td>
-                    <td style="width: 52%">{{ $sppds->diperintah_pegawai_nama }} <br> {{ $pegawais->diperintahPegawai->nip }}</td>
+                    @foreach ($sppds->diperintahs as $item)
+                        <td style="width: 52%">{{ $item->nama_diperintah }} <br> {{ $item->nip_diperintah }}</td>
+                    @endforeach
                   </tr>
 
                   <tr>
@@ -117,8 +119,8 @@
                       Tingkat menurut peraturan Perjalanan Dinas
                     </td>
                     <td style="width: 52%">
-                      {{ $pegawais->diperintahPegawai->pangkat_gol }} <br>
-                      {{ $pegawais->diperintahPegawai->jab_nama_jabatan }} <br>
+                      {{ $sppds->diperintahs->pluck('pangkat_gol_diperintah')->implode('<br>') }}<br>
+                      {{ $sppds->diperintahs->pluck('jabatan_diperintah')->implode('<br>') }}<br>
                       {{ $sppds->tingkat_perjalanan_dinas }}
                     </td>
                   </tr>

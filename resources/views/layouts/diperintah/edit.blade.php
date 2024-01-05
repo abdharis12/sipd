@@ -30,37 +30,65 @@
             @csrf
           <div class="card-body">
 
-            <div class="form-group select_box">
-                <label for="nama_diperintah">Pegawai yang Diperintah *</label>
-                <select data-live-search="true" id="nama_diperintah" name="nama_diperintah" class="form-control @error('nama_diperintah') is-invalid @enderror">
+            <div class="row p-2">
+                <div class="form-group col-md-6 select_box">
+                  <label for="nama_diperintah">Pegawai yang Diperintah *</label>
 
-                  @foreach ($pegawai as $item)
-                      <option value="{{ $item->nama }}" data-nip="{{ $item->nip }}" data-jabatan="{{ $item->jab_nama_jabatan }}" {{ old('nama_diperintah', $diperintah->nama_diperintah) == $item->nama ? 'selected' : null }}>
-                        {{ $item->nama }}
-                      </option>
-                  @endforeach
-                </select>
-                @error('nama_diperintah')
-                  <div class="invalid-feedback">
-                     {{ $message }}
-                  </div>
+                  <select data-live-search="true" id="nama_diperintah" name="nama_diperintah" class="form-control @error('nama_diperintah') is-invalid @enderror">
+                    <option>-- Pilih Salah Satu --</option>
+                    @foreach ($pegawai as $item)
+                        <option value="{{ $item->nama }}" data-nip="{{ $item->nip }}" data-jabatan="{{ $item->jab_nama_jabatan }}" data-pangkat="{{ $item->pangkat_gol }}" {{ old('nama_diperintah', $diperintah->nama_diperintah) == $item->nama ? 'selected' : null }}>
+                          {{ $item->nama }}
+                        </option>
+                    @endforeach
+                  </select>
+
+                  @error('nama_diperintah')
+                    <div class="invalid-feedback">
+                      {{ $message }}
+                    </div>
+                  @enderror
+                </div>
+
+                <div class="form-group col-md-6 ">
+                    <label class="form-label">NIP</label>
+                    <input name="nip_diperintah" id="nip_diperintah" value="{{ old('nip_diperintah', $diperintah->nip_diperintah) }}" class="form-control form-control-md input @error('nip_diperintah') is-invalid @enderror" type="text" readonly>
+
+                    @error('nip_diperintah')
+                    <div class="invalid-feedback">
+                      {{ $message }}
+                    </div>
                 @enderror
+                </div>
             </div>
 
-            <div class="form-group">
-                <label class="form-label">NIP</label>
+            <div class="row p-2">
+                <div class="form-group col-md-6 ">
+                    <label class="form-label">Jabatan</label>
+                    <input name="jabatan_diperintah" id="jabatan_diperintah" value="{{ old('jabatan_diperintah', $diperintah->jabatan_diperintah) }}" class="form-control form-control-md input @error('jabatan_diperintah') is-invalid @enderror" type="text" readonly>
 
-                <input name="nip_diperintah" id="nip_diperintah" class="form-control form-control-lg input" value="{{ old('nip_diperintah', $diperintah->nip_diperintah) }}" type="text" readonly> <!-- Tambahkan atribut readonly -->
-            </div>
+                    @error('jabatan_diperintah')
+                        <div class="invalid-feedback">
+                        {{ $message }}
+                        </div>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label class="form-label">Jabatan</label>
-                <input name="jabatan_diperintah" id="jabatan_diperintah" class="form-control form-control-lg input" value="{{ old('jabatan_diperintah', $diperintah->jabatan_diperintah) }}" type="text" readonly> <!-- Tambahkan atribut readonly -->
+                <div class="form-group col-md-6 ">
+                    <label class="form-label">Pangkat/Golongan</label>
+                    <input name="pangkat_gol_diperintah" id="pangkat_gol_diperintah" value="{{ old('pangkat_gol_diperintah', $diperintah->pangkat_gol_diperintah) }}" class="form-control form-control-md input @error('pangkat_gol_diperintah') is-invalid @enderror" type="text" readonly>
+
+                    @error('pangkat_gol_diperintah')
+                        <div class="invalid-feedback">
+                        {{ $message }}
+                        </div>
+                    @enderror
+                </div>
             </div>
 
               <div class="form-group justify-content-between">
                 <a href="{{ route('sppd.diperintah.index', $sppd) }}" class="btn btn-secondary">Kembali</a>
-                <input type="submit" value="Simpan Data" class="btn btn-primary">
+                <input type="submit" value="Ubah Data" class="btn btn-primary">
               </div>
 
           </div><!-- /.card-body -->

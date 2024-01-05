@@ -44,7 +44,7 @@
             <div class="card-header">
               <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
               <a href="{{ route('sppd.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-sppd">
-                <i class="bi bi-plus-circle pr-2"></i>Data SPPD</a>
+                <i class="bi bi-plus-circle pr-2"></i>Data Surat Perintah Perjalanan Dinas</a>
             </div>
             <!-- /.card-header -->
             <div class="card-body">

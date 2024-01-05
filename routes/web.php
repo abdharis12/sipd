@@ -73,7 +73,7 @@ Route::middleware(['auth'])->group(function(){
 
     // Route Cetak SPPD
     Route::resource('/cetak_sppd', CetaksppdController::class)->only(['index']);
-    Route::get('/cetak_spt/{id}', [CetaksppdController::class, 'cetak_spt'])->name('cetak_spt');
+    Route::get('/cetak_spt/{sppd}', [CetaksppdController::class, 'cetak_spt'])->name('cetak_spt');
     Route::get('/cetak_sppd/{id}', [CetaksppdController::class, 'cetak_sppd'])->name('cetak_sppd');
     Route::get('/cetak_lampiran/{id}', [CetaksppdController::class, 'cetak_lampiran'])->name('cetak_lampiran');
 

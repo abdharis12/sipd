@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Sppd;
 use App\Models\Pegawai;
 use App\Models\Kegiatan;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\SppdRequest;
 use App\Models\Divisi;
 
 class SppdController extends Controller
@@ -49,25 +49,10 @@ class SppdController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(SppdRequest $request)
     {
         //inisialisasi sebelum menambahkan data ke tabel
-        $validatedData = $request->validate([
-            // 'no_sppd' => 'required|unique:sppds',
-            'memerintah_pegawai_nama' => 'required',
-            'tingkat_perjalanan_dinas' => 'required',
-            'maksud' => 'required|max:255',
-            'tempat_berangkat' => 'required',
-            'tempat_tujuan' => 'required',
-            'lama_perjalanan' => 'required',
-            'kendaraan' => 'required',
-            'tgl_berangkat' => 'required|date',
-            'tgl_kembali' => 'required',
-            'kegiatan_kode_rek' => 'required',
-            'tgl_surat' => 'required',
-            'ket' => 'required',
-            'divisi_id' => 'required'
-        ]);
+        $validatedData = $request->validated();
 
         // memasukan data ke dalam tabel
         Sppd::create($validatedData);
@@ -112,24 +97,10 @@ class SppdController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(SppdRequest $request, $id)
     {
         //inisialisasi sebelum menambahkan data ke tabel
-        $validatedData = $request->validate([
-            // 'no_sppd' => 'required|max:255',
-            'memerintah_pegawai_nama' => 'required',
-            'tingkat_perjalanan_dinas' => 'required',
-            'maksud' => 'required|max:255',
-            'tempat_berangkat' => 'required',
-            'tempat_tujuan' => 'required',
-            'lama_perjalanan' => 'required',
-            'kendaraan' => 'required',
-            'tgl_berangkat' => 'required',
-            'tgl_kembali' => 'required',
-            'kegiatan_kode_rek' => 'required',
-            'tgl_surat' => 'required',
-            'ket' => 'required'
-        ]);
+        $validatedData = $request->validated();
 
         // memasukan data ke dalam tabel
         Sppd::where('id', $id)->update($validatedData);

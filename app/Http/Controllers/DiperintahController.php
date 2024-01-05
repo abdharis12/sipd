@@ -2,13 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AcuanBiaya;
-use App\Models\AcuanTransportasi;
+use App\Http\Requests\DiperintahRequest;
 use App\Models\Diperintah;
 use App\Models\Pegawai;
 use App\Models\Sppd;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class DiperintahController extends Controller
 {
@@ -38,17 +35,10 @@ class DiperintahController extends Controller
      */
     public function create(Sppd $sppd)
     {
-        $diperintah = Diperintah::with('sppd')
-                                ->where('sppd_id', $sppd->id)
-                                ->get();
-
         return view('layouts.diperintah.create', [
             'tittle' => 'Tambah Data Pegawai yang Diperintah',
             'sppd' => $sppd,
-            'pegawai' => Pegawai::select('id', 'nip', 'nama', 'jab_nama_jabatan', 'pangkat_gol')->get(),
-            'transkot' => AcuanTransportasi::select('kota_tujuan', 'biaya_transportasi')->get(),
-            'tingkat' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_penginapan')->get(),
-            'diperintah' => $diperintah
+            'pegawai' => Pegawai::select('id', 'nip', 'nama', 'jab_nama_jabatan', 'pangkat_gol')->get()
         ]);
     }
 
@@ -58,17 +48,12 @@ class DiperintahController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, Sppd $sppd)
+    public function store(DiperintahRequest $request, Sppd $sppd)
     {
-        $validateData = $request->validate([
-            'nama_diperintah' => [ 'required',
-                    Rule::unique('diperintahs', 'nama_diperintah')->where('sppd_id', $sppd->id)
-                ],
-           'nip_diperintah' => 'required',
-           'jabatan_diperintah' => 'required',
-        ]);
+        // Validasi data dengan rule menggunakan laravel request validation
+        $validatedData = $request->validated();
 
-        Diperintah::create($validateData + ['sppd_id' => $sppd->id]);
+        Diperintah::create($validatedData + ['sppd_id' => $sppd->id]);
 
         return to_route('sppd.diperintah.index', $sppd->id)->with('success', 'Data Diperintah Berhasil Ditambahkan!');
     }
@@ -99,7 +84,7 @@ class DiperintahController extends Controller
         return view('layouts.diperintah.edit', [
             'tittle' => 'Edit Data Pegawai yang Diperintah',
             'sppd' => $sppd,
-            'pegawai' => Pegawai::select('id', 'nip', 'nama', 'jab_nama_jabatan')->get(),
+            'pegawai' => Pegawai::select('id', 'nip', 'nama', 'jab_nama_jabatan', 'pangkat_gol')->get(),
             'diperintah' => $diperintah,
         ]);
     }
@@ -111,13 +96,9 @@ class DiperintahController extends Controller
      * @param  \App\Models\Diperintah  $diperintah
      * @return \Illuminate\Http\Response
      */
-    public function update(Sppd $sppd, Diperintah $diperintah, Request $request)
+    public function update(Sppd $sppd, Diperintah $diperintah, DiperintahRequest $request)
     {
-        $validateData = $request->validate([
-            'nama_diperintah' => 'required',
-           'nip_diperintah' => 'required',
-           'jabatan_diperintah' => 'required',
-        ]);
+        $validateData = $request->validated();
 
         $diperintah->update($validateData);
 

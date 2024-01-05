@@ -47,7 +47,7 @@ class PegawaiSeeder extends Seeder
 
         //data pertama
         DB::table('pegawais')->insert([
-            'nip' => '12345678910',
+            'nip' => '123456784910',
             'nama' => 'Anggun Purwaningsih, S.Kom',
             'pangkat_gol' => 'Penata Muda - III/a',
             'jab_nama_jabatan' => 'Staf Kasubbid I',
@@ -57,7 +57,7 @@ class PegawaiSeeder extends Seeder
         ]);
 
         DB::table('pegawais')->insert([
-            'nip' => '123456789',
+            'nip' => '12345633789',
             'nama' => 'Abdul Haris, S.Kom',
             'pangkat_gol' => 'Penata Muda Tingkat I - III/b',
             'jab_nama_jabatan' => 'Kasubbid I',

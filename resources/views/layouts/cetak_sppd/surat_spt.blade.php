@@ -105,6 +105,7 @@
                     <td style="width: 9%">Kepada</td>
                     <td style="width: 1%">:</td>
                     <td>
+                      @foreach ($sppds->diperintahs as $item)
                       <table class="table no-gap-table">
                         <td style="width: 9%">
                           Nama <br>
@@ -119,11 +120,12 @@
                         </td>
 
                         <td style="width: 90%">
-                          {{ $pegawai->diperintahs->nama_diperintah }}<br>
-                          {{ $pegawai->diperintahs->pangkat_gol_diperintah }} <br>
-                          {{ $pegawai->diperintahs->jabatan_diperintah }}
+                          {{ $item->nama_diperintah }}<br>
+                          {{ $item->pangkat_gol_diperintah }} <br>
+                          {{ $item->jabatan_diperintah }}
                         </td>
                       </table>
+                      @endforeach
                     </td>
                   </tr>
                 </table>

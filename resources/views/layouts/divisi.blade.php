@@ -34,7 +34,7 @@
             <div class="card-header">
               <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
               <a href="{{ route('divisi.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-lg">
-                <i class="bi bi-plus-circle pr-2"></i>Data Bidang</a>
+                <i class="bi bi-plus-circle pr-2"></i>Data Divisi</a>
             </div>
             <!-- /.card-header -->
             <div class="card-body">
@@ -42,8 +42,8 @@
                 <thead>
                     <tr>
                       <th>#</th>
-                      <th>Nama Bidang</th>
-                      <th>Kode Bidang</th>
+                      <th>Nama Divisi</th>
+                      <th>Kode Divisi</th>
                       <th>Action</th>
                     </tr>
                 </thead>

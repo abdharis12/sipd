@@ -50,7 +50,7 @@
 
         <div class="form-group modal-footer justify-content-between">
             <a href="{{ route('acuan_biaya.index') }}" class="btn btn-secondary">Kembali</a>
-            <input type="submit" value="Tambah Data" class="btn btn-primary" id="submitButton" onclick="disableButton()">
+            <input type="submit" value="Simpan Data Biaya Penginapan" class="btn btn-primary" id="submitButton" onclick="disableButton()">
         </div>
 
         </div>

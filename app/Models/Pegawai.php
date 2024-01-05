@@ -53,14 +53,10 @@ class Pegawai extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function sppdDiperintah()
-    {
-        return $this->hasMany(Sppd::class, 'diperintah_pegawai_nama', 'nama');
-    }
 
     public function sppdMemerintah()
     {
-        return $this->hasMany(Sppd::class, 'memerintah_pegawai_nama', 'jab_nama_jabatan');
+        return $this->belongsTo(Sppd::class, 'memerintah_pegawai_nama', 'jab_nama_jabatan');
     }
 
     /**

@@ -30,7 +30,7 @@
           <div class="card-body">
 
             <div class="form-group">
-              <label for="nama_bidang">Nama Bidang *</label>
+              <label for="nama_bidang">Nama Divisi *</label>
               <input type="text" id="nama_bidang" name="nama_bidang" class="form-control @error('nama_bidang') is-invalid @enderror" value="{{ old ('nama_bidang', $div->nama_bidang) }}">
               @error('nama_bidang')
                 <div class="invalid-feedback">
@@ -40,7 +40,7 @@
             </div>
 
             <div class="form-group">
-              <label for="kode_bidang">Kode Bidang *</label>
+              <label for="kode_bidang">Kode Divisi *</label>
               <input type="text" id="kode_bidang" name="kode_bidang" class="form-control @error('kode_bidang') is-invalid @enderror" value="{{ old ('kode_bidang', $div->kode_bidang) }}">
               @error('kode_bidang')
               <div class="invalid-feedback">

@@ -13,7 +13,7 @@
                 @csrf
             <div class="card-body">
                 <div class="form-group">
-                  <label for="nama_bidang">Nama Bidang *</label>
+                  <label for="nama_bidang">Nama Divisi *</label>
                   <input type="text" id="nama_bidang" name="nama_bidang" class="form-control @error('nama_bidang') is-invalid @enderror" value="{{ old ('nama_bidang') }}" autofocus>
                   @error('nama_bidang')
                     <div class="invalid-feedback">
@@ -23,7 +23,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="kode_bidang">Kode Bidang *</label>
+                  <label for="kode_bidang">Kode Divisi *</label>
                   <input type="text" id="kode_bidang" name="kode_bidang" class="form-control @error('kode_bidang') is-invalid @enderror" value="{{ old ('kode_bidang') }}">
                   @error('kode_bidang')
                   <div class="invalid-feedback">
@@ -37,7 +37,7 @@
 
         <div class="form-group modal-footer justify-content-between">
             <a href="{{ route('divisi.index') }}" class="btn btn-secondary">Kembali</a>
-            <input type="submit" value="Tambah Data" class="btn btn-primary" id="submitButton" onclick="disableButton()">
+            <input type="submit" value="Simpan Data Divisi" class="btn btn-primary" id="submitButton" onclick="disableButton()">
         </div>
 
         </div>

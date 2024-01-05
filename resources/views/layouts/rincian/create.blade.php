@@ -240,6 +240,98 @@
             });
         });
     </script>
+
+    {{-- Input mask uang harian --}}
+<script>
+    $(document).ready(function(){
+        $('#uang_harian').inputmask()
+        $('#total_inap').inputmask()
+        $('#total_uang_harian').inputmask()
+        $('#jumlah_diperintah').inputmask()
+        $('#acuan_biaya_biaya_transportasi').inputmask()
+        $('#acuan_biaya_penginapan').inputmask()
+    });
+</script>
+
+{{-- function sum --}}
+<script>
+   function sum() {
+    var uangHarian = parseInt(document.getElementById('uang_harian').value);
+    var selamaHari = parseInt(document.getElementById('selama_hari').value);
+
+    // Hitung total hanya jika uangHarian bukan 0
+    var result = uangHarian !== 0 ? uangHarian * selamaHari : 0;
+
+        if (!isNaN(result)) {
+            document.getElementById('total_uang_harian').value = result;
+        } else {
+            alert("Terjadi kesalahan saat menghitung total uang harian.");
+        }
+    }
+</script>
+
+{{-- Lama inap --}}
+{{-- <script>
+        var txtFirstNumberValue = document.getElementById('selama_hari').value;
+        var txtSecondNumberValue = 1;
+        var result = parseInt(txtFirstNumberValue) - parseInt(txtSecondNumberValue);
+        if (!isNaN(result)) {
+            document.getElementById('malam_inap').value = result;
+        }else {
+            alert("Terjadi kesalahan saat menghitung inap per malam.");
+        }
+</script> --}}
+
+{{-- total inap --}}
+<script>
+    // Fungsi untuk melakukan perkalian dan menampilkan hasil
+    function hitungTotalInap() {
+        var tingkatStruktural = document.getElementById('tingkat_struktural_diperintah');
+        var acuanBiayaPenginapan = document.getElementById('acuan_biaya_penginapan');
+        var malamInap = document.getElementById('malam_inap');
+        var totalInap = document.getElementById('total_inap');
+
+       var total = parseInt(acuanBiayaPenginapan.value) * parseInt(malamInap.value);
+
+       if (!isNaN(total)) {
+           document.getElementById('total_inap').value = total;
+       }
+    }
+</script>
+
+{{-- Inputan Otomatis kota tujuan --}}
+<script>
+    $(document).ready(function () {
+        // Fungsi ini akan dipanggil saat pengguna memilih nama pengikut
+        $('#diperintah_kota_tujuan').on('change', function () {
+            // Dapatkan nilai yang dipilih oleh pengguna
+            var selectedOption = $(this).find('option:selected');
+
+            // Ambil nilai NIP, pangkat dan Jabatan dari atribut data
+            var transport = selectedOption.data('transport');
+
+            // Isi nilai NIP dan Jabatan ke input sesuai
+            $('#acuan_biaya_biaya_transportasi').val(transport);
+        });
+    });
+</script>
+
+{{-- Inputan Otomatis biaya penginapan --}}
+<script>
+    $(document).ready(function () {
+        // Fungsi ini akan dipanggil saat pengguna memilih nama pengikut
+        $('#tingkat_struktural_diperintah').on('change', function () {
+            // Dapatkan nilai yang dipilih oleh pengguna
+            var selectedOption = $(this).find('option:selected');
+
+            // Ambil nilai NIP, pangkat dan Jabatan dari atribut data
+            var penginapan = selectedOption.data('penginapan');
+
+            // Isi nilai NIP dan Jabatan ke input sesuai
+            $('#acuan_biaya_penginapan').val(penginapan);
+        });
+    });
+</script>
 @endsection
 
   <!-- Development with love by Abdul Haris -->
