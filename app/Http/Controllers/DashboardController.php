@@ -7,16 +7,20 @@ use App\Http\Controllers\Controller;
 use App\Models\Kegiatan;
 use App\Models\Sppd;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
     // Menampilkan Isi dari template LTE
-    public function index (){
+    public function index()
+    {
 
         // mengambil data sppd berdasarkan bulan untuk grafik bar chart
-        $data = Sppd::select('id', 'tgl_berangkat')->get()->groupBy(function($data){
-            return Carbon::parse($data->tgl_berangkat)->format('M');
-        });
+        $data = Sppd::select('id', 'tgl_berangkat')
+            ->get()
+            ->groupBy(function ($data) {
+                return Carbon::parse($data->tgl_berangkat)->format('M');
+            });
 
         $bulan = [];
         $total_bulan = [];
@@ -37,6 +41,8 @@ class DashboardController extends Controller
             $jumlah[] = $item->jumlah;
         }
 
+        // menampilkan jumlah sppd
+
         return view('Layouts.dashboard', [
             "tittle" => "Dashboard",
             "jumlah_pegawai" => Pegawai::count(),
@@ -45,7 +51,7 @@ class DashboardController extends Controller
             "kegiatan" => $kegiatan,
             "jumlah" => $jumlah,
             "bulan" => $bulan,
-            "total_bulan" => $total_bulan
+            "total_bulan" => $total_bulan,
         ]);
     }
 }

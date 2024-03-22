@@ -72,14 +72,14 @@ Route::middleware(['auth'])->group(function(){
     Route::resource('/dasar_hukum', DasarHukumController::class);
 
     // Route Cetak SPPD
-    Route::resource('/cetak_sppd', CetaksppdController::class)->only(['index']);
-    Route::get('/cetak_spt/{sppd}', [CetaksppdController::class, 'cetak_spt'])->name('cetak_spt');
-    Route::get('/cetak_sppd/{id}', [CetaksppdController::class, 'cetak_sppd'])->name('cetak_sppd');
-    Route::get('/cetak_lampiran/{id}', [CetaksppdController::class, 'cetak_lampiran'])->name('cetak_lampiran');
+    Route::resource('/cetak_surat', CetaksppdController::class)->only(['index']);
+    Route::get('cetak_surat/spt/{sppd}', [CetaksppdController::class, 'cetak_spt'])->name('cetak_spt');
+    Route::get('cetak_surat/sppd/{id}', [CetaksppdController::class, 'cetak_sppd'])->name('cetak_sppd');
+    Route::get('cetak_surat/lampiran/{id}', [CetaksppdController::class, 'cetak_lampiran'])->name('cetak_lampiran');
 
     // Route Laporan SPPD
     Route::get('/laporan', [LaporanController::class, 'laporan'])->name('laporan');
-    Route::get('/cari_laporan', [LaporanController::class, 'cari_laporan'])->name('cari_laporan');
+    Route::get('/laporan/cari_laporan', [LaporanController::class, 'cari_laporan'])->name('cari_laporan');
 });
 
 Auth::routes();

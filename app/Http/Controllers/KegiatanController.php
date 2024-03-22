@@ -21,7 +21,7 @@ class KegiatanController extends Controller
         return view ('layouts.kegiatan', [
             'kegiatan' => Kegiatan::with('sppds')->get(),
             'var_pegawai' => Pegawai::get(),
-            'tittle' => 'Data Kegiatan'
+            'tittle' => 'Data Anggaran Kegiatan'
         ]);
     }
 

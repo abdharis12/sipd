@@ -107,7 +107,7 @@
 
                         <ul class="nav nav-treeview">
                             <li class="nav-item"><a href="{{ route('sppd.index') }}" class="nav-link {{ Request::is('sppd*') ? 'active' : '' }}"><i class="nav-icon bi bi-window-plus pl-4"></i><p class="p-subnav"> Input SPPD </p></a></li>
-                            <li class="nav-item"><a href="{{ route('cetak_sppd.index') }}" class="nav-link {{ Request::is('cetak_sppd*') ? 'active' : '' }}"><i class="nav-icon bi bi-printer-fill pl-4"></i><p class="p-subnav"> Cetak SPPD </p></a></li>
+                            <li class="nav-item"><a href="{{ route('cetak_surat.index') }}" class="nav-link {{ Request::is('cetak_surat*') ? 'active' : '' }}"><i class="nav-icon bi bi-printer-fill pl-4"></i><p class="p-subnav"> Cetak SPPD </p></a></li>
                             <li class="nav-item"><a href="{{ route('laporan') }}" class="nav-link {{ Request::is('laporan*') ? 'active' : '' }}"><i class="nav-icon bi bi-file-earmark-text-fill pl-4"></i><p class="p-subnav"> Laporan SPPD </p></a></li>
                         </ul>
                 </li>

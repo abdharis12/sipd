@@ -36,7 +36,7 @@
               {{-- <a href="{{ route('kegiatan.create') }}" class="btn btn-primary float-right"><i class="bi bi-plus-circle pr-2"></i>Tambah Data Kegiatan</a> --}}
 
               <a href="{{ route('kegiatan.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-kegiatan">
-                <i class="bi bi-plus-circle pr-2"></i>Data Kegiatan</a>
+                <i class="bi bi-plus-circle pr-2"></i>Data Anggaran Kegiatan</a>
 
             </div>
             <!-- /.card-header -->
@@ -61,7 +61,7 @@
                         <td>{{ $item->kode_rek }}</td>
                         <td>{{ $item->nama_kegiatan}}</td>
                         <td>{{ $item->pegawai_nama  }}<br><span class="badge rounded-pill text-dark bg-success px-2 py-1">{{ $item->pegawai_jab_nama_jabatan }}</span></td>
-                        <td>{{ $item->ben_pegawai_nama }}<br><span class="badge rounded-pill text-dark bg-success px-2 py-1">{{ $item->ben_pegawai_jab_nama_jabatan }}</span></td>
+                        <td>{{ $item->ben_pegawai_nama }}<br><span class="badge rounded-pill text-dark bg-warning px-2 py-1">{{ $item->ben_pegawai_jab_nama_jabatan }}</span></td>
                         <td>{{ Str::rupiah($item->jumlah) }}</td>
                         <td>
                             @php

@@ -24,7 +24,7 @@
             <i class="bi bi-printer-fill pr-2"></i>
             Cetak - Simpan Lampiran
           </button>
-          <a href="{{ route('cetak_sppd.index') }}" type="button" class="btn btn-outline-primary float-right mr-2">
+          <a href="{{ route('cetak_surat.index') }}" type="button" class="btn btn-outline-primary float-right mr-2">
             <i class="bi bi-arrow-left-circle pr-2"></i>
             Kembali
           </a>

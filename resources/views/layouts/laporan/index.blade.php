@@ -89,9 +89,9 @@
                         <td>{{ $item->tempat_tujuan }}</td>
                         <td>{{ $item->tgl_berangkat->translatedFormat('d F Y') }}</td>
                         <td>
-                            <span class="badge badge-success">{{ $item->diperintah_pegawai_nama }}</span><br/>
+                            <span class="badge badge-success">{{ $item->diperintahs->pluck('nama_diperintah')->implode('<br>') }}</span><br>
                             @foreach ($item->pengikuts as $pengikut)
-                            <span class="badge badge-warning">{{ $pengikut->nama_pengikut }}</span><br/>
+                                <span class="badge badge-warning">{{ $pengikut->nama_pengikut }}</span><br>
                             @endforeach
                         </td>
                       </tr>
