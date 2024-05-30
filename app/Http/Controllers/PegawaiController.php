@@ -7,7 +7,7 @@ use App\Models\Pegawai;
 use App\Models\Golongan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Prophecy\Doubler\Generator\Node\ReturnTypeNode;
+use App\Models\Divisi;
 
 class PegawaiController extends Controller
 {
@@ -19,10 +19,11 @@ class PegawaiController extends Controller
     public function index()
     {
         //menampilkan data dari tabel
-        return view ('layouts.pegawai', [
+        return view('layouts.pegawai', [
             'pegawai' => Pegawai::all(),
-            'gol_pegawai' => Golongan::all(),
-            'jab_pegawai' => Jabatan::all(),
+            'divisi' => Divisi::select('id', 'kode_bidang')->distinct()->get(),
+            'gol_pegawai' => Golongan::select('id', 'golongan', 'nama_golongan')->distinct()->get(),
+            'jab_pegawai' => Jabatan::select('id', 'nama_jabatan')->distinct()->get(),
             'tittle' => 'Data Pegawai'
         ]);
     }
@@ -35,9 +36,10 @@ class PegawaiController extends Controller
     public function create()
     {
         //menambah data pegawai
-        return view ('layouts.pegawai.create', [
-            'gol_pegawai' => Golongan::all(),
-            'jab_pegawai' => Jabatan::all(),
+        return view('layouts.pegawai.create', [
+            'divisi' => Divisi::select('id', 'kode_bidang')->distinct()->get(),
+            'gol_pegawai' => Golongan::select('id', 'golongan', 'nama_golongan')->distinct()->get(),
+            'jab_pegawai' => Jabatan::select('id', 'nama_jabatan')->distinct()->get(),
             'tittle' => 'Tambah Data Pegawai'
         ]);
     }
@@ -53,6 +55,7 @@ class PegawaiController extends Controller
         //inisialisasi sebelum menambahkan data ke tabel
         $validatedData = $request->validate([
             'nip' => 'required|max:18|unique:pegawais',
+            'divisi_id' => 'required',
             'nama' => 'required|max:255',
             'pangkat_gol' => 'required',
             'jab_nama_jabatan' => 'required',
@@ -75,7 +78,7 @@ class PegawaiController extends Controller
     public function show($id)
     {
         //redirect data ke 404 jika function tidak kita gunakan
-        abort (404);
+        abort(404);
     }
 
     /**
@@ -90,8 +93,9 @@ class PegawaiController extends Controller
         //memasukan data kedalam form edit
         return view('layouts.pegawai.edit', [
             'pegawai' => $pegawai,
-            'golongan_peg' => Golongan::all(),
-            'jabatan_peg' => Jabatan::all(),
+            'divisi_peg' => Divisi::select('id', 'kode_bidang')->distinct()->get(),
+            'golongan_peg' => Golongan::select('id', 'golongan', 'nama_golongan')->distinct()->get(),
+            'jabatan_peg' => Jabatan::select('id', 'nama_jabatan')->distinct()->get(),
             'tittle' => 'Edit Data Pegawai'
         ]);
     }
@@ -108,6 +112,7 @@ class PegawaiController extends Controller
         //update data ke dalam tabel pegawai
         $validatedData = $request->validate([
             'nip' => 'required|max:18',
+            'divisi_id' => 'required',
             'nama' => 'required|max:255',
             'pangkat_gol' => 'required',
             'jab_nama_jabatan' => 'required',
@@ -117,7 +122,7 @@ class PegawaiController extends Controller
         ]);
 
         Pegawai::where('id', $id)
-        ->update($validatedData);
+            ->update($validatedData);
 
         return to_route('pegawai.index')->with('success', 'Data pegawai berhasil diupdate!');
     }

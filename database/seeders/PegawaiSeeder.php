@@ -22,7 +22,8 @@ class PegawaiSeeder extends Seeder
             'jab_nama_jabatan' => 'Kepala Badan Pendapatan Daerah',
             'alamat' => 'Jl Tjik Agoes',
             'no_hp' => '16656910',
-            'email' => 'kaban@gmail.com'
+            'email' => 'kaban@gmail.com',
+            'divisi_id' => '1'
         ]);
 
         DB::table('pegawais')->insert([
@@ -32,7 +33,8 @@ class PegawaiSeeder extends Seeder
             'jab_nama_jabatan' => 'Sekretaris Pendapatan Daerah',
             'alamat' => 'Jl Tjik Agoes',
             'no_hp' => '166568910',
-            'email' => 'sekban@gmail.com'
+            'email' => 'sekban@gmail.com',
+            'divisi_id' => '3'
         ]);
 
         DB::table('pegawais')->insert([
@@ -42,7 +44,8 @@ class PegawaiSeeder extends Seeder
             'jab_nama_jabatan' => 'Kepala Bidang II Pendapatan Daerah',
             'alamat' => 'Jl Tjik Agoes',
             'no_hp' => '166576910',
-            'email' => 'kabid@gmail.com'
+            'email' => 'kabid@gmail.com',
+            'divisi_id' => '3'
         ]);
 
         //data pertama
@@ -53,7 +56,8 @@ class PegawaiSeeder extends Seeder
             'jab_nama_jabatan' => 'Staf Kasubbid I',
             'alamat' => 'Jl Tjik Agoes',
             'no_hp' => '123456910',
-            'email' => 'anggun@gmail.com'
+            'email' => 'anggun@gmail.com',
+            'divisi_id' => '2'
         ]);
 
         DB::table('pegawais')->insert([
@@ -63,7 +67,8 @@ class PegawaiSeeder extends Seeder
             'jab_nama_jabatan' => 'Kasubbid I',
             'alamat' => 'Jl Tjik Agoes',
             'no_hp' => '12345678910',
-            'email' => 'haris@gmail.com'
+            'email' => 'haris@gmail.com',
+            'divisi_id' => '2'
         ]);
     }
 }

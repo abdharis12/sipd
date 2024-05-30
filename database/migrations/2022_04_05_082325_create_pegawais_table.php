@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('pegawais', function (Blueprint $table) {
             $table->id();
+            $table->string('divisi_id');
             $table->bigInteger('nip')->unique();
             $table->text('nama');
             $table->string('pangkat_gol');

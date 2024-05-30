@@ -68,4 +68,14 @@ class Pegawai extends Model
     {
         return $this->belongsTo(Pengikut::class, 'pegawai_id');
     }
+
+    /**
+     * Get the getDivisi that owns the Pegawai
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function getDivisi(): BelongsTo
+    {
+        return $this->belongsTo(Divisi::class, 'divisi_id', 'id');
+    }
 }

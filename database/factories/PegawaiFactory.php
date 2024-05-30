@@ -22,7 +22,8 @@ class PegawaiFactory extends Factory
             'pangkat_gol' => $this->faker->sentence(5),
             'jab_nama_jabatan' => $this->faker->sentence(5),
             'alamat' => $this->faker->sentence(5),
-            'no_hp'	=> $this->faker->numberBetween(1, 10),
+            'no_hp'    => $this->faker->numberBetween(1, 10),
+            'divisi_id'    => $this->faker->numberBetween(1, 3),
             'email' => $this->faker->unique()->safeEmail(),
         ];
     }
