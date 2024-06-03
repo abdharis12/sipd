@@ -81,7 +81,6 @@
                                         if ($totalJumlah < 0) {
                                             // throw new \Exception("Melebihi Anggaran");
                                             throw ValidationException::withMessages(['error' => 'Melebihi Anggaran']);
-
                                         }
                                         DB::commit();
 
@@ -89,7 +88,7 @@
                                         // Rollback jika terjadi exception
                                         DB::rollBack();
 
-                                        // Tangani exception sesuai kebutuhan Anda
+                                        // Tangani exception sesuai kebutuhan
                                         if ($e instanceof QueryException) {
                                             // Tangani exception yang terkait dengan query
                                             echo "Database error: " . $e->getMessage();

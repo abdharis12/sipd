@@ -18,9 +18,19 @@ class RincianBiayaController extends Controller
      */
     public function index(Sppd $sppd)
     {
+        // return dd(Sppd::with(['rincian', 'pengikuts:id,sppd_id,nama_pengikut', 'diperintahs:id,sppd_id,nama_diperintah'])
+        //     ->where('id', $sppd->id)
+        //     ->select('id', 'full_no_sppd', 'no_sppd', 'tingkat_perjalanan_dinas')
+        //     ->get());
+        // return dd(Sppd::with('rincian')->where('id', $sppd->id)->select('id', 'full_no_sppd', 'no_sppd', 'tingkat_perjalanan_dinas')->get());
+        // return dd(RincianBiaya::with('sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas')->where('sppd_id', $sppd->id)->get());
+
         return view('layouts.rincian_biaya', [
             'tittle' => 'Rincian Biaya Perjalan Dinas',
-            'index_sppd' => $sppd,
+            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas'])
+                ->where('sppd_id', $sppd->id)
+                ->get(),
+            'sppd' => $sppd
         ]);
     }
 
@@ -78,7 +88,7 @@ class RincianBiayaController extends Controller
      */
     public function show(RincianBiaya $rincianBiaya)
     {
-        abort (404);
+        abort(404);
     }
 
     /**

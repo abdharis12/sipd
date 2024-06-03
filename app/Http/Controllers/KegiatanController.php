@@ -18,7 +18,7 @@ class KegiatanController extends Controller
     public function index()
     {
         //menampilkan data kegiatan
-        return view ('layouts.kegiatan', [
+        return view('layouts.kegiatan', [
             'kegiatan' => Kegiatan::with('sppds')->get(),
             'var_pegawai' => Pegawai::get(),
             'tittle' => 'Data Anggaran Kegiatan'
@@ -33,9 +33,9 @@ class KegiatanController extends Controller
     public function create()
     {
         //menambahkan data kegiatan
-        return view ('layouts.kegiatan.create', [
+        return view('layouts.kegiatan.create', [
             'kegiatan' => Kegiatan::get(),
-            'var_pegawai' => Pegawai::get(),
+            'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'tittle' => 'Tambah Data Kegiatan'
         ]);
     }
@@ -64,7 +64,9 @@ class KegiatanController extends Controller
 
         // memasukan data ke dalam tabel
         Kegiatan::create($validatedData);
-        return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil ditambahkan!');
+        return redirect()
+            ->route('kegiatan.index')
+            ->with('success', 'Data kegiatan berhasil ditambahkan!');
     }
 
     /**
@@ -75,8 +77,8 @@ class KegiatanController extends Controller
      */
     public function show(Kegiatan $kegiatan)
     {
-         //redirect data ke 404 jika function tidak kita gunakan
-         abort (404);
+        //redirect data ke 404 jika function tidak kita gunakan
+        abort(404);
     }
 
     /**
@@ -91,7 +93,7 @@ class KegiatanController extends Controller
         return view('layouts.kegiatan.edit', [
             'dataKegiatan' => $kegiatan,
             'kegiatan' => Kegiatan::all(),
-            'pegawais' => Pegawai::all(),
+            'pegawais' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'tittle' => 'Edit Data Kegiatan'
         ]);
     }
@@ -115,7 +117,7 @@ class KegiatanController extends Controller
         ]);
 
         Kegiatan::where('id', $id)
-        ->update($validatedData);
+            ->update($validatedData);
 
         return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil diupdate!');
     }

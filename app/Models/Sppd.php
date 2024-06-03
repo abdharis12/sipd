@@ -12,13 +12,14 @@ use App\Models\Divisi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\hasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 class Sppd extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
-    protected $dates = ['tgl_berangkat' , 'tgl_kembali'];
+    protected $dates = ['tgl_berangkat', 'tgl_kembali'];
 
     // Relasi antar Tabel
     public function diperintahs()
@@ -89,6 +90,13 @@ class Sppd extends Model
         return $maxNoSppd + 1;
     }
 
+    /**
+     * Get the rincianBiaya that owns the Sppd
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\belongsTo
+     */
+    public function rincian(): HasOne
+    {
+        return $this->hasOne(RincianBiaya::class, 'sppd_id');
+    }
 }
-
-
