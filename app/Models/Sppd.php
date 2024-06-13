@@ -19,7 +19,18 @@ class Sppd extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
-    protected $dates = ['tgl_berangkat', 'tgl_kembali'];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+
+
+    protected $casts = [
+        'tgl_berangkat' => 'datetime',
+        'tgl_kembali' => 'datetime',
+    ];
 
     // Relasi antar Tabel
     public function diperintahs()
