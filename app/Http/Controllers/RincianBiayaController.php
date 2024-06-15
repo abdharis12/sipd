@@ -18,16 +18,9 @@ class RincianBiayaController extends Controller
      */
     public function index(Sppd $sppd)
     {
-        // return dd(Sppd::with(['rincian', 'pengikuts:id,sppd_id,nama_pengikut', 'diperintahs:id,sppd_id,nama_diperintah'])
-        //     ->where('id', $sppd->id)
-        //     ->select('id', 'full_no_sppd', 'no_sppd', 'tingkat_perjalanan_dinas')
-        //     ->get());
-        // return dd(Sppd::with('rincian')->where('id', $sppd->id)->select('id', 'full_no_sppd', 'no_sppd', 'tingkat_perjalanan_dinas')->get());
-        // return dd(RincianBiaya::with('sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas')->where('sppd_id', $sppd->id)->get());
-
         return view('layouts.rincian_biaya', [
             'tittle' => 'Rincian Biaya Perjalan Dinas',
-            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas'])
+            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas', 'sppd.pengikuts:id,sppd_id,nama_pengikut', 'sppd.diperintahs:id,sppd_id,nama_diperintah'])
                 ->where('sppd_id', $sppd->id)
                 ->get(),
             'sppd' => $sppd
@@ -39,14 +32,12 @@ class RincianBiayaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Sppd $sppd)
+    public function create(Sppd $sppd, RincianBiaya $rincianBiaya)
     {
         return view('layouts.rincian.create', [
             'tittle' => 'Tambah Data Rincian Biaya Perjalan Dinas',
-            'sppd' => $sppd,
-            'acuan_biaya' => AcuanBiaya::all(),
-            'pegawai' => Pegawai::all(),
-            'golongan' => Golongan::all(),
+            'perjalanan' => RincianBiaya::with('sppd:id,lama_perjalanan')->where('id', $rincianBiaya->id)->get(),
+            'sppd' => $sppd
         ]);
     }
 
@@ -60,19 +51,9 @@ class RincianBiayaController extends Controller
     {
         //menambah dan inisialisasi data ke dalam tabel
         $validatedData = $request->validate([
-            'acuan_gol_pd' => 'required',
-            'biaya_inap' => 'required',
             'uang_harian' => 'required',
-            'hari' => 'required',
-            'persen' => 'required',
-            'jumlah' => 'nullable',
-            'biaya_kendaraan' => 'nullable',
-            'nama_yang_berpergian' => 'required',
-            'pangkat_yang_berpergian' => 'required',
-            'nama_menyetujui' => 'required',
-            'nama_menerima' => 'required',
-            'nama_bendahara' => 'required',
-            'nama_verifikator' => 'required',
+            'selama_hari' => 'required',
+            'total_uang_harian' => 'required',
         ]);
 
         RincianBiaya::create($validatedData + ['sppd_id' => $sppd->id]);
@@ -97,9 +78,17 @@ class RincianBiayaController extends Controller
      * @param  \App\Models\RincianBiaya  $rincianBiaya
      * @return \Illuminate\Http\Response
      */
-    public function edit(RincianBiaya $rincianBiaya)
+    public function edit(Sppd $sppd, RincianBiaya $rincianBiaya)
     {
-        //
+        //redirect halaman edit ke 404 jika function tidak kita gunakan
+        if ($sppd->id != $rincianBiaya->sppd_id) {
+            abort(404);
+        }
+        return view('layouts.rincian.edit', [
+            'tittle' => 'Edit Data Rincian Biaya Perjalanan Dinas',
+            'sppd' => $sppd,
+            'rincian' => $rincianBiaya
+        ]);
     }
 
     /**
@@ -109,9 +98,19 @@ class RincianBiayaController extends Controller
      * @param  \App\Models\RincianBiaya  $rincianBiaya
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, RincianBiaya $rincianBiaya)
+    public function update($sppd, Request $request, $id)
     {
-        //
+        //validasi data
+        $validatedData = $request->validate([
+            'uang_harian' => 'required',
+            'selama_hari' => 'required',
+            'total_uang_harian' => 'required',
+        ]);
+        //update data
+        $rincianBiaya = RincianBiaya::findOrFail($id);
+        $rincianBiaya->update($validatedData);
+
+        return to_route('sppd.rincian_biaya.index', $rincianBiaya->sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil diperbarui!');
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Models\Kegiatan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SppdRequest;
 use App\Models\Divisi;
+use App\Models\RincianBiaya;
 
 class SppdController extends Controller
 {
@@ -21,8 +22,7 @@ class SppdController extends Controller
         //menampilkan data
         return view('layouts.sppd', [
             'sppds' => Sppd::with('divisi')
-                            ->get(),
-
+                ->get(),
             'divisi' => Divisi::select('id', 'kode_bidang')->get(),
             'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
@@ -68,7 +68,7 @@ class SppdController extends Controller
     public function show($id)
     {
         //redirect data ke 404 jika function tidak kita gunakan
-        abort (404);
+        abort(404);
     }
 
     /**
@@ -80,8 +80,8 @@ class SppdController extends Controller
      */
     public function edit(Sppd  $sppd)
     {
-         //memasukan data kedalam form edit
-         return view('layouts.sppd.edit', [
+        //memasukan data kedalam form edit
+        return view('layouts.sppd.edit', [
             'var_sppd' => $sppd,
             'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
@@ -119,5 +119,4 @@ class SppdController extends Controller
         Sppd::destroy($id);
         return back()->with('success', 'Data SPPD berhasil dihapus!');
     }
-
 }
