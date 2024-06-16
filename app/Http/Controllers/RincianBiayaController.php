@@ -32,11 +32,10 @@ class RincianBiayaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Sppd $sppd, RincianBiaya $rincianBiaya)
+    public function create(Sppd $sppd)
     {
         return view('layouts.rincian.create', [
             'tittle' => 'Tambah Data Rincian Biaya Perjalan Dinas',
-            'perjalanan' => RincianBiaya::with('sppd:id,lama_perjalanan')->where('id', $rincianBiaya->id)->get(),
             'sppd' => $sppd
         ]);
     }
@@ -98,7 +97,7 @@ class RincianBiayaController extends Controller
      * @param  \App\Models\RincianBiaya  $rincianBiaya
      * @return \Illuminate\Http\Response
      */
-    public function update($sppd, Request $request, $id)
+    public function update(Request $request, Sppd $sppd, RincianBiaya $rincianBiaya)
     {
         //validasi data
         $validatedData = $request->validate([
@@ -106,11 +105,10 @@ class RincianBiayaController extends Controller
             'selama_hari' => 'required',
             'total_uang_harian' => 'required',
         ]);
-        //update data
-        $rincianBiaya = RincianBiaya::findOrFail($id);
-        $rincianBiaya->update($validatedData);
 
-        return to_route('sppd.rincian_biaya.index', $rincianBiaya->sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil diperbarui!');
+        //update data
+        $rincianBiaya->update($validatedData);
+        return to_route('sppd.rincian_biaya.index', $sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil diperbarui!');
     }
 
     /**

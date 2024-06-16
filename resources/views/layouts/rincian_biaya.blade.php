@@ -73,7 +73,7 @@
                                         <td>{{ $item->selama_hari }}</td>
                                         <td>{{ Str::rupiah ($item->total_uang_harian) }}</td>
                                         <td>
-                                            <a class="btn btn-info btn-sm mb-1" href="{{ route('sppd.rincian_biaya.edit', ['sppd' => $sppd, 'rincian' => $item]) }}">
+                                            <a class="btn btn-info btn-sm mb-1" href="{{ route('sppd.rincian_biaya.edit', ['sppd' => $sppd, 'rincian_biaya' => $item]) }}">
                                               <i class="fas fa-pencil-alt">
                                               </i>
                                               Edit

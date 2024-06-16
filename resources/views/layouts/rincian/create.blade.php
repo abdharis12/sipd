@@ -31,7 +31,7 @@
                                     <div class="form-group col-4">
                                         <label for="selama_hari">Selama Hari *</label>
                                         <div class="d-flex">
-                                            <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ old ('selama_hari') }}">
+                                            <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ $sppd->lama_perjalanan }}" readonly>
                                             @error('selama_hari')
                                             <div class="invalid-feedback">
                                                 {{ $message }}

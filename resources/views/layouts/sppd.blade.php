@@ -75,7 +75,7 @@
                                             <a href="{{ route('sppd.dasar.index', $sppd) }}" class="btn btn-xs btn-success mb-1">Dasar</a><br>
                                             <a href="{{ route('sppd.diperintah.index', $sppd) }}" class="btn btn-xs btn-primary mb-1">Diperintah</a>
                                             <a href="{{ route('sppd.pengikut.index', $sppd) }}" class="btn btn-xs btn-dark mb-1">Pengikut</a>
-                                            <a href="{{ route('sppd.rincian_biaya.index', $sppd) }}" class="btn btn-xs btn-warning mb-1">Buat Rincian</a>
+                                            <a href="{{ route('sppd.rincian_biaya.index', $sppd) }}" class="btn btn-xs btn-warning mb-1">Rincian</a>
                                         </td>
 
                                         <td>

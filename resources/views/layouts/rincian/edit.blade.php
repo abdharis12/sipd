@@ -15,13 +15,13 @@
                             <h3 class="card-title">{{ $tittle }}</h3>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ route('sppd.rincian_biaya.update', ['sppd' => $sppd, 'rincian' => $rincian]) }}" method="post">
+                            <form action="{{ route('sppd.rincian_biaya.update', ['sppd' => $sppd, 'rincian_biaya' => $rincian->id]) }}" method="post">
                                 @method('PUT')
                                 @csrf
                                 <div class="card-body row g-3">
                                     <div class="form-group col-4">
                                         <label for="uang_harian">Uang Harian *</label>
-                                        <input type="text" id="uang_harian" name="uang_harian" class="form-control @error('uang_harian') is-invalid @enderror" value="{{ old ('uang_harian') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
+                                        <input type="text" id="uang_harian" name="uang_harian" class="form-control @error('uang_harian') is-invalid @enderror" value="{{ old ('uang_harian', $rincian->uang_harian) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
                                         @error('uang_harian')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -32,7 +32,7 @@
                                     <div class="form-group col-4">
                                         <label for="selama_hari">Selama Hari *</label>
                                         <div class="d-flex">
-                                            <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ old ('selama_hari') }}">
+                                            <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ old ('selama_hari', $rincian->selama_hari) }}" readonly>
                                             @error('selama_hari')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
@@ -46,7 +46,7 @@
 
                                     <div class="form-group col-4">
                                         <label for="total_uang_harian">Total Uang Harian *</label>
-                                        <input type="text" id="total_uang_harian" name="total_uang_harian" class="form-control @error('total_uang_harian') is-invalid @enderror" value="{{ old ('total_uang_harian') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                        <input type="text" id="total_uang_harian" name="total_uang_harian" class="form-control @error('total_uang_harian') is-invalid @enderror" value="{{ old ('total_uang_harian', $rincian->total_uang_harian) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
                                         @error('total_uang_harian')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -57,7 +57,7 @@
 
                                 <div class="form-group modal-footer justify-content-between">
                                     <a href="{{ route('sppd.rincian_biaya.index', $sppd->id) }}" class="btn btn-secondary">Kembali</a>
-                                    <input type="submit" value="Tambah Data" class="btn btn-primary">
+                                    <input type="submit" value="Simpan Data" class="btn btn-primary">
                                 </div>
                             </form>
                         </div>
