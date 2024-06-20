@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class DiperintahRequest extends FormRequest
@@ -22,16 +21,14 @@ class DiperintahRequest extends FormRequest
      *
      * @return array
      */
-    public function rules() : array
+    public function rules(): array
     {
         return [
             //
-            'nama_diperintah' => [ 'required',
-                    Rule::unique('diperintahs', 'nama_diperintah')->ignore($this->diperintah),
-                ],
-           'nip_diperintah' => 'required',
-           'jabatan_diperintah' => 'required',
-           'pangkat_gol_diperintah' => 'required',
+            'nama_diperintah' => 'required',
+            'nip_diperintah' => 'required',
+            'jabatan_diperintah' => 'required',
+            'pangkat_gol_diperintah' => 'required',
         ];
     }
 }

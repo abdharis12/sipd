@@ -6,14 +6,13 @@ use App\Models\Sppd;
 use App\Models\Pegawai;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\hasMany;
 
 class Kegiatan extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
 
-// relasi antar tabel
+    // relasi antar tabel
     public function pegawai()
     {
         return $this->belongsToMany(Pegawai::class, 'pegawai_nama', 'nama');
@@ -33,5 +32,4 @@ class Kegiatan extends Model
             $kegiatan->sppds()->delete();
         });
     }
-
 }

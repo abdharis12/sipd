@@ -113,10 +113,15 @@ class SppdController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Sppd $sppd)
     {
-        //menghapus data SPPS
-        Sppd::destroy($id);
+        $sppd = Sppd::findorfail($sppd->id);
+        $sppd->delete();
+        $sppd->diperintahs()->delete();
+        $sppd->pengikuts()->delete();
+        $sppd->rincian()->delete();
+        $sppd->dasar()->delete();
+
         return back()->with('success', 'Data SPPD berhasil dihapus!');
     }
 }

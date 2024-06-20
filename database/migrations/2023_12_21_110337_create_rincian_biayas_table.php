@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('rincian_biayas', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('sppd_id')->constrained('sppds')->onDelete('cascade');
+            $table->string('kode_rek_kegiatan');
             $table->bigInteger('uang_harian');
             $table->integer('selama_hari');
             $table->bigInteger('total_uang_harian');

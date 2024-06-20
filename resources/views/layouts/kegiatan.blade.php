@@ -50,6 +50,7 @@
                       <th>Nama PPTK *</th>
                       <th>Bendahara *</th>
                       <th>Jumlah Anggaran *</th>
+                      <th>Total Rek Terpakai *</th>
                       <th>Sisa Anggaran *</th>
                       <th>Action</th>
                     </tr>
@@ -64,45 +65,14 @@
                         <td>{{ $item->ben_pegawai_nama }}<br><span class="badge rounded-pill text-dark bg-warning px-2 py-1">{{ $item->ben_pegawai_jab_nama_jabatan }}</span></td>
                         <td>{{ Str::rupiah($item->jumlah) }}</td>
                         <td>
-                            @php
-                                $totalJumlah = $item->jumlah;
-                                $totalSppdNilai = $item->sppds->sum('kegiatan_nilai');
-                            @endphp
-
-                            @if ($item->sppds->isNotEmpty())
-                                @php
-                                    try {
-                                        DB::beginTransaction();
-
-                                        // Lakukan pengurangan dengan transaksi
-                                        $totalJumlah -= $totalSppdNilai;
-
-                                        // Pengecekan apakah nilai setelah pengurangan negatif
-                                        if ($totalJumlah < 0) {
-                                            // throw new \Exception("Melebihi Anggaran");
-                                            throw ValidationException::withMessages(['error' => 'Melebihi Anggaran']);
-                                        }
-                                        DB::commit();
-
-                                    } catch (\Exception $e) {
-                                        // Rollback jika terjadi exception
-                                        DB::rollBack();
-
-                                        // Tangani exception sesuai kebutuhan
-                                        if ($e instanceof QueryException) {
-                                            // Tangani exception yang terkait dengan query
-                                            echo "Database error: " . $e->getMessage();
-                                        } else {
-                                            // Tangani exception umum
-                                            echo "Opps! : " . $e->getMessage();
-                                        }
-                                    }
-                                @endphp
-
-                                {{ Str::rupiah($totalJumlah) }}
-                            @else
-                                Anggaran Full
-                            @endif
+                            @foreach ($totals as $total)
+                                @if ($total->kode_rek_kegiatan == $item->kode_rek)
+                                    {{ $total->total_uang_harian }}
+                                @endif
+                            @endforeach
+                        </td>
+                        <td>
+                            {{ Str::rupiah($item->sisa_anggaran) }}
                         </td>
                         <td>
                             <a class="btn btn-info btn-sm mb-1" href="{{ route('kegiatan.edit', $item->id) }}">

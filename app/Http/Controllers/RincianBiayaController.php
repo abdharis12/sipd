@@ -2,9 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AcuanBiaya;
-use App\Models\Golongan;
-use App\Models\Pegawai;
 use App\Models\RincianBiaya;
 use App\Models\Sppd;
 use Illuminate\Http\Request;
@@ -20,7 +17,7 @@ class RincianBiayaController extends Controller
     {
         return view('layouts.rincian_biaya', [
             'tittle' => 'Rincian Biaya Perjalan Dinas',
-            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas', 'sppd.pengikuts:id,sppd_id,nama_pengikut', 'sppd.diperintahs:id,sppd_id,nama_diperintah'])
+            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas,kegiatan_kode_rek', 'sppd.pengikuts:id,sppd_id,nama_pengikut', 'sppd.diperintahs:id,sppd_id,nama_diperintah'])
                 ->where('sppd_id', $sppd->id)
                 ->get(),
             'sppd' => $sppd
@@ -51,6 +48,7 @@ class RincianBiayaController extends Controller
         //menambah dan inisialisasi data ke dalam tabel
         $validatedData = $request->validate([
             'uang_harian' => 'required',
+            'kode_rek_kegiatan' => 'required',
             'selama_hari' => 'required',
             'total_uang_harian' => 'required',
         ]);
@@ -102,6 +100,7 @@ class RincianBiayaController extends Controller
         //validasi data
         $validatedData = $request->validate([
             'uang_harian' => 'required',
+            'kode_rek_kegiatan' => 'required',
             'selama_hari' => 'required',
             'total_uang_harian' => 'required',
         ]);

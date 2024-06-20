@@ -18,7 +18,7 @@
                             <form action="{{ route('sppd.rincian_biaya.store', $sppd->id) }}" method="post">
                                 @csrf
                                 <div class="card-body row g-3">
-                                    <div class="form-group col-4">
+                                    <div class="form-group col-6">
                                         <label for="uang_harian">Uang Harian *</label>
                                         <input type="text" id="uang_harian" name="uang_harian" class="form-control @error('uang_harian') is-invalid @enderror" value="{{ old ('uang_harian') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
                                         @error('uang_harian')
@@ -28,7 +28,7 @@
                                         @enderror
                                     </div>
 
-                                    <div class="form-group col-4">
+                                    <div class="form-group col-6">
                                         <label for="selama_hari">Selama Hari *</label>
                                         <div class="d-flex">
                                             <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ $sppd->lama_perjalanan }}" readonly>
@@ -43,7 +43,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="form-group col-4">
+                                    <div class="form-group col-6">
                                         <label for="total_uang_harian">Total Uang Harian *</label>
                                         <input type="text" id="total_uang_harian" name="total_uang_harian" class="form-control @error('total_uang_harian') is-invalid @enderror" value="{{ old ('total_uang_harian') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
                                         @error('total_uang_harian')
@@ -51,6 +51,18 @@
                                             {{ $message }}
                                         </div>
                                         @enderror
+                                    </div>
+
+                                    <div class="form-group col-6">
+                                        <label for="kode_rek_kegiatan">Rekening yg digunakan *</label>
+                                        <div class="d-flex">
+                                            <input type="text" id="kode_rek_kegiatan" name="kode_rek_kegiatan" class="form-control @error('kode_rek_kegiatan') is-invalid @enderror" value="{{ $sppd->kegiatan_kode_rek }}" readonly>
+                                            @error('kode_rek_kegiatan')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
                                     </div>
                                 </div><!-- /.card-body -->
 

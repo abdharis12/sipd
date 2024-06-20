@@ -12,7 +12,6 @@ use App\Models\Divisi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\hasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 class Sppd extends Model
@@ -104,10 +103,10 @@ class Sppd extends Model
     /**
      * Get the rincianBiaya that owns the Sppd
      *
-     * @return \Illuminate\Database\Eloquent\Relations\belongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\hasMany
      */
-    public function rincian(): HasOne
+    public function rincian(): hasMany
     {
-        return $this->hasOne(RincianBiaya::class, 'sppd_id');
+        return $this->hasMany(RincianBiaya::class, 'sppd_id', 'id');
     }
 }
