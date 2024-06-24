@@ -25,11 +25,6 @@ class KegiatanController extends Controller
             ->groupBy('kode_rek_kegiatan')
             ->get();
 
-        // Memformat total_uang_harian sebelum ditampilkan
-        foreach ($totals as $total) {
-            $total->total_uang_harian;
-        }
-
         //menampilkan data kegiatan
         return view('layouts.kegiatan', [
             'kegiatan' => Kegiatan::with(['sppds:id,kegiatan_kode_rek', 'sppds.rincian:sppd_id,kode_rek_kegiatan,total_uang_harian'])->get(),

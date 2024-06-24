@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('acuan_biayas', function (Blueprint $table) {
             $table->id();
             $table->string('tingkat_jabatan_struktural');
-            $table->integer('biaya_penginapan');
+            $table->bigInteger('biaya_harian');
             $table->timestamps();
         });
     }

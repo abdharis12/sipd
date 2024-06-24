@@ -16,10 +16,15 @@ return new class extends Migration
         Schema::create('rincian_biayas', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('sppd_id')->constrained('sppds')->onDelete('cascade');
+            $table->unsignedBigInteger('acuan_biaya_id')->constrained('acuan_biayas')->onDelete('cascade');
+            $table->unsignedBigInteger('diperintah_id')->constrained('diperintahs')->onDelete('cascade');
+            $table->unsignedBigInteger('pengikut_id')->constrained('pengikuts')->onDelete('cascade');
             $table->string('kode_rek_kegiatan');
             $table->bigInteger('uang_harian');
             $table->integer('selama_hari');
             $table->bigInteger('total_uang_harian');
+            $table->bigInteger('malam_inap');
+            $table->bigInteger('total_inap');
 
 
             // $table->foreignId('acuan_biaya_id')->constrained('acuan_biayas')->onDelete('cascade');

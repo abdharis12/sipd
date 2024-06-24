@@ -15,7 +15,7 @@ class AcuanBiayaController extends Controller
     public function index()
     {
         return view('layouts.acuan_biaya', [
-            'tittle' => 'Master Acuan Biaya Penginapan',
+            'tittle' => 'Master Biaya Harian',
             'acuan_biayas' => AcuanBiaya::all()
         ]);
     }
@@ -28,7 +28,7 @@ class AcuanBiayaController extends Controller
     public function create()
     {
         return view('layouts.acuan_biaya.create', [
-            'tittle' => 'Master Acuan Biaya Penginapan',
+            'tittle' => 'Master Biaya Harian',
         ]);
     }
 
@@ -42,12 +42,12 @@ class AcuanBiayaController extends Controller
     {
         $validateData = $request->validate([
             'tingkat_jabatan_struktural' => 'required',
-            'biaya_penginapan' => 'required',
+            'biaya_harian' => 'required',
         ]);
 
         AcuanBiaya::create($validateData);
 
-        return back()->with('success', 'Data Acuan Penginapan Berhasil ditambahkan!');
+        return back()->with('success', 'Data Biaya Harian Berhasil ditambahkan!');
     }
 
     /**
@@ -70,7 +70,7 @@ class AcuanBiayaController extends Controller
     public function edit(AcuanBiaya $acuanBiaya)
     {
         return view('layouts.acuan_biaya.edit', [
-            'tittle' => 'Master Acuan Biaya Penginapan',
+            'tittle' => 'Master Biaya Harian',
             'acuan_biaya' => $acuanBiaya,
         ]);
     }
@@ -86,10 +86,10 @@ class AcuanBiayaController extends Controller
     {
         $validateData = $request->validate([
             'tingkat_jabatan_struktural' => 'required',
-            'biaya_penginapan' => 'required',
+            'biaya_harian' => 'required',
         ]);
         AcuanBiaya::where('id', $acuanBiaya->id)->update($validateData);
-        return to_route('acuan_biaya.index')->with('success', 'Data Acuan Penginapan Berhasil Diubah!');
+        return to_route('acuan_biaya.index')->with('success', 'Data Biaya Harian Berhasil Diubah!');
     }
 
     /**
@@ -102,6 +102,6 @@ class AcuanBiayaController extends Controller
     {
         AcuanBiaya::destroy($acuanBiaya->id);
 
-        return back()->with('success', 'Data Acuan Penginapan Berhasil Dihapus!');
+        return back()->with('success', 'Data Biaya Harian Berhasil Dihapus!');
     }
 }

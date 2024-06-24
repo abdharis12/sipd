@@ -18,6 +18,23 @@
                             <form action="{{ route('sppd.rincian_biaya.store', $sppd->id) }}" method="post">
                                 @csrf
                                 <div class="card-body row g-3">
+                                    <div class="form-group">
+                                        <label for="memerintah_pegawai_nama">Nama Berpergian *</label>
+                                        <select id="memerintah_pegawai_nama" name="memerintah_pegawai_nama" class="form-control @error('memerintah_pegawai_nama') is-invalid @enderror">
+                                            <option value="">-- Pilih Salah Satu --</option>
+                                            @foreach ($var_pegawai as $item)
+                                            <option value="{{ $item->jab_nama_jabatan }}" {{ old('memerintah_pegawai_nama') == $item->jab_nama_jabatan ? 'selected' : null }}>
+                                                {{ $item->nama }} - ({{ $item->jab_nama_jabatan}})
+                                            </option>
+                                            @endforeach
+                                        </select>
+                                        @error('memerintah_pegawai_nama')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                        @enderror
+                                    </div>
+
                                     <div class="form-group col-6">
                                         <label for="uang_harian">Uang Harian *</label>
                                         <input type="text" id="uang_harian" name="uang_harian" class="form-control @error('uang_harian') is-invalid @enderror" value="{{ old ('uang_harian') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
@@ -95,7 +112,7 @@
     });
 </script>
 
-{{-- function sum --}}
+{{-- function sum uang_harian --}}
 <script>
     // Menggunakan jQuery untuk menghitung total_uang_harian secara otomatis
     $(document).ready(function() {
@@ -111,16 +128,16 @@
 </script>
 
 {{-- Lama inap --}}
-{{-- <script>
-        var txtFirstNumberValue = document.getElementById('selama_hari').value;
-        var txtSecondNumberValue = 1;
-        var result = parseInt(txtFirstNumberValue) - parseInt(txtSecondNumberValue);
-        if (!isNaN(result)) {
-            document.getElementById('malam_inap').value = result;
-        }else {
-            alert("Terjadi kesalahan saat menghitung inap per malam.");
-        }
-</script> --}}
+<script>
+    var txtFirstNumberValue = document.getElementById('selama_hari').value;
+    var txtSecondNumberValue = 1;
+    var result = parseInt(txtFirstNumberValue) - parseInt(txtSecondNumberValue);
+    if (!isNaN(result)) {
+        document.getElementById('malam_inap').value = result;
+    } else {
+        alert("Terjadi kesalahan saat menghitung inap per malam.");
+    }
+</script>
 
 {{-- total inap --}}
 <script>

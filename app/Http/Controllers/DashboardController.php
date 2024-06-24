@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Pegawai;
 use App\Http\Controllers\Controller;
 use App\Models\Kegiatan;
+use App\Models\RincianBiaya;
 use App\Models\Sppd;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -48,6 +48,7 @@ class DashboardController extends Controller
             "jumlah_pegawai" => Pegawai::count(),
             "total_sppd" => Sppd::count(),
             "total_anggaran" => Kegiatan::sum('jumlah'),
+            "total_perjalanan_dinas" => RincianBiaya::sum('total_uang_harian'),
             "kegiatan" => $kegiatan,
             "jumlah" => $jumlah,
             "bulan" => $bulan,

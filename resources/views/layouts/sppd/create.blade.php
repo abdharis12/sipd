@@ -34,7 +34,6 @@
 
                         <div class="form-group">
                             <label for="memerintah_pegawai_nama">Pejabat Pemberi Perintah *</label>
-
                             <select id="memerintah_pegawai_nama" name="memerintah_pegawai_nama" class="form-control @error('memerintah_pegawai_nama') is-invalid @enderror">
                                 <option value="">-- Pilih Salah Satu --</option>
                                 @foreach ($var_pegawai as $item)

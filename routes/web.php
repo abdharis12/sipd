@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AcuanBiayaController;
 use App\Http\Controllers\AcuanTransportasiController;
+use App\Http\Controllers\BiayabbmController;
+use App\Http\Controllers\BiayapenginapanController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SppdController;
 use App\Http\Controllers\DasarController;
@@ -32,7 +34,7 @@ use Illuminate\Support\Facades\Auth;
 |
 */
 
-Route::middleware(['auth'])->group(function(){
+Route::middleware(['auth'])->group(function () {
 
     // user profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
@@ -50,13 +52,17 @@ Route::middleware(['auth'])->group(function(){
     Route::resource('/pegawai', PegawaiController::class);
     Route::resource('/divisi', DivisiController::class);
 
-    // Route Rincian Biaya
+    // Route Master Kegiatan
+    Route::resource('/kegiatan', KegiatanController::class);
+
+    // Route Master Rincian
     Route::resource('/sppd.rincian_biaya', RincianBiayaController::class);
     Route::resource('/acuan_biaya', AcuanBiayaController::class);
     Route::resource('/acuan_transportasi', AcuanTransportasiController::class);
+    Route::resource('/bbm', BiayabbmController::class);
+    Route::resource('/penginapan', BiayapenginapanController::class);
 
     // Route SPPD
-    Route::resource('/kegiatan', KegiatanController::class);
     Route::resource('/sppd', SppdController::class);
 
     // Route Dasar yg terintegrasi dengan Route SPPD
