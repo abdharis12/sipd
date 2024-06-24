@@ -65,14 +65,42 @@
                         <td>{{ $item->ben_pegawai_nama }}<br><span class="badge rounded-pill text-dark bg-warning px-2 py-1">{{ $item->ben_pegawai_jab_nama_jabatan }}</span></td>
                         <td>{{ Str::rupiah($item->jumlah) }}</td>
                         <td>
+                            @php
+                                $found = false;
+                            @endphp
                             @foreach ($totals as $total)
                                 @if ($total->kode_rek_kegiatan == $item->kode_rek)
-                                    {{ $total->total_uang_harian }}
+                                    @php
+                                        $totalUangHarian = $total->total_uang_harian;
+                                        $found = true;
+                                    @endphp
+                                        {{ Str::rupiah($totalUangHarian) }}
+                                    @break
                                 @endif
                             @endforeach
+                            @if (!$found)
+                                Anggaran Belum Terpakai
+                            @endif
                         </td>
+
                         <td>
-                            {{ Str::rupiah($item->sisa_anggaran) }}
+                            @php
+                              $totalUangHarian = 0;
+                            @endphp
+                            @foreach ($totals as $sum)
+                                @if ($sum->kode_rek_kegiatan == $item->kode_rek)
+                                    @php
+                                        $totalUangHarian = $sum->total_uang_harian;
+                                    @endphp
+                                    @break
+                                @endif
+                            @endforeach
+                            @php
+                                $a = $totalUangHarian;
+                                $b = $item->jumlah;
+                                $sisaAnggaran = $b - $a; // Sesuaikan pengurangan
+                            @endphp
+                            {{ Str::rupiah($sisaAnggaran) }}
                         </td>
                         <td>
                             <a class="btn btn-info btn-sm mb-1" href="{{ route('kegiatan.edit', $item->id) }}">

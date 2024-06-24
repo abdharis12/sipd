@@ -30,8 +30,7 @@
             "Database\\Seeders\\": "database/seeders/"
         },
         "files": [
-            "app/Helpers/NumberToWords.php",
-            "app/Helpers/FormatHelper.php"
+            "app/Helpers/NumberToWords.php"
         ]
     },
     "autoload-dev": {

@@ -19,6 +19,7 @@ class KegiatanController extends Controller
      */
     public function index()
     {
+        // penjumlahan data berdasarkan kelompok tertentu
         $totals = DB::table('rincian_biayas')
             ->select('kode_rek_kegiatan', DB::raw('SUM(total_uang_harian) as total_uang_harian'))
             ->groupBy('kode_rek_kegiatan')
@@ -26,7 +27,7 @@ class KegiatanController extends Controller
 
         // Memformat total_uang_harian sebelum ditampilkan
         foreach ($totals as $total) {
-            $total->total_uang_harian = number_format($total->total_uang_harian, 0, ',', '.');
+            $total->total_uang_harian;
         }
 
         //menampilkan data kegiatan
