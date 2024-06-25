@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class BiayaBbm extends Model
 {
     use HasFactory;
+
+    protected $guarded = ['id'];
 }

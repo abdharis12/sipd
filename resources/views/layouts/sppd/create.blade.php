@@ -152,7 +152,6 @@
                                         {{ $message }}
                                     </div>
                                     @enderror
-
                                     <div class="input-group-append">
                                         <span class="input-group-text" id="basic-addon2">Hari</span>
                                     </div>

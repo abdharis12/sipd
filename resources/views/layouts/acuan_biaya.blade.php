@@ -1,11 +1,8 @@
-@extends('main', ['title' => 'Data Acuan Biaya Penginapan'])
-
+@extends('main', ['title' => 'Data Biaya Harian'])
 @section('main-content')
-
 <!-- Navbar -->
 @include('partials.navbar')
 <!-- /.navbar -->
-
 <!-- Main Sidebar -->
 @include('partials.sidebar')
 <!--/.Main Sidebar -->
@@ -34,7 +31,7 @@
                         <div class="card-header">
                             <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
                             <a href="{{ route('acuan_biaya.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-lg">
-                                <i class="bi bi-plus-circle pr-2"></i>Data Acuan Biaya Penginapan</a>
+                                <i class="bi bi-plus-circle pr-2"></i>Data Biaya Harian</a>
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body">
@@ -43,7 +40,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Tingkat Jabatan Struktural</th>
-                                        <th>Biaya Penginapan</th>
+                                        <th>Biaya Harian</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
