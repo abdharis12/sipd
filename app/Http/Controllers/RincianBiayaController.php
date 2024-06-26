@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcuanBiaya;
+use App\Models\BiayaBbm;
+use App\Models\BiayaPenginapan;
 use App\Models\RincianBiaya;
 use App\Models\Sppd;
 use Illuminate\Http\Request;
@@ -31,9 +34,23 @@ class RincianBiayaController extends Controller
      */
     public function create(Sppd $sppd)
     {
+        //mengabungkan data diperintah dan pengikut berdasarkan sppd
+        $combinedNames = [];
+        foreach ($sppd->diperintahs as $diperintah) {
+            $combinedNames[] = $diperintah->nama_diperintah;
+        }
+        foreach ($sppd->pengikuts as $pengikut) {
+            $combinedNames[] = $pengikut->nama_pengikut;
+        }
+        $combinedNames = array_unique($combinedNames);
+
         return view('layouts.rincian.create', [
             'tittle' => 'Tambah Data Rincian Biaya Perjalan Dinas',
-            'sppd' => $sppd
+            'sppd' => $sppd,
+            'pegawai' => $combinedNames,
+            'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
+            'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
+            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya')->get(),
         ]);
     }
 
@@ -47,14 +64,24 @@ class RincianBiayaController extends Controller
     {
         //menambah dan inisialisasi data ke dalam tabel
         $validatedData = $request->validate([
-            'uang_harian' => 'required',
-            'kode_rek_kegiatan' => 'required',
-            'selama_hari' => 'required',
-            'total_uang_harian' => 'required',
+            'nama' => 'required',
+            'no_rek' => 'nullable|string|max:50',
+            'kode_rek_kegiatan' => 'required|string|max:255',
+            'gol_perjalanan_dinas' => 'required|string|max:255',
+            'uang_harian' => 'required|numeric',
+            'selama_hari' => 'required|integer',
+            'total_uang_harian' => 'required|numeric',
+            'tingkat_jabatan' => 'required',
+            'uang_malam' => 'required|numeric',
+            'malam_inap' => 'required|numeric',
+            'total_inap' => 'required|numeric',
+            'tujuan' => 'required|string|max:255',
+            'literasi' => 'required',
+            'biaya_bbm' => 'required|numeric',
+            'jumlah' => 'required|numeric',
         ]);
 
         RincianBiaya::create($validatedData + ['sppd_id' => $sppd->id]);
-
         return to_route('sppd.rincian_biaya.index', $sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil ditambahkan!');
     }
 
@@ -99,10 +126,21 @@ class RincianBiayaController extends Controller
     {
         //validasi data
         $validatedData = $request->validate([
-            'uang_harian' => 'required',
-            'kode_rek_kegiatan' => 'required',
-            'selama_hari' => 'required',
-            'total_uang_harian' => 'required',
+            'nama' => 'required',
+            'no_rek' => 'nullable|string|max:50',
+            'kode_rek_kegiatan' => 'required|string|max:255',
+            'gol_perjalanan_dinas' => 'required|string|max:255',
+            'uang_harian' => 'required|numeric',
+            'selama_hari' => 'required|integer',
+            'total_uang_harian' => 'required|numeric',
+            'tingkat_jabatan' => 'required',
+            'uang_malam' => 'required|numeric',
+            'malam_inap' => 'required|numeric',
+            'total_inap' => 'required|numeric',
+            'tujuan' => 'required|string|max:255',
+            'literasi' => 'required',
+            'biaya_bbm' => 'required|numeric',
+            'jumlah' => 'required|numeric',
         ]);
 
         //update data

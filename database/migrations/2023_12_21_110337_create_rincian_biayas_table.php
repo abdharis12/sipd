@@ -15,36 +15,22 @@ return new class extends Migration
     {
         Schema::create('rincian_biayas', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('sppd_id')->constrained('sppds')->onDelete('cascade');
-            $table->unsignedBigInteger('acuan_biaya_id')->constrained('acuan_biayas')->onDelete('cascade');
-            $table->unsignedBigInteger('diperintah_id')->constrained('diperintahs')->onDelete('cascade');
-            $table->unsignedBigInteger('pengikut_id')->constrained('pengikuts')->onDelete('cascade');
+            $table->foreignId('sppd_id')->constrained('sppds')->onDelete('cascade');
+            $table->string('nama');
+            $table->integer('no_rek')->nullable();
             $table->string('kode_rek_kegiatan');
+            $table->string('gol_perjalanan_dinas');
             $table->bigInteger('uang_harian');
             $table->integer('selama_hari');
             $table->bigInteger('total_uang_harian');
+            $table->string('tingkat_jabatan');
+            $table->bigInteger('uang_malam');
             $table->bigInteger('malam_inap');
             $table->bigInteger('total_inap');
-
-
-            // $table->foreignId('acuan_biaya_id')->constrained('acuan_biayas')->onDelete('cascade');
-            // $table->unsignedBigInteger('acuan_trasportasi_id')->constrained('acuan_transportasis')->onDelete('cascade');
-
-            // $table->integer('no_rek')->nullable();
-            // $table->string('gol_perjalanan_dinas');
-            // $table->bigInteger('uang_harian');
-            // $table->integer('selama_hari');
-            // $table->bigInteger('total_uang_harian');
-            // $table->string('transport_diperintah');
-            // $table->string('diperintah_kota_asal');
-            // $table->string('diperintah_kota_tujuan');
-            // $table->bigInteger('acuan_biaya_biaya_transportasi');
-            // $table->string('tingkat_struktural_diperintah');
-            // $table->integer('acuan_biaya_penginapan');
-            // $table->bigInteger('malam_inap');
-            // $table->bigInteger('total_inap');
-            // $table->bigInteger('persen');
-            // $table->bigInteger('jumlah_diperintah');
+            $table->string('tujuan');
+            $table->string('literasi');
+            $table->bigInteger('biaya_bbm');
+            $table->bigInteger('jumlah');
             $table->timestamps();
         });
     }
