@@ -228,7 +228,7 @@
 
 {{-- Input mask uang harian --}}
 <script>
-     $(document).ready(function() {
+    $(document).ready(function() {
         // Inputmask initialization
         $('#uang_harian').inputmask();
         $('#total_uang_harian').inputmask();
@@ -256,7 +256,7 @@
         // calculate total inap
         $('#uang_malam, #malam_inap').on('input', function() {
             calculateTotalInap();
-            calculateAllTotal();
+            calculateGrandTotal();
         });
 
         function calculateTotalInap() {
@@ -278,7 +278,7 @@
         // Calculate total_uang_harian when uang_harian or selama_hari changes
         $('#uang_harian, #selama_hari').on('input', function() {
             calculateTotalUangHarian();
-            calculateAllTotal();
+            calculateGrandTotal();
         });
 
         function calculateTotalUangHarian() {
@@ -291,7 +291,7 @@
         }
 
         // calculate all jumlah total
-         function calculateGrandTotal() {
+        function calculateGrandTotal() {
             var totalUangHarian = parseFloat($('#total_uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
             var totalInap = parseFloat($('#total_inap').val().replace(/[^\d.-]/g, '')) || 0;
             var biayaBbm = parseFloat($('#biaya_bbm').val().replace(/[^\d.-]/g, '')) || 0;

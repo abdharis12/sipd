@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('sppd_id')->constrained('sppds')->onDelete('cascade');
             $table->string('nama');
-            $table->integer('no_rek')->nullable();
+            $table->string('no_rek')->nullable();
             $table->string('kode_rek_kegiatan');
             $table->string('gol_perjalanan_dinas');
             $table->bigInteger('uang_harian');
