@@ -293,3 +293,15 @@ label i {
 .form-text {
     font-size: x-small;
 }
+
+.bg-slate-200 {
+    background-color: #e2e8f0 !important;
+}
+
+.bg-rose-200 {
+    background-color: #fda4af !important;
+}
+
+.bg-sky-200 {
+    background-color: #bfdbfe !important;
+}

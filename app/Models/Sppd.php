@@ -109,4 +109,13 @@ class Sppd extends Model
     {
         return $this->hasMany(RincianBiaya::class, 'sppd_id', 'id');
     }
+
+    // Tambahkan metode untuk menggabungkan nama diperintah dan pengikut for dropdown rincian
+    public function getCombinedNames()
+    {
+        $diperintahs = $this->diperintahs()->pluck('nama_diperintah')->toArray();
+        $pengikuts = $this->pengikuts()->pluck('nama_pengikut')->toArray();
+
+        return array_unique(array_merge($diperintahs, $pengikuts));
+    }
 }

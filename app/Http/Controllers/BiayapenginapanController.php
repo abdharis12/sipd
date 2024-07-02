@@ -12,7 +12,7 @@ class BiayapenginapanController extends Controller
      */
     public function index()
     {
-        return view('layouts.penginapan', [
+        return view('layouts.penginapan.penginapan', [
             'biayaPenginapan' => BiayaPenginapan::all(),
             'tittle' => 'Biaya Penginapan',
         ]);

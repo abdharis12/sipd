@@ -14,8 +14,8 @@ class DasarHukumController extends Controller
      */
     public function index()
     {
-        //menampilkan seluruh data 
-        return view ('layouts.dasar_hukum', [
+        //menampilkan seluruh data
+        return view('layouts.dasar_hukum.dasar_hukum', [
             'tittle' => 'Master Data Dasar Hukum',
             'dasarhukums' => DasarHukum::all()
         ]);
@@ -29,7 +29,7 @@ class DasarHukumController extends Controller
     public function create()
     {
         //menampilkan form tambah data dasar hukum
-        return view ('layouts.dasar_hukum.create', [
+        return view('layouts.dasar_hukum.create', [
             'tittle' => 'Tambah Data Master Dasar Hukum'
         ]);
     }
@@ -50,7 +50,7 @@ class DasarHukumController extends Controller
         //memasukan data ke tabel
         DasarHukum::create($validatedData);
 
-        //redirect dan menampilkan pesan 
+        //redirect dan menampilkan pesan
         return to_route('dasar_hukum.index')->with('success', 'Master Data Dasar Hukum berhasil ditambahkan!');
     }
 
@@ -75,7 +75,7 @@ class DasarHukumController extends Controller
     public function edit(DasarHukum $dasar_hukum)
     {
         //menampilkan data ke dalam form
-        return view ('layouts.dasar_hukum.edit', [
+        return view('layouts.dasar_hukum.edit', [
             'tittle' => 'Edit Master Data Dasar Hukum',
             'dasar_hukum' => $dasar_hukum,
             'dasarhukums' => DasarHukum::all()
@@ -97,7 +97,7 @@ class DasarHukumController extends Controller
         ]);
 
         DasarHukum::where('id', $id)
-        ->update($validatedData);
+            ->update($validatedData);
 
         return to_route('dasar_hukum.index')->with('success', 'Master Data Dasar Hukum berhasil diupdate!');
     }

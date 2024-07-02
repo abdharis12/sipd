@@ -18,12 +18,12 @@ class DasarController extends Controller
     public function index(Sppd $sppd)
     {
         // Menampilkan data dasar hukum berdasarkan ID sppd
-        return view('layouts.dasar', [
+        return view('layouts.dasar.dasar', [
             'tittle' => 'Dasar Hukum',
             'sppd' => $sppd,
             'dasars' => Dasar::where('sppd_id', $sppd->id)->get(),
             'dasarhukums' => DasarHukum::all()
-            ]);
+        ]);
     }
 
     /**
@@ -69,8 +69,8 @@ class DasarController extends Controller
      */
     public function show($id)
     {
-         //redirect data ke 404 jika function tidak kita gunakan
-         abort (404);
+        //redirect data ke 404 jika function tidak kita gunakan
+        abort(404);
     }
 
     /**
@@ -82,8 +82,8 @@ class DasarController extends Controller
     public function edit(Sppd $sppd, Dasar $dasar)
     {
         //redirect ke halaman 404 jika id sppd tidak sama dengan sppd_id untuk keamanan
-        if ($sppd->id != $dasar->sppd_id){
-            abort (404);
+        if ($sppd->id != $dasar->sppd_id) {
+            abort(404);
         }
         //memasukan data kedalam form edit
         return view('layouts.dasar.edit', [

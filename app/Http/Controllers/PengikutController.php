@@ -20,10 +20,10 @@ class PengikutController extends Controller
     {
         // Menggunakan eager loading untuk memuat relasi 'pengikuts'
         $pengikuts = Pengikut::with('sppd')
-                                ->where('sppd_id', $sppd->id)
-                                ->get();
+            ->where('sppd_id', $sppd->id)
+            ->get();
 
-        return view('layouts.pengikut', [
+        return view('layouts.pengikut.pengikut', [
             'tittle' => 'Pegawai Pengikut',
             'sppd' => $sppd,
             'pengikuts' => $pengikuts
@@ -43,7 +43,6 @@ class PengikutController extends Controller
             'sppd' => $sppd,
             'pegawais' => Pegawai::all()
         ]);
-
     }
 
     /**
@@ -57,9 +56,10 @@ class PengikutController extends Controller
         //menambah dan inisialisasi data ke dalam tabel
         $validatedData = $request->validate([
             'nip_pengikut' => 'required',
-            'nama_pengikut' => [ 'required',
-                    Rule::unique('pengikuts', 'nama_pengikut')->where('sppd_id', $sppd->id)
-                ],
+            'nama_pengikut' => [
+                'required',
+                Rule::unique('pengikuts', 'nama_pengikut')->where('sppd_id', $sppd->id)
+            ],
             'jabatan_pengikut' => 'required'
         ]);
 
@@ -68,7 +68,6 @@ class PengikutController extends Controller
 
         // menampilkan pesan atau alert
         return to_route('sppd.pengikut.index', $sppd)->with('success', 'Data Pengikut berhasil ditambahkan!');
-
     }
 
     /**
@@ -80,7 +79,7 @@ class PengikutController extends Controller
     public function show($id)
     {
         //redirect data ke 404 jika function tidak kita gunakan
-        abort (404);
+        abort(404);
     }
 
     /**
@@ -92,8 +91,8 @@ class PengikutController extends Controller
     public function edit(Sppd $sppd, Pengikut $pengikut)
     {
         //redirect ke halaman 404 jika id sppd tidak sama dengan sppd_id untuk keamanan
-        if ($sppd->id != $pengikut->sppd_id){
-            abort (404);
+        if ($sppd->id != $pengikut->sppd_id) {
+            abort(404);
         }
         //memasukan data kedalam form edit
         return view('layouts.pengikut.edit', [
@@ -141,5 +140,4 @@ class PengikutController extends Controller
         // Menampilkan pesan atau alert
         return to_route('sppd.pengikut.index', $sppd)->with('success', 'Data Pengikut berhasil dihapus!');
     }
-
 }

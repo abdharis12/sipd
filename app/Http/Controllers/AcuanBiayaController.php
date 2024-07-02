@@ -14,7 +14,7 @@ class AcuanBiayaController extends Controller
      */
     public function index()
     {
-        return view('layouts.acuan_biaya', [
+        return view('layouts.acuan_biaya.acuan_biaya', [
             'tittle' => 'Master Biaya Harian',
             'acuan_biayas' => AcuanBiaya::all()
         ]);

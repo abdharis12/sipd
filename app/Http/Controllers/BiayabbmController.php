@@ -12,7 +12,7 @@ class BiayabbmController extends Controller
      */
     public function index()
     {
-        return view('layouts.bbm', [
+        return view('layouts.bbm.bbm', [
             'tittle' => 'Biaya BBM',
             'biayabbms' => BiayaBbm::select('id', 'kota_tujuan', 'liter', 'biaya')->get(),
         ]);

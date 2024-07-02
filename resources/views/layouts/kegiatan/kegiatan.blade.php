@@ -71,7 +71,7 @@
                             @foreach ($totals as $total)
                                 @if ($total->kode_rek_kegiatan == $item->kode_rek)
                                     @php
-                                        $totalUangHarian = $total->total_uang_harian;
+                                        $totalUangHarian = $total->jumlah_rincian;
                                         $found = true;
                                     @endphp
                                         {{ Str::rupiah($totalUangHarian) }}
@@ -90,7 +90,7 @@
                             @foreach ($totals as $sum)
                                 @if ($sum->kode_rek_kegiatan == $item->kode_rek)
                                     @php
-                                        $totalUangHarian = $sum->total_uang_harian;
+                                        $totalUangHarian = $sum->jumlah_rincian;
                                     @endphp
                                     @break
                                 @endif

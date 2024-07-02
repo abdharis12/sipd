@@ -8,7 +8,6 @@ use App\Models\Kegiatan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SppdRequest;
 use App\Models\Divisi;
-use App\Models\RincianBiaya;
 
 class SppdController extends Controller
 {
@@ -20,7 +19,7 @@ class SppdController extends Controller
     public function index()
     {
         //menampilkan data
-        return view('layouts.sppd', [
+        return view('layouts.sppd.sppd', [
             'sppds' => Sppd::with('divisi')
                 ->get(),
             'divisi' => Divisi::select('id', 'kode_bidang')->get(),

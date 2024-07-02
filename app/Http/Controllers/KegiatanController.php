@@ -8,7 +8,6 @@ use App\Models\Kegiatan;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use SebastianBergmann\CodeCoverage\Report\Xml\Totals;
 
 class KegiatanController extends Controller
 {
@@ -21,13 +20,13 @@ class KegiatanController extends Controller
     {
         // penjumlahan data berdasarkan kelompok tertentu
         $totals = DB::table('rincian_biayas')
-            ->select('kode_rek_kegiatan', DB::raw('SUM(total_uang_harian) as total_uang_harian'))
+            ->select('kode_rek_kegiatan', DB::raw('SUM(jumlah) as jumlah_rincian'))
             ->groupBy('kode_rek_kegiatan')
             ->get();
 
         //menampilkan data kegiatan
-        return view('layouts.kegiatan', [
-            'kegiatan' => Kegiatan::with(['sppds:id,kegiatan_kode_rek', 'sppds.rincian:sppd_id,kode_rek_kegiatan,total_uang_harian'])->get(),
+        return view('layouts.kegiatan.kegiatan', [
+            'kegiatan' => Kegiatan::with(['sppds:id,kegiatan_kode_rek', 'sppds.rincian:sppd_id,kode_rek_kegiatan,total_uang_harian,jumlah'])->get(),
             'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'totals' => $totals,
             'tittle' => 'Data Anggaran Kegiatan'

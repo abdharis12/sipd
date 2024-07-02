@@ -136,7 +136,7 @@
 
                                 <div class="form-group col-md-12">
                                     <label for="ket">Keterangan</label>
-                                    <input type="hidden" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket', $dataKegiatan->ket) }}">
+                                    <input type="text" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket', $dataKegiatan->ket) }}">
                                     @error('ket')
                                     <div class="invalid-feedback">
                                         {{ $message }}

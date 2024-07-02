@@ -14,7 +14,7 @@ class AcuanTransportasiController extends Controller
      */
     public function index()
     {
-        return view('layouts.acuan_transportasi', [
+        return view('layouts.acuan_transportasi.acuan_transportasi', [
             'tittle' => 'Data Acuan Biaya Transportasi',
             'transportasi' => AcuanTransportasi::all(),
         ]);
@@ -42,10 +42,10 @@ class AcuanTransportasiController extends Controller
     public function store(Request $request)
     {
         $validateData = $request->validate([
-           'jenis_transportasi' => 'required',
-           'nama_transportasi' => 'required',
-           'kota_tujuan' => 'required',
-           'biaya_transportasi' => 'required',
+            'jenis_transportasi' => 'required',
+            'nama_transportasi' => 'required',
+            'kota_tujuan' => 'required',
+            'biaya_transportasi' => 'required',
         ]);
 
         AcuanTransportasi::create($validateData);
@@ -88,14 +88,14 @@ class AcuanTransportasiController extends Controller
     public function update(Request $request, AcuanTransportasi $acuanTransportasi)
     {
         $validateData = $request->validate([
-           'jenis_transportasi' => 'required',
-           'nama_transportasi' => 'required',
-           'kota_tujuan' => 'required',
-           'biaya_transportasi' => 'required',
+            'jenis_transportasi' => 'required',
+            'nama_transportasi' => 'required',
+            'kota_tujuan' => 'required',
+            'biaya_transportasi' => 'required',
         ]);
 
         AcuanTransportasi::where('id', $acuanTransportasi->id)
-                          ->update($validateData);
+            ->update($validateData);
 
         return to_route('acuan_transportasi.index')->with('success', 'Data Acuan Transportasi Berhasil diubah!');
     }

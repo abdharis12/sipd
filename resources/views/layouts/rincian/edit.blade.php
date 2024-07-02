@@ -19,188 +19,195 @@
                                 @method('PUT')
                                 @csrf
                                 <div class="card-body row g-3">
-                                    <div class="form-group col-6">
-                                        <label for="nama">Nama Berpergian *</label>
-                                        <select id="nama" name="nama" class="form-control @error('nama') is-invalid @enderror">
-                                            <option value="">-- Pilih Salah Satu --</option>
-                                            @foreach ($pegawai as $item)
-                                            <option value="{{ $item }}" {{ old('nama', $rincian->nama) == $item ? 'selected' : null }}>
-                                                {{ $item }}
-                                            </option>
-                                            @endforeach
-                                        </select>
-                                        @error('nama')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="no_rek">No Rekening</label>
-                                        <input type="text" id="no_rek" name="no_rek" class="form-control @error('no_rek') is-invalid @enderror" value="{{ old ('no_rek', $rincian->no_rek) }}">
-                                        @error('no_rek')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="gol_perjalanan_dinas">Gol Perjalanan Dinas *</label>
-                                        <select id="gol_perjalanan_dinas" name="gol_perjalanan_dinas" class="form-control @error('gol_perjalanan_dinas') is-invalid @enderror">
-                                            <option value="">-- Pilih Salah Satu --</option>
-                                            @foreach ($biayaHarian as $item)
-                                            <option value="{{ $item->tingkat_jabatan_struktural }}" data-biaya_harian="{{ $item->biaya_harian }}" {{ old('gol_perjalanan_dinas', $rincian->gol_perjalanan_dinas) == $item->tingkat_jabatan_struktural ? 'selected' : null }}>
-                                                {{ $item->tingkat_jabatan_struktural }}
-                                            </option>
-                                            @endforeach
-                                        </select>
-                                        @error('gol_perjalanan_dinas')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="uang_harian">Uang Harian *</label>
-                                        <input type="text" id="uang_harian" name="uang_harian" class="form-control @error('uang_harian') is-invalid @enderror" value="{{ old ('uang_harian', $rincian->uang_harian) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                        @error('uang_harian')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="selama_hari">Selama Hari *</label>
-                                        <div class="d-flex">
-                                            <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ old ('selama_hari', $rincian->selama_hari) }}" readonly>
-                                            @error('selama_hari')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                            @enderror
-                                            <div class="input-group-append">
-                                                <span class="input-group-text" id="basic-addon2">Hari</span>
+                                    <x-card titleHeader="Data Pegawai yang Berpergian">
+                                        <div class="form-group col-12">
+                                            <label for="kode_rek_kegiatan">Rekening yg digunakan *</label>
+                                            <div class="d-flex">
+                                                <input type="text" id="kode_rek_kegiatan" name="kode_rek_kegiatan" class="form-control @error('kode_rek_kegiatan') is-invalid @enderror" value="{{ old ('kode_rek_kegiatan', $rincian->kode_rek_kegiatan) }}" readonly>
+                                                @error('kode_rek_kegiatan')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                                @enderror
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="total_uang_harian">Total Uang Harian *</label>
-                                        <input type="text" id="total_uang_harian" name="total_uang_harian" class="form-control @error('total_uang_harian') is-invalid @enderror" value="{{ old ('total_uang_harian', $rincian->total_uang_harian) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                        @error('total_uang_harian')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="kode_rek_kegiatan">Rekening yg digunakan *</label>
-                                        <div class="d-flex">
-                                            <input type="text" id="kode_rek_kegiatan" name="kode_rek_kegiatan" class="form-control @error('kode_rek_kegiatan') is-invalid @enderror" value="{{ old ('kode_rek_kegiatan', $rincian->kode_rek_kegiatan) }}" readonly>
-                                            @error('kode_rek_kegiatan')
+                                        <div class="form-group col-6">
+                                            <label for="nama">Nama Berpergian *</label>
+                                            <select id="nama" name="nama" class="form-control @error('nama') is-invalid @enderror">
+                                                <option value="">-- Pilih Salah Satu --</option>
+                                                @foreach ($pegawai as $item)
+                                                <option value="{{ $item }}" {{ old('nama', $rincian->nama) == $item ? 'selected' : null }}>
+                                                    {{ $item }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                            @error('nama')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
                                             </div>
                                             @enderror
                                         </div>
-                                    </div>
 
-                                    <div class="form-group col-6">
-                                        <label for="tingkat_jabatan">Tingkat Jabatan *</label>
-                                        <select id="tingkat_jabatan" name="tingkat_jabatan" class="form-control @error('tingkat_jabatan') is-invalid @enderror">
-                                            <option value="">-- Pilih Salah Satu --</option>
-                                            @foreach ($biayaInap as $item)
-                                            <option value="{{ $item->tingkatan_jabatan }}" data-biaya="{{ $item->biaya }}" {{ old('tingkat_jabatan', $rincian->tingkat_jabatan) == $item->tingkatan_jabatan ? 'selected' : null }}>
-                                                {{ $item->tingkatan_jabatan }}
-                                            </option>
-                                            @endforeach
-                                        </select>
-                                        @error('tingkat_jabatan')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="uang_malam">Biaya Penginapan *</label>
-                                        <input type="text" id="uang_malam" name="uang_malam" class="form-control @error('uang_malam') is-invalid @enderror" value="{{ old ('uang_malam', $rincian->uang_malam) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                        @error('uang_malam')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="form-group col-6">
-                                        <label for="malam_inap">Malam Inap *</label>
-                                        <div class="d-flex">
-                                            <input type="text" id="malam_inap" name="malam_inap" class="form-control @error('malam_inap') is-invalid @enderror" value="{{ old ('malam_inap', $rincian->malam_inap) }}" readonly>
-                                            @error('malam_inap')
+                                        <div class="form-group col-6">
+                                            <label for="no_rek">No Rekening</label>
+                                            <input type="text" id="no_rek" name="no_rek" class="form-control @error('no_rek') is-invalid @enderror" value="{{ old ('no_rek', $rincian->no_rek) }}">
+                                            @error('no_rek')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
                                             </div>
                                             @enderror
-                                            <div class="input-group-append">
-                                                <span class="input-group-text" id="basic-addon2">Malam</span>
+                                        </div>
+                                    </x-card>
+
+                                    <x-card titleHeader="Data Biaya Uang Harian">
+                                        <div class="form-group col-6">
+                                            <label for="gol_perjalanan_dinas">Gol Perjalanan Dinas *</label>
+                                            <select id="gol_perjalanan_dinas" name="gol_perjalanan_dinas" class="form-control @error('gol_perjalanan_dinas') is-invalid @enderror">
+                                                <option value="">-- Pilih Salah Satu --</option>
+                                                @foreach ($biayaHarian as $item)
+                                                <option value="{{ $item->tingkat_jabatan_struktural }}" data-biaya_harian="{{ $item->biaya_harian }}" {{ old('gol_perjalanan_dinas', $rincian->gol_perjalanan_dinas) == $item->tingkat_jabatan_struktural ? 'selected' : null }}>
+                                                    {{ $item->tingkat_jabatan_struktural }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                            @error('gol_perjalanan_dinas')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="uang_harian">Uang Harian *</label>
+                                            <input type="text" id="uang_harian" name="uang_harian" class="form-control @error('uang_harian') is-invalid @enderror" value="{{ old ('uang_harian', $rincian->uang_harian) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('uang_harian')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="selama_hari">Selama Hari *</label>
+                                            <div class="d-flex">
+                                                <input type="text" id="selama_hari" name="selama_hari" class="form-control @error('selama_hari') is-invalid @enderror" value="{{ old ('selama_hari', $rincian->selama_hari) }}" readonly>
+                                                @error('selama_hari')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                                @enderror
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text" id="basic-addon2">Hari</span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
 
-                                    <div class="form-group col-6">
-                                        <label for="total_inap">Total Inap *</label>
-                                        <input type="text" id="total_inap" name="total_inap" class="form-control @error('total_inap') is-invalid @enderror" value="{{ old ('total_inap', $rincian->total_inap) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                        @error('total_inap')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
+                                        <div class="form-group col-6">
+                                            <label for="total_uang_harian">Total Uang Harian *</label>
+                                            <input type="text" id="total_uang_harian" name="total_uang_harian" class="form-control @error('total_uang_harian') is-invalid @enderror" value="{{ old ('total_uang_harian', $rincian->total_uang_harian) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('total_uang_harian')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
                                         </div>
-                                        @enderror
-                                    </div>
+                                    </x-card>
 
-                                    <div class="form-group col-6">
-                                        <label for="tujuan">Kota Tujuan *</label>
-                                        <select id="tujuan" name="tujuan" class="form-control @error('tujuan') is-invalid @enderror">
-                                            <option value="">-- Pilih Salah Satu --</option>
-                                            @foreach ($biayaBbm as $item)
-                                            <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
-                                                {{ $item->kota_tujuan }}
-                                            </option>
-                                            @endforeach
-                                        </select>
-                                        @error('tujuan')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
+                                    <x-card titleHeader="Data Biaya Penginapan">
+                                        <div class="form-group col-6">
+                                            <label for="tingkat_jabatan">Tingkat Jabatan *</label>
+                                            <select id="tingkat_jabatan" name="tingkat_jabatan" class="form-control @error('tingkat_jabatan') is-invalid @enderror">
+                                                <option value="">-- Pilih Salah Satu --</option>
+                                                @foreach ($biayaInap as $item)
+                                                <option value="{{ $item->tingkatan_jabatan }}" data-biaya="{{ $item->biaya }}" {{ old('tingkat_jabatan', $rincian->tingkat_jabatan) == $item->tingkatan_jabatan ? 'selected' : null }}>
+                                                    {{ $item->tingkatan_jabatan }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                            @error('tingkat_jabatan')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
                                         </div>
-                                        @enderror
-                                    </div>
 
-                                    <div class="form-group col-6">
-                                        <label for="literasi">Pemakaian BBM</label>
-                                        <input type="text" id="literasi" name="literasi" class="form-control @error('literasi') is-invalid @enderror" value="{{ old ('literasi', $rincian->literasi) }}" readonly>
-                                        @error('literasi')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
+                                        <div class="form-group col-6">
+                                            <label for="uang_malam">Biaya Penginapan *</label>
+                                            <input type="text" id="uang_malam" name="uang_malam" class="form-control @error('uang_malam') is-invalid @enderror" value="{{ old ('uang_malam', $rincian->uang_malam) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('uang_malam')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
                                         </div>
-                                        @enderror
-                                    </div>
 
-                                    <div class="form-group col-6">
-                                        <label for="biaya_bbm">Biaya BBM</label>
-                                        <input type="text" id="biaya_bbm" name="biaya_bbm" class="form-control @error('biaya_bbm') is-invalid @enderror" value="{{ old ('biaya_bbm', $rincian->biaya_bbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                        @error('biaya_bbm')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
+                                        <div class="form-group col-6">
+                                            <label for="malam_inap">Malam Inap *</label>
+                                            <div class="d-flex">
+                                                <input type="text" id="malam_inap" name="malam_inap" class="form-control @error('malam_inap') is-invalid @enderror" value="{{ old ('malam_inap', $rincian->malam_inap) }}" readonly>
+                                                @error('malam_inap')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                                @enderror
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text" id="basic-addon2">Malam</span>
+                                                </div>
+                                            </div>
                                         </div>
-                                        @enderror
-                                    </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="total_inap">Total Inap *</label>
+                                            <input type="text" id="total_inap" name="total_inap" class="form-control @error('total_inap') is-invalid @enderror" value="{{ old ('total_inap', $rincian->total_inap) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('total_inap')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+                                    </x-card>
+
+                                    <x-card titleHeader="Data Bahan Bakar Minyak yang digunakan">
+                                        <div class="form-group col-6">
+                                            <label for="tujuan">Kota Tujuan *</label>
+                                            <select id="tujuan" name="tujuan" class="form-control @error('tujuan') is-invalid @enderror">
+                                                <option value="">-- Pilih Salah Satu --</option>
+                                                    @foreach ($biayaBbm as $item)
+                                                    <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
+                                                        {{ $item->kota_tujuan }}
+                                                    </option>
+                                                    @endforeach
+                                            </select>
+                                            @error('tujuan')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="literasi">Pemakaian BBM</label>
+                                            <input type="text" id="literasi" name="literasi" class="form-control @error('literasi') is-invalid @enderror" value="{{ old ('literasi', $rincian->literasi) }}" readonly>
+                                            @error('literasi')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="biaya_bbm">Biaya BBM</label>
+                                            <input type="text" id="biaya_bbm" name="biaya_bbm" class="form-control @error('biaya_bbm') is-invalid @enderror" value="{{ old ('biaya_bbm', $rincian->biaya_bbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('biaya_bbm')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+                                        </div>
+                                    </x-card>
 
                                     <div class="form-group col-6">
-                                        <label for="jumlah">Jumlah *</label>
+                                        <label for="jumlah">Total Rincian Biaya Perjalanan Dinas</label>
                                         <input type="text" id="jumlah" name="jumlah" class="form-control @error('jumlah') is-invalid @enderror" value="{{ old ('jumlah', $rincian->jumlah) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
                                         @error('jumlah')
                                         <div class="invalid-feedback">
@@ -212,7 +219,7 @@
 
                                 <div class="form-group modal-footer justify-content-between">
                                     <a href="{{ route('sppd.rincian_biaya.index', $sppd->id) }}" class="btn btn-secondary">Kembali</a>
-                                    <input type="submit" value="Simpan Data" class="btn btn-primary">
+                                    <input type="submit" value="Simpan Data Rincian" class="btn btn-primary">
                                 </div>
                             </form>
                         </div>
@@ -223,105 +230,104 @@
     </section><!-- /.content -->
 </div><!-- /.content-wrapper -->
 
+@include('partials.footer')
 @endsection
 
 @section('script')
 {{-- Input mask uang harian --}}
 <script>
     $(document).ready(function() {
-       // Inputmask initialization
-       $('#uang_harian').inputmask();
-       $('#total_uang_harian').inputmask();
-       $('#total_inap').inputmask();
-       $('#biaya_bbm').inputmask();
-       $('#uang_malam').inputmask();
-       $('#jumlah').inputmask();
+        // Inputmask initialization
+        $('#uang_harian').inputmask();
+        $('#total_uang_harian').inputmask();
+        $('#total_inap').inputmask();
+        $('#biaya_bbm').inputmask();
+        $('#uang_malam').inputmask();
+        $('#jumlah').inputmask();
 
-       // Update kota tujuan when tujuan changes
-       $('#tujuan').on('change', function() {
-           var selectedOption = $(this).find('option:selected');
-           var liter = selectedOption.data('liter');
-           var biaya = selectedOption.data('biaya');
-           $('#literasi').val(liter).trigger('input');
-           $('#biaya_bbm').val(biaya).trigger('input');
-       });
+        // Update kota tujuan when tujuan changes
+        $('#tujuan').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var liter = selectedOption.data('liter');
+            var biaya = selectedOption.data('biaya');
+            $('#literasi').val(liter).trigger('input');
+            $('#biaya_bbm').val(biaya).trigger('input');
+        });
 
-       // Update uang_malam when tingkat_jabatan changes
-       $('#tingkat_jabatan').on('change', function() {
-           var selectedOption = $(this).find('option:selected');
-           var biaya = selectedOption.data('biaya');
-           $('#uang_malam').val(biaya).trigger('input');
-       });
+        // Update uang_malam when tingkat_jabatan changes
+        $('#tingkat_jabatan').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var biaya = selectedOption.data('biaya');
+            $('#uang_malam').val(biaya).trigger('input');
+        });
 
-       // calculate total inap
-       $('#uang_malam, #malam_inap').on('input', function() {
-           calculateTotalInap();
-           calculateGrandTotal();
-       });
+        // calculate total inap
+        $('#uang_malam, #malam_inap').on('input', function() {
+            calculateTotalInap();
+            calculateGrandTotal();
+        });
 
-       function calculateTotalInap() {
-           var uangMalam = parseFloat($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
-           var malamInap = parseFloat($('#malam_inap').val().replace(/[^\d.-]/g, '')) || 0;
+        function calculateTotalInap() {
+            var uangMalam = parseFloat($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
+            var malamInap = parseFloat($('#malam_inap').val().replace(/[^\d.-]/g, '')) || 0;
 
-           var totalInap = uangMalam * malamInap;
+            var totalInap = uangMalam * malamInap;
 
-           $('#total_inap').val(totalInap);
-       }
+            $('#total_inap').val(totalInap);
+        }
 
-       // Update uang_harian when gol_perjalanan_dinas changes
-       $('#gol_perjalanan_dinas').on('change', function() {
-           var selectedOption = $(this).find('option:selected');
-           var biaya_harian = selectedOption.data('biaya_harian');
-           $('#uang_harian').val(biaya_harian).trigger('input');
-       });
+        // Update uang_harian when gol_perjalanan_dinas changes
+        $('#gol_perjalanan_dinas').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var biaya_harian = selectedOption.data('biaya_harian');
+            $('#uang_harian').val(biaya_harian).trigger('input');
+        });
 
-       // Calculate total_uang_harian when uang_harian or selama_hari changes
-       $('#uang_harian, #selama_hari').on('input', function() {
-           calculateTotalUangHarian();
-           calculateGrandTotal();
-       });
+        // Calculate total_uang_harian when uang_harian or selama_hari changes
+        $('#uang_harian, #selama_hari').on('input', function() {
+            calculateTotalUangHarian();
+            calculateGrandTotal();
+        });
 
-       function calculateTotalUangHarian() {
-           var uangHarian = parseFloat($('#uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
-           var selamaHari = parseInt($('#selama_hari').val()) || 0;
+        function calculateTotalUangHarian() {
+            var uangHarian = parseFloat($('#uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
+            var selamaHari = parseInt($('#selama_hari').val()) || 0;
 
-           var totalUangHarian = uangHarian * selamaHari;
+            var totalUangHarian = uangHarian * selamaHari;
 
-           $('#total_uang_harian').val(totalUangHarian);
-       }
+            $('#total_uang_harian').val(totalUangHarian);
+        }
 
-       // calculate all jumlah total
+        // calculate all jumlah total
         function calculateGrandTotal() {
-           var totalUangHarian = parseFloat($('#total_uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
-           var totalInap = parseFloat($('#total_inap').val().replace(/[^\d.-]/g, '')) || 0;
-           var biayaBbm = parseFloat($('#biaya_bbm').val().replace(/[^\d.-]/g, '')) || 0;
+            var totalUangHarian = parseFloat($('#total_uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
+            var totalInap = parseFloat($('#total_inap').val().replace(/[^\d.-]/g, '')) || 0;
+            var biayaBbm = parseFloat($('#biaya_bbm').val().replace(/[^\d.-]/g, '')) || 0;
 
-           var grandTotal = totalUangHarian + totalInap + biayaBbm;
+            var grandTotal = totalUangHarian + totalInap + biayaBbm;
 
-           $('#jumlah').val(grandTotal);
-       }
+            $('#jumlah').val(grandTotal);
+        }
 
-       // Recalculate grand total when biaya_bbm changes
-       $('#biaya_bbm').on('input', function() {
-           calculateGrandTotal();
-       });
+        // Recalculate grand total when biaya_bbm changes
+        $('#biaya_bbm').on('input', function() {
+            calculateGrandTotal();
+        });
 
-   });
+    });
 </script>
 
 {{-- Lama inap --}}
 <script>
-   var txtFirstNumberValue = document.getElementById('selama_hari').value;
-   var txtSecondNumberValue = 1;
-   var result = parseInt(txtFirstNumberValue) - parseInt(txtSecondNumberValue);
-   if (!isNaN(result)) {
-       document.getElementById('malam_inap').value = result;
-   } else {
-       alert("Terjadi kesalahan saat menghitung inap per malam.");
-   }
+    var txtFirstNumberValue = document.getElementById('selama_hari').value;
+    var txtSecondNumberValue = 1;
+    var result = parseInt(txtFirstNumberValue) - parseInt(txtSecondNumberValue);
+    if (!isNaN(result)) {
+        document.getElementById('malam_inap').value = result;
+    } else {
+        alert("Terjadi kesalahan saat menghitung inap per malam.");
+    }
 </script>
-
-@include('partials.footer')
 @endsection
 
 <!-- Development with love by Abdul Haris -->

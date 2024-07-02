@@ -18,10 +18,10 @@ class DiperintahController extends Controller
     {
         // Menggunakan eager loading untuk memuat relasi 'diperintah'
         $diperintah = Diperintah::with('sppd')
-                                ->where('sppd_id', $sppd->id)
-                                ->get();
+            ->where('sppd_id', $sppd->id)
+            ->get();
 
-        return view('layouts.diperintah', [
+        return view('layouts.diperintah.diperintah', [
             'tittle' => 'Pegawai yang Diperintah',
             'sppd_index' => $sppd,
             'diperintah' => $diperintah

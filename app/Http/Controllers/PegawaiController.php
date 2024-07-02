@@ -19,7 +19,7 @@ class PegawaiController extends Controller
     public function index()
     {
         //menampilkan data dari tabel
-        return view('layouts.pegawai', [
+        return view('layouts.pegawai.pegawai', [
             'pegawai' => Pegawai::all(),
             'divisi' => Divisi::select('id', 'kode_bidang')->distinct()->get(),
             'gol_pegawai' => Golongan::select('id', 'golongan', 'nama_golongan')->distinct()->get(),

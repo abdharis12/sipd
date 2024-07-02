@@ -15,7 +15,7 @@ class JabatanController extends Controller
     public function index()
     {
         //menampilkan data dari tabel
-        return view ('layouts.jabatan', [
+        return view('layouts.jabatan.jabatan', [
             'jabatan' => Jabatan::all(),
             'tittle' => 'Data Jabatan'
         ]);
@@ -29,7 +29,7 @@ class JabatanController extends Controller
     public function create()
     {
         //menambah data jabatan
-        return view ('Layouts.Jabatan.create', [
+        return view('Layouts.Jabatan.create', [
             'tittle' => 'Tambah Data Jabatan'
         ]);
     }
@@ -53,7 +53,7 @@ class JabatanController extends Controller
         // memasukan data ke dalam tabel
         Jabatan::create($validatedData);
 
-        // menampilkan pesan atau alert      
+        // menampilkan pesan atau alert
         return redirect()->route('jabatan.index')->with('success', 'Data jabatan berhasil ditambahkan!');
     }
 
@@ -66,7 +66,7 @@ class JabatanController extends Controller
     public function show(Jabatan $jabatan)
     {
         //redirect data ke 404 jika function tidak kita gunakan
-        abort (404);
+        abort(404);
     }
 
     /**
@@ -102,18 +102,18 @@ class JabatanController extends Controller
             'level' => 'required',
             'atasan' => 'required'
         ];
-        
+
         // Validasi field 'nama jabatan' jika diubah
-        if($request->nama_jabatan != $jabatan->nama_jabatan){
+        if ($request->nama_jabatan != $jabatan->nama_jabatan) {
             $rules['nama_jabatan'] = 'required|unique:jabatans';
-         }
-        
+        }
+
         // Validasi field 'kode jabatan' jika diubah
-         if($request->kode_jabatan != $jabatan->kode_jabatan){
+        if ($request->kode_jabatan != $jabatan->kode_jabatan) {
             $rules['kode_jabatan'] = 'required|unique:jabatans';
         }
-        
-         // Lakukan validasi dengan aturan yang telah diinisialisasi
+
+        // Lakukan validasi dengan aturan yang telah diinisialisasi
         $request->validate($rules);
         $jabatan->update($request->all());
 

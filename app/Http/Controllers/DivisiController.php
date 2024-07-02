@@ -15,9 +15,9 @@ class DivisiController extends Controller
     public function index()
     {
         // menampilkan semua data divisi
-        return view('layouts.divisi', [
-           'tittle' => 'Data Divisi',
-           'divisi' => Divisi::get()
+        return view('layouts.divisi.divisi', [
+            'tittle' => 'Data Divisi',
+            'divisi' => Divisi::get()
         ]);
     }
 
@@ -75,9 +75,9 @@ class DivisiController extends Controller
     {
         //
         return view('layouts.divisi.edit', [
-           'tittle' => 'Edit Data Bidang',
-           'div' => $divisi,
-           'divisi' => Divisi::get(),
+            'tittle' => 'Edit Data Bidang',
+            'div' => $divisi,
+            'divisi' => Divisi::get(),
         ]);
     }
 
