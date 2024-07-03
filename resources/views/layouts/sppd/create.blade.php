@@ -1,4 +1,4 @@
-{{-- Modal Boostrap --}}
+<!-- Modal Boostrap -->
 <div class="modal fade" id="modal-sppd" style="display: none;" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -194,7 +194,6 @@
                             @enderror
                         </div>
 
-
                         <div class="form-group">
                             <label for="tgl_surat">Tanggal Surat *</label>
 
@@ -231,5 +230,59 @@
         </div> <!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal-fade -->
+
+@section('script')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tglBerangkatInput = document.getElementById('tgl_berangkat');
+        const tglKembaliInput = document.getElementById('tgl_kembali');
+        const lamaPerjalananInput = document.getElementById('lama_perjalanan');
+
+        function parseTanggal(tanggal) {
+            console.log('Parsing tanggal:', tanggal);
+            const [tahun, bulan, hari] = tanggal.split('/');
+            return new Date(Date.UTC(tahun, bulan - 1, hari));
+        }
+
+        function hitungLamaPerjalanan() {
+            console.log('Menghitung lama perjalanan...');
+            const tglBerangkat = parseTanggal(tglBerangkatInput.value);
+            const tglKembali = parseTanggal(tglKembaliInput.value);
+
+            console.log('Tanggal Berangkat:', tglBerangkat);
+            console.log('Tanggal Kembali:', tglKembali);
+
+            if (tglBerangkat && tglKembali) {
+                const timeDifference = tglKembali - tglBerangkat;
+                const dayDifference = timeDifference / (1000 * 60 * 60 * 24);
+                lamaPerjalananInput.value = dayDifference + ' hari';
+                console.log('Lama Perjalanan:', lamaPerjalananInput.value);
+            } else {
+                lamaPerjalananInput.value = '';
+                console.log('Tanggal tidak valid');
+            }
+        }
+
+        tglBerangkatInput.addEventListener('change', hitungLamaPerjalanan);
+        tglKembaliInput.addEventListener('change', hitungLamaPerjalanan);
+    });
+</script>
+
+<!-- Date TimePicker -->
+<script>
+    //Date picker
+    $('#tgl_berangkat').datetimepicker({
+        format: 'Y/M/D'
+    });
+    //Date picker
+    $('#tgl_kembali').datetimepicker({
+        format: 'Y/M/D'
+    });
+    //Date picker
+    $('#tgl_surat').datetimepicker({
+        format: 'Y/M/D'
+    });
+</script>
+@endsection
 
 <!-- Development with love by Abdul Haris -->

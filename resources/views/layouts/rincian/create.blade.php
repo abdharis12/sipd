@@ -234,7 +234,7 @@
 
 @section('script')
 
-{{-- Input mask uang harian --}}
+<!-- Input mask uang harian -->
 <script>
     $(document).ready(function() {
         // Inputmask initialization
@@ -317,7 +317,7 @@
     });
 </script>
 
-{{-- Lama inap --}}
+<!-- Lama inap -->
 <script>
     var txtFirstNumberValue = document.getElementById('selama_hari').value;
     var txtSecondNumberValue = 1;

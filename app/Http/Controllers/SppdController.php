@@ -38,7 +38,10 @@ class SppdController extends Controller
     {
         //menambahkan data ke dalam tabel
         return view('layouts.sppd.create', [
-            'tittle' => 'Tambah Data SPPD'
+            'tittle' => 'Tambah Data SPPD',
+            'divisi' => Divisi::select('id', 'kode_bidang')->get(),
+            'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
+            'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
         ]);
     }
 

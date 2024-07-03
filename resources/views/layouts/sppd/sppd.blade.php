@@ -1,11 +1,8 @@
 @extends('main', ['title' => 'Surat Perintah Perjalanan Dinas'])
-
 @section('main-content')
-
 <!-- Navbar -->
 @include('partials.navbar')
 <!-- /.navbar -->
-
 <!-- Main Sidebar -->
 @include('partials.sidebar')
 <!--/.Main Sidebar -->
@@ -44,7 +41,8 @@
                         <div class="card-header">
                             <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
                             <a href="{{ route('sppd.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-sppd">
-                                <i class="bi bi-plus-circle pr-2"></i>Data Surat Perintah Perjalanan Dinas</a>
+                                <i class="bi bi-plus-circle pr-2"></i>Data Surat Perintah Perjalanan Dinas
+                            </a>
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body">
@@ -113,6 +111,7 @@
     <!-- /.content -->
 </div>
 <!-- /.content-wrapper -->
+
 @include('layouts.sppd.create')
 @include('partials.footer')
 @endsection
