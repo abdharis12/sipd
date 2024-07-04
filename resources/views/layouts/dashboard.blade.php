@@ -122,15 +122,13 @@
     <!-- /.content -->
 </div>
 @include('partials.footer')
-
 @endsection
 
 @section('script')
 <script src="{{ asset('achart/dist/apexcharts.min.js') }}"></script>
-
 <link rel="stylesheet" href="{{ asset('achart/dist/apexcharts.css') }}" />
 
-{{-- script utk Apexchart --}}
+<!-- script utk Apexchart -->
 <script>
     var options = {
         series: @json($jumlah),
@@ -174,7 +172,6 @@
     var chart = new ApexCharts(document.querySelector("#chart"), options);
     chart.render();
 </script>
-
 <script>
     var options = {
         series: [{
@@ -223,4 +220,4 @@
 @endsection
 
 
-{{-- Developed with ❤️ by Abdul Haris --}}
+<!-- Developed with ❤️ by Abdul Haris -->

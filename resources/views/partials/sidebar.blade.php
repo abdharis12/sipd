@@ -156,50 +156,29 @@
                 </li>
                 <!-- /.SPPD -->
 
-                <!-- Agenda -->
-                {{-- <li class="nav-item">
+                <!-- Laporan Surat -->
+                <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon fas fa-copy"></i>
-                        <p>
-                        Pengagenda
-                        <i class="bi bi-file-earmark-plus"></i>
-                        </p>
-                    </a>
-
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item"><a href="{{ route('kegiatan.index') }}" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-table pl-4"></i>
-                <p class="pl-4"> Master Kegiatan </p></a></li>
-                <li class="nav-item"><a href="/add_sppd" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-window-plus pl-4"></i>
-                        <p class="pl-4"> Input SPPD </p>
-                    </a></li>
-                <li class="nav-item"><a href="/print_sppd" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-printer-fill pl-4"></i>
-                        <p class="pl-4"> Cetak SPPD </p>
-                    </a></li>
-                <li class="nav-item"><a href="/report_sppd" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-file-earmark-text-fill pl-4"></i>
-                        <p class="pl-4"> Laporan SPPD </p>
-                    </a></li>
-            </ul>
-            </li> --}}
-            <!-- /.Agenda -->
-
-            <!-- Laporan Surat -->
-            {{-- <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon bi bi-stack pl-1"></i>
-                            <p class="pl-1">
+                        <i class="nav-icon bi bi-stack mr-3"></i>
+                        <p class="p-nav">
                             Arsip Surat
                             <i class="fas fa-angle-left right"></i>
-                            </p>
-                        </a>
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item"><a href="/add" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-fill pl-4"></i>
-            <p class="pl-4">Surat Masuk</p></a></li>
-            <li class="nav-item"><a href="/calender" class="nav-link {{ Request::is('user*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-open-fill pl-4"></i>
-                    <p class="pl-4">Surat Keluar</p>
-                </a></li>
-            </ul>
-            </li> --}}
-            <!-- /.Laporan Surat -->
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('surat_masuk.index') }}" class="nav-link {{ Request::is('surat_masuk*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-fill pl-4"></i>
+                                <p class="p-subnav">Surat Masuk</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('surat_keluar.index') }}" class="nav-link {{ Request::is('surat_keluar*') ? 'active' : '' }}"><i class="nav-icon bi bi-envelope-open-fill pl-4"></i>
+                                <p class="p-subnav">Surat Keluar</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- /.Laporan Surat -->
             </ul>
         </nav>
         <!-- /.Navbar -->

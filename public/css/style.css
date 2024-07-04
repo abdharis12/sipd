@@ -14,6 +14,17 @@ body {
     font-weight: 500 !important;
 }
 
+.btn-outline-primary {
+    color: #33658a;
+    border-color: #33658a;
+}
+
+.btn-outline-primary:hover {
+    color: #fff;
+    background-color: #33658a;
+    border-color: #33658a;
+}
+
 .btn-info,
 .btn-info:hover,
 .btn-info:active,
@@ -228,6 +239,7 @@ table {
     padding-left: 0px;
 }
 
+/* upload avatar */
 input[type="file"] {
     display: none;
 }
@@ -259,14 +271,9 @@ label i {
 .d-flex {
     align-items: center;
 }
+/* end upload avatar */
 
-.user-panel,
-.user-panel .info {
-    overflow: hidden;
-    white-space: normal;
-    font-size: small;
-}
-
+/* sidebar */
 .nav ul li {
     font-size: 14px;
 }
@@ -290,10 +297,18 @@ label i {
     width: 6rem;
 }
 
+.user-panel,
+.user-panel .info {
+    overflow: hidden;
+    white-space: normal;
+    font-size: small;
+}
+
 .form-text {
     font-size: x-small;
 }
 
+/* background color */
 .bg-slate-200 {
     background-color: #e2e8f0 !important;
 }
@@ -306,6 +321,7 @@ label i {
     background-color: #bfdbfe !important;
 }
 
+/* my form control for input datepicker */
 .my-form-control {
     display: block;
     width: 89%;
@@ -322,4 +338,21 @@ label i {
     box-shadow: inset 0 0 0 transparent;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
     outline-color: #93c5fd;
+}
+
+/* upload lampiran surat masuk and surat keluar */
+.upload-lampiran {
+    display: inline-block;
+    text-transform: uppercase;
+    color: #fff;
+    background: #33658a;
+    border-radius: 5px;
+    text-align: center;
+    padding: 10px 20px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    box-shadow: 3px 3px 3px rgba(5, 131, 248, 0.336);
+    margin-top: 10px;
 }

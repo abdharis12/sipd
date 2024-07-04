@@ -46,11 +46,11 @@
                                             <div class="card-header bg-info">Foto Profil</div>
                                             <div class="card-body text-center">
 
-                                                <!-- Profile picture image-->
+                                                <!-- Profile picture image preview-->
                                                 @if(auth()->user()->avatar && Storage::exists(auth()->user()->avatar))
                                                 <img id="avatar-preview" class="img-account-profile rounded-circle mb-2" src="{{ asset('storage/' . auth()->user()->avatar) }}" height="160px" width="160px">
                                                 @else
-                                                <img id="avatar-preview" class="img-account-profile rounded-circle mb-2" src="{{ asset(auth()->user()->avatar) }}">
+                                                <img id="avatar-preview" class="img-account-profile rounded-circle mb-2" style="width: 200px; heigth: 200px;" src="{{ asset(auth()->user()->avatar) }}">
                                                 @endif
 
                                                 <!-- Profile picture help block-->

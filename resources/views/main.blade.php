@@ -49,8 +49,8 @@
     <script type="text/javascript" src="{{ asset ('/template/dist/js/trix.js') }}"></script>
     <!-- my style -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @vite([])
 </head>
-
 
 <body class="hold-transition sidebar-mini layout-fixed">
 
@@ -279,6 +279,9 @@
                 dateFormat: 'yy/m/d',
             });
             $('#tgl_surat').datepicker({
+                dateFormat: 'yy/m/d',
+            });
+            $('#tanggal_surat').datepicker({
                 dateFormat: 'yy/m/d',
             });
         });

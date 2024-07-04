@@ -20,6 +20,8 @@ use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RincianBiayaController;
+use App\Http\Controllers\SuratKeluarController;
+use App\Http\Controllers\SuratMasukController;
 use App\Http\Controllers\UpdatePasswordController;
 use Illuminate\Support\Facades\Auth;
 
@@ -86,6 +88,10 @@ Route::middleware(['auth'])->group(function () {
     // Route Laporan SPPD
     Route::get('/laporan', [LaporanController::class, 'laporan'])->name('laporan');
     Route::get('/laporan/cari_laporan', [LaporanController::class, 'cari_laporan'])->name('cari_laporan');
+
+    // Route Surat Masuk dan Surat Keluar
+    Route::resource('/surat_masuk', SuratMasukController::class);
+    Route::resource('/surat_keluar', SuratKeluarController::class);
 });
 
 Auth::routes();
