@@ -25,10 +25,10 @@ class Sppd extends Model
      * @var array
      */
 
-
     protected $casts = [
         'tgl_berangkat' => 'datetime',
         'tgl_kembali' => 'datetime',
+        'tgl_surat' => 'datetime',
     ];
 
     // Relasi antar Tabel
@@ -73,6 +73,17 @@ class Sppd extends Model
         return $this->hasOne(Pegawai::class, 'jab_nama_jabatan', 'memerintah_pegawai_nama');
     }
 
+    /**
+     * Get the rincianBiaya that owns the Sppd
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\hasMany
+     */
+    public function rincian(): hasMany
+    {
+        return $this->hasMany(RincianBiaya::class, 'sppd_id', 'id');
+    }
+
+    // Booting the model untuk menggenerate full_no_sppd
     public static function boot()
     {
         parent::boot();
@@ -98,16 +109,6 @@ class Sppd extends Model
     {
         $maxNoSppd = static::where('divisi_id', $divisiId)->max('no_sppd') ?? 0;
         return $maxNoSppd + 1;
-    }
-
-    /**
-     * Get the rincianBiaya that owns the Sppd
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\hasMany
-     */
-    public function rincian(): hasMany
-    {
-        return $this->hasMany(RincianBiaya::class, 'sppd_id', 'id');
     }
 
     // Tambahkan metode untuk menggabungkan nama diperintah dan pengikut for dropdown rincian

@@ -8,6 +8,7 @@ use App\Models\Kegiatan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SppdRequest;
 use App\Models\Divisi;
+use Carbon\Carbon;
 
 class SppdController extends Controller
 {
@@ -82,6 +83,10 @@ class SppdController extends Controller
      */
     public function edit(Sppd  $sppd)
     {
+        // Format tanggal
+        $sppd->tgl_berangkat = Carbon::parse($sppd->tgl_berangkat)->format('Y-m-d');
+        $sppd->tgl_kembali = Carbon::parse($sppd->tgl_kembali)->format('Y-m-d');
+
         //memasukan data kedalam form edit
         return view('layouts.sppd.edit', [
             'var_sppd' => $sppd,

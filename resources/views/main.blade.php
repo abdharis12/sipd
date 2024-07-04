@@ -9,9 +9,12 @@
 
     <title>{{ $title ?? config('app.name') }}</title>
 
+    <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
 
+    <!-- JQuery Ui CSS -->
+    <link rel="stylesheet" href="{{ asset ('template/plugins/jquery-ui/jquery-ui.min.css') }}">
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <!-- Font Awesome -->
@@ -160,11 +163,11 @@
 
     <!-- Alert Success toast and Error -->
     <script>
-        @if(session()-> has('success'))
+        @if(session() -> has('success'))
         toastr.success("{{ session('success') }}");
         @endif
 
-        @if(session()-> has('error-data'))
+        @if(session() -> has('error-data'))
         toastr.error("{{ session('error-data') }}");
         @endif
     </script>
@@ -262,6 +265,21 @@
                 $('#nip_diperintah').val(nip);
                 $('#jabatan_diperintah').val(jabatan);
                 $('#pangkat_gol_diperintah').val(pangkat);
+            });
+        });
+    </script>
+
+    <!-- Date TimePicker -->
+    <script>
+        $(function() {
+            $("#tgl_berangkat").datepicker({
+                dateFormat: 'yy/m/d',
+            });
+            $("#tgl_kembali").datepicker({
+                dateFormat: 'yy/m/d',
+            });
+            $('#tgl_surat').datepicker({
+                dateFormat: 'yy/m/d',
             });
         });
     </script>
