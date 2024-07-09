@@ -55,11 +55,23 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->nomor_surat }}</td>
-                                        <td>{{ $item->tanggal_surat }}</td>
+                                        <td>{{ Carbon\Carbon::parse($item->tanggal_surat)->translatedFormat('d-m-Y') }}</td>
                                         <td>{{ $item->pengirim }}</td>
                                         <td>{{ $item->perihal }}</td>
                                         <td>{{ $item->status }}</td>
-                                        <td>{{ $item->lampiran }}</td>
+                                        <td>
+                                            @php
+                                            // Mendapatkan ekstensi file
+                                            $fileExtension = pathinfo($item->lampiran, PATHINFO_EXTENSION);
+                                            @endphp
+                                            @if(in_array($fileExtension, ['jpg', 'jpeg', 'png', 'gif']))
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="gambar">Download Gambar</a>
+                                            @elseif($fileExtension === 'pdf')
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="dokumen">Download PDF</a>
+                                            @else
+                                            File tidak diupload / kosong
+                                            @endif
+                                        </td>
                                         <td>
                                             <a class="btn btn-info btn-sm mb-1" href="{{ route('surat_masuk.edit', $item->id) }}">
                                                 <i class="fas fa-pencil-alt">

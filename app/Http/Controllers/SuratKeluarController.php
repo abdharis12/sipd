@@ -29,7 +29,25 @@ class SuratKeluarController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validateData = $request->validate([
+            'nomor_surat' => 'required',
+            'tanggal_surat' => 'required|date',
+            'pengirim' => 'required',
+            'perihal' => 'required',
+            'status' => 'required',
+            'lampiran' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:4072',
+        ]);
+
+        if ($request->has('lampiran')) {
+            $file = $request->file('lampiran');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('surat_masuk', $filename, 'public');
+            $validateData['lampiran'] = $path;
+        }
+
+        SuratMasuk::create($validateData);
+
+        return to_route('surat_masuk.index')->with('success', 'Data Surat Masuk Berhasil ditambahkan!');
     }
 
     /**
@@ -53,7 +71,31 @@ class SuratKeluarController extends Controller
      */
     public function update(Request $request, SuratKeluar $suratKeluar)
     {
-        //
+        $validateData = $request->validate([
+            'nomor_surat' => 'required',
+            'tanggal_surat' => 'required|date_format:Y-m-d',
+            'pengirim' => 'required',
+            'perihal' => 'required',
+            'status' => 'required',
+            'lampiran' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:4072',
+        ]);
+
+        if ($request->has('lampiran')) {
+            // Hapus lampiran lama jika ada
+            if ($suratMasuk->lampiran) {
+                Storage::disk('public')->delete($suratMasuk->lampiran);
+            }
+
+            $file = $request->file('lampiran');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('surat_masuk', $filename, 'public');
+            $validateData['lampiran'] = $path;
+        }
+
+        // Update data
+        $suratMasuk->update($validateData);
+
+        return redirect()->route('surat_masuk.index')->with('success', 'Data Surat Masuk Berhasil diubah!');
     }
 
     /**
@@ -61,6 +103,14 @@ class SuratKeluarController extends Controller
      */
     public function destroy(SuratKeluar $suratKeluar)
     {
-        //
+        $suratMasuk = SuratMasuk::findOrFail($id);
+
+        // Hapus lampiran jika ada
+        if ($suratMasuk->lampiran) {
+            Storage::disk('public')->delete($suratMasuk->lampiran);
+        }
+
+        $suratMasuk->delete();
+        return to_route('surat_masuk.index')->with('success', 'Data Surat Masuk Berhasil dihapus!');
     }
 }

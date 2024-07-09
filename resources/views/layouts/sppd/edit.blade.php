@@ -111,7 +111,7 @@
                     <div class="form-group col-md-6">
                         <label for="tgl_berangkat">Tanggal Berangkat *</label>
                         <div class="input-group date">
-                        <input type="text" id="tgl_berangkat" name="tgl_berangkat"  class="my-form-control @error('tgl_berangkat') is-invalid @enderror" value="{{ old ('tgl_berangkat', $var_sppd->tgl_berangkat) }}">
+                        <input type="text" id="tgl_berangkat" name="tgl_berangkat"  class="my-form-control @error('tgl_berangkat') is-invalid @enderror" value="{{ old ('tgl_berangkat', $var_sppd->tgl_berangkat->translatedFormat('d F Y')) }}">
                         <div class="input-group-append">
                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                         </div>
@@ -126,7 +126,7 @@
                     <div class="form-group col-md-6">
                         <label for="tgl_kembali">Tanggal Kembali *</label>
                         <div class="input-group date">
-                        <input type="text" id="tgl_kembali" name="tgl_kembali"  class="my-form-control @error('tgl_kembali') is-invalid @enderror" value="{{ old ('tgl_kembali', $var_sppd->tgl_kembali) }}">
+                        <input type="text" id="tgl_kembali" name="tgl_kembali"  class="my-form-control @error('tgl_kembali') is-invalid @enderror" value="{{ old ('tgl_kembali', $var_sppd->tgl_kembali->translatedFormat('d F Y')) }}">
                         <div class="input-group-append">
                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                         </div>
@@ -190,7 +190,7 @@
                     <div class="form-group col-md-6">
                         <label for="tgl_surat">Tanggal Surat *</label>
                         <div class="input-group date">
-                        <input type="text" id="tgl_surat" name="tgl_surat"  class="my-form-control @error('tgl_surat') is-invalid @enderror" value="{{ old ('tgl_surat', $var_sppd->tgl_surat) }}">
+                        <input type="text" id="tgl_surat" name="tgl_surat"  class="my-form-control @error('tgl_surat') is-invalid @enderror" value="{{ old ('tgl_surat', $var_sppd->tgl_surat->translatedFormat('d F Y')) }}">
                         <div class="input-group-append">
                             <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                         </div>

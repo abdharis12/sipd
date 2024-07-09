@@ -29,6 +29,11 @@
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
+
+                            <a href="{{ route('surat_masuk.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-suratMasuk">
+                                <i class="bi bi-plus-circle pr-2"></i>
+                                Data Surat Masuk
+                            </a>
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body">
@@ -36,15 +41,55 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Nomor SPPD *</th>
-                                        <th>Perihal Kegiatan *</th>
-                                        <th>Tempat Kegiatan *</th>
-                                        <th>Tanggal Kegiatan *</th>
-                                        <th>Pegawai Dinas Luar *</th>
+                                        <th>Nomor Surat</th>
+                                        <th>Tanggal</th>
+                                        <th>Pengirim</th>
+                                        <th>Perihal</th>
+                                        <th>Status</th>
+                                        <th>Lampiran</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @foreach ($surat_masuk as $item)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $item->nomor_surat }}</td>
+                                        <td>{{ Carbon\Carbon::parse($item->tanggal_surat)->translatedFormat('d-m-Y') }}</td>
+                                        <td>{{ $item->pengirim }}</td>
+                                        <td>{{ $item->perihal }}</td>
+                                        <td>{{ $item->status }}</td>
+                                        <td>
+                                            @php
+                                            // Mendapatkan ekstensi file
+                                            $fileExtension = pathinfo($item->lampiran, PATHINFO_EXTENSION);
+                                            @endphp
+                                            @if(in_array($fileExtension, ['jpg', 'jpeg', 'png', 'gif']))
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="gambar">Download Gambar</a>
+                                            @elseif($fileExtension === 'pdf')
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="dokumen">Download PDF</a>
+                                            @else
+                                            File tidak diupload / kosong
+                                            @endif
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-info btn-sm mb-1" href="{{ route('surat_masuk.edit', $item->id) }}">
+                                                <i class="fas fa-pencil-alt">
+                                                </i>
+                                                Edit
+                                            </a>
 
+                                            <form action="{{ route('surat_masuk.destroy', $item->id) }}" method="post" class="d-inline" id="delete{{ $item->id }}">
+                                                @method('DELETE')
+                                                @csrf
+                                                <a href="#" class="btn btn-danger btn-sm mb-1 swal-confirm" data-id="{{ $item->id }}">
+                                                    <i class="fas fa-trash"></i>
+                                                    Hapus
+                                                </a>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -61,6 +106,7 @@
     <!-- /.content -->
 </div>
 <!-- /.content-wrapper -->
+@include('layouts.surat_masuk.create')
 @include('partials.footer')
 @endsection
 

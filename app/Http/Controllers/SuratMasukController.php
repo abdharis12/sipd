@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\SuratMasuk;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SuratMasukController extends Controller
 {
@@ -32,7 +34,7 @@ class SuratMasukController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): string
     {
         $validateData = $request->validate([
             'nomor_surat' => 'required',
@@ -40,13 +42,15 @@ class SuratMasukController extends Controller
             'pengirim' => 'required',
             'perihal' => 'required',
             'status' => 'required',
-            'lampiran' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:3072'
+            'lampiran' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:4072',
         ]);
 
-        if ($request->hasFile('lampiran')) {
-            $validateData['lampiran'] = $request->file('lampiran')->store('lampiran-surat-masuk');
+        if ($request->has('lampiran')) {
+            $file = $request->file('lampiran');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('surat_masuk', $filename, 'public');
+            $validateData['lampiran'] = $path;
         }
-        dd($validateData);
 
         SuratMasuk::create($validateData);
 
@@ -66,15 +70,42 @@ class SuratMasukController extends Controller
      */
     public function edit(SuratMasuk $suratMasuk)
     {
-        //
+        return view('layouts.surat_masuk.edit', [
+            'tittle' => 'Edit Data Surat Masuk',
+            'surat_masuk' => $suratMasuk
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, SuratMasuk $suratMasuk)
+    public function update(Request $request, SuratMasuk $suratMasuk): RedirectResponse
     {
-        //
+        $validateData = $request->validate([
+            'nomor_surat' => 'required',
+            'tanggal_surat' => 'required|date_format:Y-m-d',
+            'pengirim' => 'required',
+            'perihal' => 'required',
+            'status' => 'required',
+            'lampiran' => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:4072',
+        ]);
+
+        if ($request->has('lampiran')) {
+            // Hapus lampiran lama jika ada
+            if ($suratMasuk->lampiran) {
+                Storage::disk('public')->delete($suratMasuk->lampiran);
+            }
+
+            $file = $request->file('lampiran');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('surat_masuk', $filename, 'public');
+            $validateData['lampiran'] = $path;
+        }
+
+        // Update data
+        $suratMasuk->update($validateData);
+
+        return redirect()->route('surat_masuk.index')->with('success', 'Data Surat Masuk Berhasil diubah!');
     }
 
     /**
@@ -82,7 +113,13 @@ class SuratMasukController extends Controller
      */
     public function destroy($id)
     {
-        $suratMasuk = SuratMasuk::find($id);
+        $suratMasuk = SuratMasuk::findOrFail($id);
+
+        // Hapus lampiran jika ada
+        if ($suratMasuk->lampiran) {
+            Storage::disk('public')->delete($suratMasuk->lampiran);
+        }
+
         $suratMasuk->delete();
         return to_route('surat_masuk.index')->with('success', 'Data Surat Masuk Berhasil dihapus!');
     }

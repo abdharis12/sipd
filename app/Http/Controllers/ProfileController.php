@@ -9,13 +9,15 @@ use Illuminate\Support\Facades\Storage;
 class ProfileController extends Controller
 {
     //
-    public function edit(){
+    public function edit()
+    {
         return view('layouts.profile.profile', [
             'tittle' => 'Biodata Pengguna',
         ]);
     }
 
-    public function update(Request $request){
+    public function update(Request $request)
+    {
 
         // Validasi data yang dikirimkan
         $validatedData = $request->validate([
@@ -31,7 +33,10 @@ class ProfileController extends Controller
             }
 
             // Simpan file avatar baru
-            $validatedData['avatar'] = $request->file('avatar')->store('avatars');
+            $file = $request->file('avatar');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $path = $file->storeAs('avatars', $filename, 'public');
+            $validatedData['avatar'] = $path;
         }
 
         // Update data user
