@@ -309,6 +309,10 @@ label i {
 }
 
 /* background color */
+.bg-indigo-600 {
+    background-color: #4f46e5 !important;
+}
+
 .bg-slate-200 {
     background-color: #e2e8f0 !important;
 }

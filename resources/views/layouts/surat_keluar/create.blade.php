@@ -1,15 +1,15 @@
-<div class="modal fade" id="modal-suratMasuk" style="display: none;" aria-hidden="true">
+<div class="modal fade" id="modal-suratKeluar" style="display: none;" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header c-header">
-                <h4 class="modal-title">Tambah Data Surat Masuk</h4>
+                <h4 class="modal-title">Tambah Data Surat Keluar</h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
 
-                <form action="{{ route('surat_masuk.store') }}" method="post" enctype="multipart/form-data">
+                <form action="{{ route('surat_keluar.store') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="row">
@@ -41,9 +41,9 @@
 
                         <div class="row">
                             <div class="form-group col-md-6">
-                                <label for="pengirim">Pengirim</label>
-                                <input type="text" id="pengirim" name="pengirim" class="form-control @error('pengirim') is-invalid @enderror" value="{{ old ('pengirim') }}">
-                                @error('pengirim')
+                                <label for="penerima">Penerima</label>
+                                <input type="text" id="penerima" name="penerima" class="form-control @error('penerima') is-invalid @enderror" value="{{ old ('penerima') }}">
+                                @error('penerima')
                                 <div class="invalid-feedback">
                                     {{ $message }}
                                 </div>
@@ -99,8 +99,8 @@
             </div><!-- /.modal-body -->
 
             <div class="form-group modal-footer justify-content-between">
-                <a href="{{ route('surat_masuk.index') }}" class="btn btn-outline-primary"><i class="fas fa-undo"></i> Kembali</a>
-                <input type="submit" value="Simpan Data Surat Masuk" class="btn btn-primary">
+                <a href="{{ route('surat_keluar.index') }}" class="btn btn-outline-primary"><i class="fas fa-undo"></i> Kembali</a>
+                <input type="submit" value="Simpan Data Surat Keluar" class="btn btn-primary">
             </div>
 
         </div>

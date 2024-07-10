@@ -30,9 +30,9 @@
                         <div class="card-header">
                             <h3 class="card-title">Badan Pendapatan Daerah Kab. Muara Enim</h3>
 
-                            <a href="{{ route('surat_masuk.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-suratMasuk">
+                            <a href="{{ route('surat_keluar.create') }}" type="button" class="btn btn-primary float-right" data-toggle="modal" data-target="#modal-suratKeluar">
                                 <i class="bi bi-plus-circle pr-2"></i>
-                                Data Surat Masuk
+                                Data Surat Keluar
                             </a>
                         </div>
                         <!-- /.card-header -->
@@ -51,12 +51,12 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($surat_masuk as $item)
+                                    @foreach ($surat_keluar as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->nomor_surat }}</td>
                                         <td>{{ Carbon\Carbon::parse($item->tanggal_surat)->translatedFormat('d-m-Y') }}</td>
-                                        <td>{{ $item->pengirim }}</td>
+                                        <td>{{ $item->penerima }}</td>
                                         <td>{{ $item->perihal }}</td>
                                         <td>{{ $item->status }}</td>
                                         <td>
@@ -65,21 +65,21 @@
                                             $fileExtension = pathinfo($item->lampiran, PATHINFO_EXTENSION);
                                             @endphp
                                             @if(in_array($fileExtension, ['jpg', 'jpeg', 'png', 'gif']))
-                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="gambar">Download Gambar</a>
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="gambar"><span class="badge rounded-pill text-dark bg-success px-2 py-1">Download Foto</span></a>
                                             @elseif($fileExtension === 'pdf')
-                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="dokumen">Download PDF</a>
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="dokumen"><span class="badge rounded-pill text-dark bg-warning px-2 py-1">Download PDF</span></a>
                                             @else
                                             File tidak diupload / kosong
                                             @endif
                                         </td>
                                         <td>
-                                            <a class="btn btn-info btn-sm mb-1" href="{{ route('surat_masuk.edit', $item->id) }}">
+                                            <a class="btn btn-info btn-sm mb-1" href="{{ route('surat_keluar.edit', $item->id) }}">
                                                 <i class="fas fa-pencil-alt">
                                                 </i>
                                                 Edit
                                             </a>
 
-                                            <form action="{{ route('surat_masuk.destroy', $item->id) }}" method="post" class="d-inline" id="delete{{ $item->id }}">
+                                            <form action="{{ route('surat_keluar.destroy', $item->id) }}" method="post" class="d-inline" id="delete{{ $item->id }}">
                                                 @method('DELETE')
                                                 @csrf
                                                 <a href="#" class="btn btn-danger btn-sm mb-1 swal-confirm" data-id="{{ $item->id }}">
@@ -106,7 +106,7 @@
     <!-- /.content -->
 </div>
 <!-- /.content-wrapper -->
-@include('layouts.surat_masuk.create')
+@include('layouts.surat_keluar.create')
 @include('partials.footer')
 @endsection
 
