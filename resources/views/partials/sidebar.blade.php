@@ -42,7 +42,7 @@
                 </li>
 
                 <!-- Kepegaiwaian -->
-                {{-- @can('admin') --}}
+                @role('admin')
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="bi bi-people-fill mr-3"></i>
@@ -66,7 +66,7 @@
                             </a></li>
                     </ul>
                 </li>
-                {{-- @endcan --}}
+                @endrole
                 <!-- /.Kepegawaian -->
 
                 <!-- Kegiatan Master -->
@@ -88,6 +88,7 @@
                 <!-- /.Kegiatan Master -->
 
                 <!-- Rincian Master -->
+                @role('admin')
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="bi bi-journal-bookmark-fill mr-3"></i>
@@ -112,6 +113,7 @@
                             </a></li>
                     </ul>
                 </li>
+                @endrole
                 <!-- /.Rincian Master -->
 
                 <!-- Dasar Hukum Master -->

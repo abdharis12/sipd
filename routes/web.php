@@ -38,6 +38,9 @@ use Illuminate\Support\Facades\Auth;
 
 Route::middleware(['auth'])->group(function () {
 
+    // dashboard
+    Route::get('/', [DashboardController::class, 'index']);
+
     // user profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::put('/update', [ProfileController::class, 'update'])->name('profile.update');
@@ -48,11 +51,12 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/edit-password', [UpdatePasswordController::class, 'update']);
 
     // Route Master Kepegawaian
-    Route::get('/', [DashboardController::class, 'index']);
-    Route::resource('/golongan', GolonganController::class);
-    Route::resource('/jabatan', JabatanController::class);
-    Route::resource('/pegawai', PegawaiController::class);
-    Route::resource('/divisi', DivisiController::class);
+    Route::middleware(['role:admin'])->group(function () {
+        Route::resource('/golongan', GolonganController::class);
+        Route::resource('/jabatan', JabatanController::class);
+        Route::resource('/pegawai', PegawaiController::class);
+        Route::resource('/divisi', DivisiController::class);
+    });
 
     // Route Master Kegiatan
     Route::resource('/kegiatan', KegiatanController::class);

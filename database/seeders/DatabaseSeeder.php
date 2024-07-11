@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
         // \App\Models\User::factory(10)->create();
 
         $this->call([
+
             GolonganSeeder::class,
             JabatanSeeder::class,
             PegawaiSeeder::class,
@@ -32,6 +33,7 @@ class DatabaseSeeder extends Seeder
             BiayaPenginapanSeeder::class,
             TransportasiSeeder::class,
             BiayaHarianSeeder::class,
+            RoleSeeder::class,
             UserSeeder::class,
         ]);
     }

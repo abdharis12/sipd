@@ -64,10 +64,19 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+
+        // Assign role based on existing users count
+        if (User::count() == 1) {
+            $user->assignRole('admin');
+        } else {
+            $user->assignRole('employee');
+        }
+
+        return $user;
     }
 }
