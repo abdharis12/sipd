@@ -65,9 +65,9 @@
                                             $fileExtension = pathinfo($item->lampiran, PATHINFO_EXTENSION);
                                             @endphp
                                             @if(in_array($fileExtension, ['jpg', 'jpeg', 'png', 'gif']))
-                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="gambar"><span class="badge rounded-pill text-dark bg-success px-2 py-1">Download Foto</span></a>
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="gambar"><span class="badge rounded-pill text-dark bg-success px-2 py-1"><i class="fa fa-download mr-1"></i> Download Foto</span></a>
                                             @elseif($fileExtension === 'pdf')
-                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="dokumen"><span class="badge rounded-pill text-dark bg-warning px-2 py-1">Download PDF</span></a>
+                                            <a href="{{ asset('storage/' . $item->lampiran) }}" download="dokumen"><span class="badge rounded-pill text-dark bg-warning px-2 py-1"><i class="fa fa-download mr-1"></i> Download PDF</span></a>
                                             @else
                                             File tidak diupload / kosong
                                             @endif

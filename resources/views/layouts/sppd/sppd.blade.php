@@ -70,10 +70,10 @@
                                         <td>{{ $sppd->kegiatan_kode_rek }}</td>
 
                                         <td>
-                                            <a href="{{ route('sppd.dasar.index', $sppd) }}" class="btn btn-xs btn-success mb-1">Dasar</a><br>
-                                            <a href="{{ route('sppd.diperintah.index', $sppd) }}" class="btn btn-xs btn-primary mb-1">Diperintah</a>
-                                            <a href="{{ route('sppd.pengikut.index', $sppd) }}" class="btn btn-xs btn-dark mb-1">Pengikut</a>
-                                            <a href="{{ route('sppd.rincian_biaya.index', $sppd) }}" class="btn btn-xs btn-warning mb-1">Rincian</a>
+                                            <a href="{{ route('sppd.dasar.index', $sppd) }}" class="btn btn-xs btn-success mb-1"><i class="fa fa-bookmark mr-1"></i> Dasar</a><br>
+                                            <a href="{{ route('sppd.diperintah.index', $sppd) }}" class="btn btn-xs btn-primary mb-1"><i class="fa fa-user mr-1"></i> Diperintah</a>
+                                            <a href="{{ route('sppd.pengikut.index', $sppd) }}" class="btn btn-xs btn-dark mb-1"><i class="fa fa-users mr-1"></i> Pengikut</a>
+                                            <a href="{{ route('sppd.rincian_biaya.index', $sppd) }}" class="btn btn-xs btn-warning mb-1"><i class="fa fa-list mr-1"></i> Rincian</a>
                                         </td>
 
                                         <td>
