@@ -25,7 +25,7 @@ class SppdFactory extends Factory
             'kendaraan' => $this->faker->sentence(5),
             'tempat_berangkat' => $this->faker->sentence(5),
             'tempat_tujuan' => $this->faker->sentence(5),
-            'lama_perjalanan' => $this->faker->sentence(2),
+            'lama_perjalanan' => $this->faker->numberBetween(1, 10),
             'tgl_berangkat' => $this->faker->date(),
             'tgl_kembali' => $this->faker->date(),
             'kegiatan_kode_rek' => \App\Models\Kegiatan::factory()->create()->kode_rek,

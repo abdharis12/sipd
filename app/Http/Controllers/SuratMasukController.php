@@ -34,7 +34,7 @@ class SuratMasukController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): string
+    public function store(Request $request)
     {
         $validateData = $request->validate([
             'nomor_surat' => 'required',

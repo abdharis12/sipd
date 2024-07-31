@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
             TransportasiSeeder::class,
             BiayaHarianSeeder::class,
             RoleSeeder::class,
-            UserSeeder::class,
+            // UserSeeder::class,
         ]);
     }
 }
