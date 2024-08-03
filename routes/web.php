@@ -39,7 +39,7 @@ use Illuminate\Support\Facades\Auth;
 Route::middleware(['auth'])->group(function () {
 
     // dashboard
-    Route::get('/', [DashboardController::class, 'index']);
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // user profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');

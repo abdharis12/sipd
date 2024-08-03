@@ -165,6 +165,26 @@
                                             </div>
                                             @enderror
                                         </div>
+
+                                        <div class="form-group col-12" id="input-fields-container">
+                                            <label for="inap">Menginap</label>
+                                            @foreach ($inaps as $index => $inap)
+                                            <div class="input-group mb-3">
+                                                <input type="text" name="items[{{ $index }}][permalam]" class="form-control" placeholder="Permalam" value="{{ old('items.' . $index . '.permalam', $inap->permalam) }}">
+                                                <select name="items[{{ $index }}][inap]" class="form-control">
+                                                    <option value="1" {{ old('items.' . $index . '.inap', $inap->inap) == '1' ? 'selected' : '' }}>Full</option>
+                                                    <option value="0.3" {{ old('items.' . $index . '.inap', $inap->inap) == '0.3' ? 'selected' : '' }}>30%</option>
+                                                </select>
+                                            </div>
+                                            @endforeach
+                                            <div class="">
+                                                <button type="button" id="add-field" class="btn btn-primary">
+                                                    <i class="bi bi-file-earmark-plus-fill"></i>
+                                                    Tambah
+                                                </button>
+                                            </div>
+                                            <span class="text-xs font-light text-danger">* Permalam = Malam yang digunakan untuk menginap, harus berupa ANGKA.</span>
+                                        </div>
                                     </x-card>
 
                                     <x-card titleHeader="Data Bahan Bakar Minyak yang digunakan">
@@ -172,16 +192,16 @@
                                             <label for="tujuan">Kota Tujuan *</label>
                                             <select id="tujuan" name="tujuan" class="form-control @error('tujuan') is-invalid @enderror">
                                                 <option value="">-- Pilih Salah Satu --</option>
-                                                    @foreach ($biayaBbm as $item)
-                                                    <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
-                                                        {{ $item->kota_tujuan }}
-                                                    </option>
-                                                    @endforeach
+                                                @foreach ($biayaBbm as $item)
+                                                <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
+                                                    {{ $item->kota_tujuan }}
+                                                </option>
+                                                @endforeach
                                             </select>
                                             @error('tujuan')
-                                                <div class="invalid-feedback">
-                                                    {{ $message }}
-                                                </div>
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
                                             @enderror
                                         </div>
 
@@ -189,9 +209,9 @@
                                             <label for="literasi">Pemakaian BBM</label>
                                             <input type="text" id="literasi" name="literasi" class="form-control @error('literasi') is-invalid @enderror" value="{{ old ('literasi', $rincian->literasi) }}" readonly>
                                             @error('literasi')
-                                                <div class="invalid-feedback">
-                                                    {{ $message }}
-                                                </div>
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
                                             @enderror
                                         </div>
 
@@ -199,9 +219,9 @@
                                             <label for="biaya_bbm">Biaya BBM</label>
                                             <input type="text" id="biaya_bbm" name="biaya_bbm" class="form-control @error('biaya_bbm') is-invalid @enderror" value="{{ old ('biaya_bbm', $rincian->biaya_bbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
                                             @error('biaya_bbm')
-                                                <div class="invalid-feedback">
-                                                    {{ $message }}
-                                                </div>
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
                                             @enderror
                                         </div>
                                     </x-card>
@@ -327,6 +347,32 @@
     } else {
         alert("Terjadi kesalahan saat menghitung inap per malam.");
     }
+</script>
+
+<!-- add remove button -->
+<script>
+    $(document).ready(function() {
+        let fieldIndex = 1;
+        $('#add-field').click(function() {
+            $('#input-fields-container').append(
+                `<div class="input-group mb-3">
+                        <input type="text" name="items[${fieldIndex}][permalam]" class="form-control" placeholder="Permalam">
+                        <select name="items[${fieldIndex}][inap]" class="form-control">
+                            <option value="1">Full</option>
+                            <option value="0.3">30%</option>
+                        </select>
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>`
+            );
+            fieldIndex++;
+        });
+
+        $(document).on('click', '.remove-field', function() {
+            $(this).closest('.input-group').remove();
+        });
+    });
 </script>
 @endsection
 

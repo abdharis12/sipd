@@ -55,7 +55,18 @@ class RincianBiayaController extends Controller
         //menambah dan inisialisasi data ke dalam tabel
         $validatedData = $request->validated();
 
-        RincianBiaya::create($validatedData + ['sppd_id' => $sppd->id]);
+        $rincianBiaya = RincianBiaya::create($validatedData + ['sppd_id' => $sppd->id]);
+
+        // Menyimpan data inap ke tabel inap
+        if ($request->has('items')) {
+            foreach ($request->items as $item) {
+                $rincianBiaya->inaps()->create([
+                    'sppd_id' => $sppd->id,
+                    'permalam' => $item['permalam'],
+                    'inap' => $item['inap'],
+                ]);
+            }
+        }
         return to_route('sppd.rincian_biaya.index', $sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil ditambahkan!');
     }
 
@@ -91,6 +102,7 @@ class RincianBiayaController extends Controller
             'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
             'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya')->get(),
+            'inaps' => $rincianBiaya->inaps()->get(),
         ]);
     }
 
@@ -108,6 +120,20 @@ class RincianBiayaController extends Controller
 
         //update data
         $rincianBiaya->update($validatedData);
+
+        // Menghapus data inap yang lama
+        $rincianBiaya->inaps()->delete();
+
+        // Menyimpan ulang data inap yang baru
+        if ($request->has('items')) {
+            foreach ($request->items as $item) {
+                $rincianBiaya->inaps()->create([
+                    'sppd_id' => $sppd->id,
+                    'permalam' => $item['permalam'],
+                    'inap' => $item['inap'],
+                ]);
+            }
+        }
         return to_route('sppd.rincian_biaya.index', $sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil diperbarui!');
     }
 
@@ -120,6 +146,7 @@ class RincianBiayaController extends Controller
     public function destroy(Sppd $sppd, RincianBiaya $rincianBiaya)
     {
         $rincianBiaya->delete();
+        $rincianBiaya->inaps()->delete();
 
         return to_route('sppd.rincian_biaya.index', $sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil dihapus!');
     }

@@ -164,11 +164,11 @@
     <!-- Alert Success toast and Error -->
     <script>
         @if(session() -> has('success'))
-        toastr.success("{{ session('success') }}");
+            toastr.success("{{ session('success') }}");
         @endif
 
-        @if(session() -> has('error-data'))
-        toastr.error("{{ session('error-data') }}");
+        @if(session() -> has('error'))
+            toastr.error("{{ session('error') }}");
         @endif
     </script>
 

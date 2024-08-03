@@ -54,12 +54,18 @@ class SppdController extends Controller
      */
     public function store(SppdRequest $request)
     {
-        //inisialisasi sebelum menambahkan data ke tabel
-        $validatedData = $request->validated();
+        try {
+            //menambah dan inisialisasi data ke dalam tabel
+            $validatedData = $request->validated();
 
-        // memasukan data ke dalam tabel
-        Sppd::create($validatedData);
-        return back()->with('success', 'Data SPPD berhasil ditambahkan!');
+            // memasukan data ke dalam tabel
+            Sppd::create($validatedData);
+
+            // menampilkan pesan atau alert
+            return back()->with('success', 'Data SPPD berhasil ditambahkan!');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Data SPPD gagal ditambahkan!');
+        }
     }
 
     /**

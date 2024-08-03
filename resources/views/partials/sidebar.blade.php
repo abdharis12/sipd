@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color: #33658A">
 
     <!-- Brand Logo -->
-    <a href="/" class="brand-link pl-3">
+    <a href="/" class="brand-link">
         <img src="{{ asset ('/img/me.png') }}" alt="Bapenda ME" class="brand-image">
         <span class="brand-text font-weight-light p-nav">E-SPPD ME</span>
     </a>
@@ -9,7 +9,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <!-- Sidebar user panel (optional) -->
-        <div class="user-panel d-flex">
+        <div class="user-panel">
             <div class="row my-3">
                 <div class="col-12 d-flex justify-content-center">
                     @if(auth()->user()->avatar && Storage::exists(auth()->user()->avatar))
@@ -33,7 +33,7 @@
                 <!-- Add icons to the links using the .nav-icon class
                     with font-awesome or any other icon font library -->
                 <li class="nav-item menu-open">
-                    <a href="/" class="nav-link {{ ($tittle === "Dashboard") ? 'active' : '' }}">
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ Request::is('/') ? 'active' : '' }}">
                         <i class="bi bi-speedometer mr-3"></i>
                         <p class="p-nav">
                             DASHBOARD

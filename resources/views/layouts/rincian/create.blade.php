@@ -142,7 +142,7 @@
                                         </div>
 
                                         <div class="form-group col-6">
-                                            <label for="malam_inap">Malam Inap *</label>
+                                            <label for="malam_inap">Jumlah Inap *</label>
                                             <div class="d-flex">
                                                 <input type="text" id="malam_inap" name="malam_inap" class="form-control @error('malam_inap') is-invalid @enderror" value="{{ old ('malam_inap') }}" readonly>
                                                 @error('malam_inap')
@@ -157,13 +157,28 @@
                                         </div>
 
                                         <div class="form-group col-6">
-                                            <label for="total_inap">Total Inap *</label>
+                                            <label for="total_inap">Total Biaya Penginapan *</label>
                                             <input type="text" id="total_inap" name="total_inap" class="form-control @error('total_inap') is-invalid @enderror" value="{{ old ('total_inap') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
                                             @error('total_inap')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
                                             </div>
                                             @enderror
+                                        </div>
+
+                                        <div class="form-group col-12" id="input-fields-container">
+                                            <label for="inap">Menginap</label>
+                                            <div class="input-group mb-3">
+                                                <input type="text" name="items[0][permalam]" id="permalam" class="form-control" placeholder="Permalam" oninput="calculateTotal()">
+                                                <select name="items[0][inap]" id="inap" class="form-control" onchange="calculateTotal()">
+                                                    <option value="1">Full</option>
+                                                    <option value="0.3">30%</option>
+                                                </select>
+                                                <div class="input-group-append">
+                                                    <button type="button" id="add-field" class="btn btn-primary"><i class="bi bi-file-earmark-plus-fill"></i></button>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs font-light text-danger">* Permalam = Malam yang digunakan untuk menginap, harus berupa ANGKA.</span>
                                         </div>
                                     </x-card>
 
@@ -254,6 +269,11 @@
             $('#biaya_bbm').val(biaya).trigger('input');
         });
 
+
+
+
+        let fieldIndex = 1;
+
         // Update uang_malam when tingkat_jabatan changes
         $('#tingkat_jabatan').on('change', function() {
             var selectedOption = $(this).find('option:selected');
@@ -261,19 +281,44 @@
             $('#uang_malam').val(biaya).trigger('input');
         });
 
-        // calculate total inap
-        $('#uang_malam, #malam_inap').on('input', function() {
-            calculateTotalInap();
-            calculateGrandTotal();
+        $('#add-field').click(function() {
+            $('#input-fields-container').append(
+                `<div class="input-group mb-3">
+                    <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam" placeholder="Permalam" oninput="calculateTotal()">
+                    <select name="items[${fieldIndex}][inap]" class="form-control" id="inap" onchange="calculateTotal()">
+                        <option value="1">Full</option>
+                        <option value="0.3">30%</option>
+                    </select>
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`
+            );
+            fieldIndex++;
         });
 
-        function calculateTotalInap() {
+        $(document).on('click', '.remove-field', function() {
+            $(this).closest('.input-group').remove();
+            calculateTotal();
+        });
+
+        $(document).on('input', '#uang_malam, #permalam, #inap', function() {
+            calculateTotal();
+        });
+
+        function calculateTotal() {
             var uangMalam = parseFloat($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
-            var malamInap = parseFloat($('#malam_inap').val().replace(/[^\d.-]/g, '')) || 0;
+            var totalInap = 0;
 
-            var totalInap = uangMalam * malamInap;
+            $('#input-fields-container .input-group').each(function() {
 
-            $('#total_inap').val(totalInap);
+                var permalam = parseFloat($(this).find('#permalam').val().replace(/[^\d.-]/g, '')) || 0;
+                var inap = parseFloat($(this).find('#inap').val().replace(/[^\d.-]/g, '')) || 1;
+
+                var totalInap = uangMalam * permalam * inap;
+
+                $('#total_inap').val(totalInap);
+            });
         }
 
         // Update uang_harian when gol_perjalanan_dinas changes
