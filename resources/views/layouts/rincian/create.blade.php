@@ -169,8 +169,8 @@
                                         <div class="form-group col-12" id="input-fields-container">
                                             <label for="inap">Menginap</label>
                                             <div class="input-group mb-3">
-                                                <input type="text" name="items[0][permalam]" id="permalam" class="form-control" placeholder="Permalam" oninput="calculateTotal()">
-                                                <select name="items[0][inap]" id="inap" class="form-control" onchange="calculateTotal()">
+                                                <input type="text" name="items[0][permalam]" id="permalam-0" class="form-control" placeholder="Permalam">
+                                                <select name="items[0][inap]" id="inap-0" class="form-control">
                                                     <option value="1">Full</option>
                                                     <option value="0.3">30%</option>
                                                 </select>
@@ -260,18 +260,7 @@
         $('#uang_malam').inputmask();
         $('#jumlah').inputmask();
 
-        // Update kota tujuan when tujuan changes
-        $('#tujuan').on('change', function() {
-            var selectedOption = $(this).find('option:selected');
-            var liter = selectedOption.data('liter');
-            var biaya = selectedOption.data('biaya');
-            $('#literasi').val(liter).trigger('input');
-            $('#biaya_bbm').val(biaya).trigger('input');
-        });
-
-
-
-
+        // card data biaya penginapan
         let fieldIndex = 1;
 
         // Update uang_malam when tingkat_jabatan changes
@@ -284,8 +273,8 @@
         $('#add-field').click(function() {
             $('#input-fields-container').append(
                 `<div class="input-group mb-3">
-                    <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam" placeholder="Permalam" oninput="calculateTotal()">
-                    <select name="items[${fieldIndex}][inap]" class="form-control" id="inap" onchange="calculateTotal()">
+                    <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam-${fieldIndex}" placeholder="Permalam">
+                    <select name="items[${fieldIndex}][inap]" class="form-control" id="inap-${fieldIndex}">
                         <option value="1">Full</option>
                         <option value="0.3">30%</option>
                     </select>
@@ -302,24 +291,23 @@
             calculateTotal();
         });
 
-        $(document).on('input', '#uang_malam, #permalam, #inap', function() {
+        $(document).on('input', '#uang_malam, input[name^="items["], select[name^="items["]', function() {
             calculateTotal();
         });
 
         function calculateTotal() {
-            var uangMalam = parseFloat($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
+            var uangMalam = parseInt($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
             var totalInap = 0;
 
-            $('#input-fields-container .input-group').each(function() {
-
-                var permalam = parseFloat($(this).find('#permalam').val().replace(/[^\d.-]/g, '')) || 0;
-                var inap = parseFloat($(this).find('#inap').val().replace(/[^\d.-]/g, '')) || 1;
-
-                var totalInap = uangMalam * permalam * inap;
-
-                $('#total_inap').val(totalInap);
+            $('input[name^="items["]').each(function(index, element) {
+                var permalam = parseInt($(element).val()) || 0;
+                var inap = parseFloat($('select[name="items[' + index + '][inap]"]').val()) || 0;
+                totalInap += uangMalam * permalam * inap;
             });
+
+            $('#total_inap').val(totalInap);
         }
+        // end card data biaya penginapan
 
         // Update uang_harian when gol_perjalanan_dinas changes
         $('#gol_perjalanan_dinas').on('change', function() {
@@ -343,6 +331,20 @@
             $('#total_uang_harian').val(totalUangHarian);
         }
 
+        // Update kota tujuan when tujuan changes
+        $('#tujuan').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var liter = selectedOption.data('liter');
+            var biaya = selectedOption.data('biaya');
+            $('#literasi').val(liter).trigger('input');
+            $('#biaya_bbm').val(biaya).trigger('input');
+        });
+
+        // Recalculate grand total when biaya_bbm changes
+        $('#biaya_bbm').on('input', function() {
+            calculateGrandTotal();
+        });
+
         // calculate all jumlah total
         function calculateGrandTotal() {
             var totalUangHarian = parseFloat($('#total_uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
@@ -353,11 +355,6 @@
 
             $('#jumlah').val(grandTotal);
         }
-
-        // Recalculate grand total when biaya_bbm changes
-        $('#biaya_bbm').on('input', function() {
-            calculateGrandTotal();
-        });
 
     });
 </script>
