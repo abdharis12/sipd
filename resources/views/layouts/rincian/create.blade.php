@@ -169,7 +169,7 @@
                                         <div class="form-group col-12" id="input-fields-container">
                                             <label for="inap">Menginap</label>
                                             <div class="input-group mb-3">
-                                                <input type="text" name="items[0][permalam]" id="permalam-0" class="form-control" placeholder="Permalam">
+                                                <input type="number" name="items[0][permalam]" id="permalam-0" class="form-control" placeholder="Permalam">
                                                 <select name="items[0][inap]" id="inap-0" class="form-control">
                                                     <option value="1">Full</option>
                                                     <option value="0.3">30%</option>
