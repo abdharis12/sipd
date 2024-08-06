@@ -170,8 +170,8 @@
                                             <label for="inap">Menginap</label>
                                             @foreach ($inaps as $index => $inap)
                                             <div class="input-group mb-3">
-                                                <input type="text" name="items[{{ $index }}][permalam]" class="form-control" placeholder="Permalam" value="{{ old('items.' . $index . '.permalam', $inap->permalam) }}">
-                                                <select name="items[{{ $index }}][inap]" class="form-control">
+                                                <input type="text" name="items[{{ $index }}][permalam]" id="permalam" class="form-control" placeholder="Permalam" value="{{ old('items.' . $index . '.permalam', $inap->permalam) }}">
+                                                <select name="items[{{ $index }}][inap]" id="inap" class="form-control">
                                                     <option value="1" {{ old('items.' . $index . '.inap', $inap->inap) == '1' ? 'selected' : '' }}>Full</option>
                                                     <option value="0.3" {{ old('items.' . $index . '.inap', $inap->inap) == '0.3' ? 'selected' : '' }}>30%</option>
                                                 </select>
@@ -193,8 +193,8 @@
                                             <select id="tujuan" name="tujuan" class="form-control @error('tujuan') is-invalid @enderror">
                                                 <option value="">-- Pilih Salah Satu --</option>
                                                 @foreach ($biayaBbm as $item)
-                                                <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
-                                                    {{ $item->kota_tujuan }}
+                                                <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" data-hargabbm="{{ $item->harga_bbm }}" data-jenisbbm="{{ $item->jenis_bbm }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
+                                                    {{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}
                                                 </option>
                                                 @endforeach
                                             </select>
@@ -206,9 +206,29 @@
                                         </div>
 
                                         <div class="form-group col-6">
+                                            <label for="jenisbbm">Jenis BBM</label>
+                                            <input type="text" id="jenisbbm" name="jenisbbm" class="form-control @error('jenisbbm') is-invalid @enderror" value="{{ old ('jenisbbm', $rincian->jenisbbm) }}" readonly>
+                                            @error('jenisbbm')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
                                             <label for="literasi">Pemakaian BBM</label>
                                             <input type="text" id="literasi" name="literasi" class="form-control @error('literasi') is-invalid @enderror" value="{{ old ('literasi', $rincian->literasi) }}" readonly>
                                             @error('literasi')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="hargabbm">Harga BBM /Liter</label>
+                                            <input type="text" id="hargabbm" name="hargabbm" class="form-control @error('hargabbm') is-invalid @enderror" value="{{ old ('hargabbm', $rincian->hargabbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('hargabbm')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
                                             </div>
@@ -254,7 +274,7 @@
 @endsection
 
 @section('script')
-{{-- Input mask uang harian --}}
+<!-- Input mask uang harian -->
 <script>
     $(document).ready(function() {
         // Inputmask initialization
@@ -264,15 +284,10 @@
         $('#biaya_bbm').inputmask();
         $('#uang_malam').inputmask();
         $('#jumlah').inputmask();
+        $('#hargabbm').inputmask();
 
-        // Update kota tujuan when tujuan changes
-        $('#tujuan').on('change', function() {
-            var selectedOption = $(this).find('option:selected');
-            var liter = selectedOption.data('liter');
-            var biaya = selectedOption.data('biaya');
-            $('#literasi').val(liter).trigger('input');
-            $('#biaya_bbm').val(biaya).trigger('input');
-        });
+        // card data biaya penginapan
+        let fieldIndex = 1;
 
         // Update uang_malam when tingkat_jabatan changes
         $('#tingkat_jabatan').on('change', function() {
@@ -281,20 +296,62 @@
             $('#uang_malam').val(biaya).trigger('input');
         });
 
-        // calculate total inap
-        $('#uang_malam, #malam_inap').on('input', function() {
-            calculateTotalInap();
-            calculateGrandTotal();
+        $('#add-field').click(function() {
+            $('#input-fields-container').append(
+                `<div class="input-group mb-3">
+            <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam-${fieldIndex}" placeholder="Permalam">
+            <select name="items[${fieldIndex}][inap]" class="form-control" id="inap-${fieldIndex}">
+                <option value="1">Full</option>
+                <option value="0.3">30%</option>
+            </select>
+            <div class="input-group-append">
+                <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>`
+            );
+            fieldIndex++;
         });
 
-        function calculateTotalInap() {
-            var uangMalam = parseFloat($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
-            var malamInap = parseFloat($('#malam_inap').val().replace(/[^\d.-]/g, '')) || 0;
+        $(document).on('click', '.remove-field', function() {
+            $(this).closest('.input-group').remove();
+            calculateTotal();
+        });
 
-            var totalInap = uangMalam * malamInap;
+        $(document).on('input', '#uang_malam, input[name^="items["], select[name^="items["]', function() {
+            calculateTotal();
+        });
+
+        function calculateTotal() {
+            var uangMalam = parseInt($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
+            var totalInap = 0;
+
+            $('input[name^="items["]').each(function(index, element) {
+                var permalam = parseInt($(element).val()) || 0;
+                var inap = parseFloat($('select[name="items[' + index + '][inap]"]').val()) || 0;
+                totalInap += uangMalam * permalam * inap;
+            });
 
             $('#total_inap').val(totalInap);
         }
+        // end card data biaya penginapan
+
+        // Update kota tujuan when tujuan changes
+        $('#tujuan').on('change', function() {
+            var selectedOption = $(this).find('option:selected');
+            var liter = selectedOption.data('liter');
+            var biaya = selectedOption.data('biaya');
+            var jenisbbm = selectedOption.data('jenisbbm');
+            var hargabbm = selectedOption.data('hargabbm');
+            $('#literasi').val(liter).trigger('input');
+            $('#biaya_bbm').val(biaya).trigger('input');
+            $('#jenis_bbm').val(jenisbbm).trigger('input');
+            $('#harga_bbm').val(hargabbm).trigger('input');
+        });
+
+        // Recalculate grand total when biaya_bbm changes
+        $('#biaya_bbm').on('input', function() {
+            calculateGrandTotal();
+        });
 
         // Update uang_harian when gol_perjalanan_dinas changes
         $('#gol_perjalanan_dinas').on('change', function() {
@@ -328,16 +385,10 @@
 
             $('#jumlah').val(grandTotal);
         }
-
-        // Recalculate grand total when biaya_bbm changes
-        $('#biaya_bbm').on('input', function() {
-            calculateGrandTotal();
-        });
-
     });
 </script>
 
-{{-- Lama inap --}}
+<!-- Lama inap -->
 <script>
     var txtFirstNumberValue = document.getElementById('selama_hari').value;
     var txtSecondNumberValue = 1;

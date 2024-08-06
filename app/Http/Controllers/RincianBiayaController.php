@@ -40,7 +40,7 @@ class RincianBiayaController extends Controller
             'pegawai' => $sppd->getCombinedNames(),
             'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
-            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya')->get(),
+            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya', 'jenis_bbm', 'harga_bbm')->get(),
         ]);
     }
 
@@ -101,7 +101,7 @@ class RincianBiayaController extends Controller
             'pegawai' => $sppd->getCombinedNames(),
             'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
-            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya')->get(),
+            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya', 'jenis_bbm', 'harga_bbm')->get(),
             'inaps' => $rincianBiaya->inaps()->get(),
         ]);
     }

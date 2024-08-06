@@ -358,3 +358,11 @@ label i {
     box-shadow: 3px 3px 3px rgba(5, 131, 248, 0.336);
     margin-top: 10px;
 }
+/* end upload lampiran surat masuk and surat keluar */
+
+/* list table */
+.no-bullets {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}

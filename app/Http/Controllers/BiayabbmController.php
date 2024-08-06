@@ -14,7 +14,7 @@ class BiayabbmController extends Controller
     {
         return view('layouts.bbm.bbm', [
             'tittle' => 'Biaya BBM',
-            'biayabbms' => BiayaBbm::select('id', 'kota_tujuan', 'liter', 'biaya')->get(),
+            'biayabbms' => BiayaBbm::select('id', 'kota_tujuan', 'liter', 'biaya', 'jenis_bbm', 'harga_bbm')->get(),
         ]);
     }
 
@@ -37,6 +37,8 @@ class BiayabbmController extends Controller
             'kota_tujuan' => 'required',
             'liter' => 'required',
             'biaya' => 'required',
+            'jenis_bbm' => 'required',
+            'harga_bbm' => 'required',
         ]);
 
         BiayaBbm::create($validateData);
@@ -71,6 +73,8 @@ class BiayabbmController extends Controller
             'kota_tujuan' => 'required',
             'liter' => 'required',
             'biaya' => 'required',
+            'jenis_bbm' => 'required',
+            'harga_bbm' => 'required',
         ]);
         BiayaBbm::where('id', $id)->update($validateData);
         return to_route('bbm.index')->with('success', 'Data Biaya BBM Berhasil diubah!');

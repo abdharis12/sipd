@@ -38,6 +38,8 @@ class RincianRequest extends FormRequest
             'tujuan' => 'required|string|max:255',
             'literasi' => 'required|string|max:255',
             'biaya_bbm' => 'required',
+            'hargabbm' => 'required',
+            'jenisbbm' => 'required',
             'jumlah' => 'required',
         ];
     }

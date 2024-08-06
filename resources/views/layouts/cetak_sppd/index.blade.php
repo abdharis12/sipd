@@ -61,6 +61,7 @@
                                             <a href="{{ route('cetak_spt', $sppd->id) }}" class="btn btn-xs btn-success mb-1"><i class="fa fa-print mr-1"></i> Cetak SPT</a><br>
                                             <a href="{{ route('cetak_sppd', $sppd->id) }}" class="btn btn-xs btn-warning mb-1 text-dark"><i class="fa fa-print mr-1"></i> Cetak SPPD</a>
                                             <a href="{{ route('cetak_lampiran', $sppd->id) }}" class="btn btn-xs btn-danger mb-1"><i class="fa fa-print mr-1"></i> Cetak Lampiran</a>
+                                            <a href="{{ route('cetak_rincian', $sppd->id) }}" class="btn btn-xs btn-info mb-1"><i class="fa fa-print mr-1"></i> Cetak Rincian</a>
                                         </td>
                                     </tr>
                                     @endforeach

@@ -18,7 +18,7 @@ class CetaksppdController extends Controller
         return view('layouts.cetak_sppd.index', [
             'tittle' => 'Cetak Surat Perintah Perjalanan Dinas',
             'sppds' => Sppd::get()
-            ]);
+        ]);
     }
 
     public function cetak_spt(Sppd $sppd)
@@ -29,11 +29,11 @@ class CetaksppdController extends Controller
             abort(404);
         }
 
-        return view('layouts.cetak_sppd.surat_spt',[
+        return view('layouts.cetak_sppd.surat_spt', [
             'tittle' => 'Cetak Surat Perintah Tugas',
             'sppds' => Sppd::with('dasar', 'pengikuts', 'diperintahs')
-                            ->where('id', $sppd->id)
-                            ->first(),
+                ->where('id', $sppd->id)
+                ->first(),
 
             'kabans' => Sppd::with('memerintahPegawai')->find($sppd->id)
         ]);
@@ -46,11 +46,11 @@ class CetaksppdController extends Controller
             abort(404);
         }
 
-        return view('layouts.cetak_sppd.surat_sppd',[
+        return view('layouts.cetak_sppd.surat_sppd', [
             'tittle' => 'Cetak Surat Perintah Perjalanan Dinas',
             'sppds' => Sppd::with('dasar', 'pengikuts', 'diperintahs')
-                            ->where('id', $id)
-                            ->first(),
+                ->where('id', $id)
+                ->first(),
 
             'kabans' => Sppd::with('memerintahPegawai')->find($id)
         ]);
@@ -64,12 +64,28 @@ class CetaksppdController extends Controller
             abort(404);
         }
 
-        return view('layouts.cetak_sppd.cetak_lampiran',[
+        return view('layouts.cetak_sppd.cetak_lampiran', [
             'tittle' => 'Cetak Lampiran',
             'sppds' => Sppd::with('dasar', 'pengikuts', 'diperintahs')
-                            ->where('id', $id)
-                            ->first(),
+                ->where('id', $id)
+                ->first(),
 
+            'kabans' => Sppd::with('memerintahPegawai')->find($id)
+        ]);
+    }
+
+    public function cetak_rincian($id)
+    {
+        $sppd = Sppd::find($id);
+        if (!$sppd || $sppd->id != $id) {
+            abort(404);
+        }
+
+        // dd(Sppd::with('rincian.inaps')->where('id', $id)->first());
+
+        return view('layouts.cetak_sppd.cetak_rincian', [
+            'tittle' => 'Cetak Rincian',
+            'sppds' => Sppd::with('rincian.inaps')->where('id', $id)->first(),
             'kabans' => Sppd::with('memerintahPegawai')->find($id)
         ]);
     }

@@ -39,6 +39,22 @@
                                     </div>
 
                                     <div class="form-group">
+                                        <label for="jenis_bbm">Jenis BBM *</label>
+
+                                        <select id="jenis_bbm" name="jenis_bbm" class="form-control @error('jenis_bbm') is-invalid @enderror" value="{{ old ('jenis_bbm') }}">
+                                            <option value="Pertalite" {{ old ('jenis_bbm', $biayabbm->jenis_bbm) == 'Pertalite' ? 'selected' : '' }}>Pertalite</option>
+                                            <option value="Pertamax" {{ old ('jenis_bbm', $biayabbm->jenis_bbm) == 'Pertamax' ? 'selected' : '' }}>Pertamax</option>
+                                            <option value="Solar" {{ old ('jenis_bbm', $biayabbm->jenis_bbm) == 'Solar' ? 'selected' : '' }}>Solar</option>
+                                            <option value="Dexlite" {{ old ('jenis_bbm', $biayabbm->jenis_bbm) == 'Dexlite' ? 'selected' : '' }}>Dexlite</option>
+                                        </select>
+                                        @error('jenis_bbm')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                        @enderror
+                                    </div>
+
+                                    <div class="form-group">
                                         <label for="liter">Konsumsi BBM *</label>
                                         <div class="d-flex">
                                             <input type="text" id="liter" name="liter" class="form-control @error('liter') is-invalid @enderror" value="{{ old ('liter', $biayabbm->liter) }}">
@@ -52,6 +68,18 @@
                                             </div>
                                         </div>
                                         <span class="text-sm text-danger">*contoh pengisian: 57 Liter</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="harga_bbm">Harga BBM *</label>
+
+                                        <input type="text" id="harga_bbm" name="harga_bbm" class="form-control @error('harga_bbm') is-invalid @enderror" value="{{ old ('harga_bbm', $biayabbm->harga_bbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
+                                        @error('harga_bbm')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                        @enderror
+                                        <span class="text-sm text-danger">*harga per liter</span>
                                     </div>
 
                                     <div class="form-group">
@@ -83,7 +111,7 @@
 
 @section('script')
 
-{{-- Disable Button --}}
+<!-- Disable Button -->
 <script>
     function disableButton() {
         var submitButton = document.getElementById('submitButton');
@@ -91,11 +119,31 @@
     }
 </script>
 
-{{-- Input mask Jumlah --}}
+<!-- Input mask Jumlah -->
 <script>
     $(document).ready(function() {
-        $('#biaya').inputmask()
-    })
+        $('#biaya').inputmask();
+        $('#harga_bbm').inputmask();
+    });
+</script>
+
+<!-- Penjumlahan -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const literInput = document.getElementById('liter');
+        const hargaBbmInput = document.getElementById('harga_bbm');
+        const biayaInput = document.getElementById('biaya');
+
+        function calculateBiaya() {
+            const liter = parseInt(literInput.value);
+            const hargaBbm = parseInt(hargaBbmInput.value);
+            const biaya = liter * hargaBbm;
+            biayaInput.value = biaya;
+        }
+
+        literInput.addEventListener('input', calculateBiaya);
+        hargaBbmInput.addEventListener('input', calculateBiaya);
+    });
 </script>
 @endsection
 

@@ -25,6 +25,23 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="jenis_bbm">Jenis BBM *</label>
+
+                            <select id="jenis_bbm" name="jenis_bbm" class="form-control @error('jenis_bbm') is-invalid @enderror" value="{{ old ('jenis_bbm') }}">
+                                <option value="">-- Pilih Salah Satu --</option>
+                                <option>Pertalite</option>
+                                <option>Pertamax</option>
+                                <option>Solar</option>
+                                <option>Dexlite</option>
+                            </select>
+                            @error('jenis_bbm')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
                             <label for="liter">Konsumsi BBM *</label>
                             <div class="d-flex">
                                 <input type="text" id="liter" name="liter" class="form-control @error('liter') is-invalid @enderror" value="{{ old ('liter') }}">
@@ -34,10 +51,22 @@
                                 </div>
                                 @enderror
                                 <div class="input-group-append">
-                                    <span class="input-group-text" id="basic-addon2">/Liter</span>
+                                    <span class="input-group-text" id="basic-addon2">Liter</span>
                                 </div>
                             </div>
                             <span class="text-sm text-danger">*contoh pengisian: 57 Liter</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="harga_bbm">Harga BBM *</label>
+
+                            <input type="text" id="harga_bbm" name="harga_bbm" class="form-control @error('harga_bbm') is-invalid @enderror" value="{{ old ('harga_bbm') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
+                            @error('harga_bbm')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                            @enderror
+                            <span class="text-sm text-danger">*harga per liter</span>
                         </div>
 
                         <div class="form-group">
@@ -77,7 +106,27 @@
 {{-- Input mask Jumlah --}}
 <script>
     $(document).ready(function() {
-        $('#biaya').inputmask()
-    })
+        $('#biaya').inputmask();
+        $('#harga_bbm').inputmask();
+    });
 </script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const literInput = document.getElementById('liter');
+        const hargaBbmInput = document.getElementById('harga_bbm');
+        const biayaInput = document.getElementById('biaya');
+
+        function calculateBiaya() {
+            const liter = parseInt(literInput.value);
+            const hargaBbm = parseInt(hargaBbmInput.value);
+            const biaya = liter * hargaBbm;
+            biayaInput.value = biaya;
+        }
+
+        literInput.addEventListener('input', calculateBiaya);
+        hargaBbmInput.addEventListener('input', calculateBiaya);
+    });
+</script>
+
 @endsection

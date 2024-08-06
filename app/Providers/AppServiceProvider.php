@@ -31,6 +31,10 @@ class AppServiceProvider extends ServiceProvider
             return 'Rp. ' . number_format($value, 0, '.', '.');
         });
 
+        Str::macro('rp', function ($value) {
+            return number_format($value, 0, '.', '.');
+        });
+
         /**
          * Paginate a standard Laravel Collection.
          *

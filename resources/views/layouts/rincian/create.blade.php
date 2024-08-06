@@ -188,8 +188,8 @@
                                             <select id="tujuan" name="tujuan" class="form-control @error('tujuan') is-invalid @enderror">
                                                 <option value="">-- Pilih Salah Satu --</option>
                                                 @foreach ($biayaBbm as $item)
-                                                <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" {{ old('tujuan') == $item->kota_tujuan ? 'selected' : null }}>
-                                                    {{ $item->kota_tujuan }}
+                                                <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" data-hargabbm="{{ $item->harga_bbm }}" data-jenisbbm="{{ $item->jenis_bbm }}" {{ old('tujuan') == $item->kota_tujuan ? 'selected' : null }}>
+                                                    {{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}
                                                 </option>
                                                 @endforeach
                                             </select>
@@ -201,9 +201,29 @@
                                         </div>
 
                                         <div class="form-group col-6">
+                                            <label for="jenisbbm">Jenis BBM</label>
+                                            <input type="text" id="jenisbbm" name="jenisbbm" class="form-control @error('jenisbbm') is-invalid @enderror" value="{{ old ('jenisbbm') }}" readonly>
+                                            @error('jenisbbm')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
                                             <label for="literasi">Pemakaian BBM</label>
                                             <input type="text" id="literasi" name="literasi" class="form-control @error('literasi') is-invalid @enderror" value="{{ old ('literasi') }}" readonly>
                                             @error('literasi')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
+                                            <label for="hargabbm">Harga BBM /Liter</label>
+                                            <input type="text" id="hargabbm" name="hargabbm" class="form-control @error('hargabbm') is-invalid @enderror" value="{{ old ('hargabbm') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @error('hargabbm')
                                             <div class="invalid-feedback">
                                                 {{ $message }}
                                             </div>
@@ -259,6 +279,7 @@
         $('#biaya_bbm').inputmask();
         $('#uang_malam').inputmask();
         $('#jumlah').inputmask();
+        $('#hargabbm').inputmask();
 
         // card data biaya penginapan
         let fieldIndex = 1;
@@ -336,8 +357,12 @@
             var selectedOption = $(this).find('option:selected');
             var liter = selectedOption.data('liter');
             var biaya = selectedOption.data('biaya');
+            var jenisbbm = selectedOption.data('jenisbbm');
+            var hargabbm = selectedOption.data('hargabbm');
             $('#literasi').val(liter).trigger('input');
             $('#biaya_bbm').val(biaya).trigger('input');
+            $('#jenisbbm').val(jenisbbm).trigger('input');
+            $('#hargabbm').val(hargabbm).trigger('input');
         });
 
         // Recalculate grand total when biaya_bbm changes

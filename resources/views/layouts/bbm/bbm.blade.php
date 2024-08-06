@@ -40,7 +40,9 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Kota Tujuan</th>
+                                        <th>Jenis BBM</th>
                                         <th>Konsumsi BBM</th>
+                                        <th>Harga /Liter</th>
                                         <th>Biaya</th>
                                         <th>Action</th>
                                     </tr>
@@ -50,7 +52,9 @@
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $bbm->kota_tujuan }}</td>
+                                        <td>{{ $bbm->jenis_bbm }}</td>
                                         <td>{{ $bbm->liter }}</td>
+                                        <td>{{ Str::rupiah ($bbm->harga_bbm) }}</td>
                                         <td>{{ Str::rupiah ($bbm->biaya) }}</td>
                                         <td>
                                             <a class="btn btn-info btn-sm" href="{{ route('bbm.edit', $bbm->id) }}">

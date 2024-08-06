@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('kota_tujuan');
             $table->string('liter');
+            $table->string('jenis_bbm');
+            $table->bigInteger('harga_bbm');
             $table->bigInteger('biaya');
             $table->timestamps();
         });
