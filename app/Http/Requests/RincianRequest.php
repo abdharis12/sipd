@@ -35,11 +35,7 @@ class RincianRequest extends FormRequest
             'total_inap' => 'nullable',
             'items.*.permalam' => 'nullable|integer',
             'items.*.inap' => 'nullable',
-            'tujuan' => 'required|string|max:255',
-            'literasi' => 'required|string|max:255',
-            'biaya_bbm' => 'required',
-            'hargabbm' => 'required',
-            'jenisbbm' => 'required',
+            'golongan' => 'required',
             'jumlah' => 'required',
         ];
     }

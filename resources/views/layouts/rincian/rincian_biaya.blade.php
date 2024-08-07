@@ -52,8 +52,8 @@
                                         <th>No SPPD *</th>
                                         <th>Nama Berpergian *</th>
                                         <th>Golongan Perjalanan *</th>
+                                        <th>Selama *</th>
                                         <th>Tujuan *</th>
-                                        <th>Selama Hari *</th>
                                         <th>Total *</th>
                                         <th>Action</th>
                                     </tr>
@@ -65,8 +65,8 @@
                                         <td>{{ $item->sppd->full_no_sppd }}</td>
                                         <td>{{ $item->nama }}</td>
                                         <td>{{ $item->gol_perjalanan_dinas }}</td>
-                                        <td>{{ $item->tujuan }}</td>
-                                        <td>{{ $item->selama_hari }}</td>
+                                        <td>{{ $item->selama_hari }} Hari</td>
+                                        <td>{{ $item->sppd->tempat_tujuan }}</td>
                                         <td>{{ Str::rupiah ($item->jumlah) }}</td>
                                         <td>
                                             <a class="btn btn-info btn-sm mb-1" href="{{ route('sppd.rincian_biaya.edit', ['sppd' => $sppd, 'rincian_biaya' => $item]) }}">

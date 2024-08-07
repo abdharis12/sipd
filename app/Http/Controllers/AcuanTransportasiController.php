@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcuanTransportasi;
+use App\Models\Kota;
 use Illuminate\Http\Request;
 
 class AcuanTransportasiController extends Controller
@@ -17,6 +18,7 @@ class AcuanTransportasiController extends Controller
         return view('layouts.acuan_transportasi.acuan_transportasi', [
             'tittle' => 'Data Acuan Biaya Transportasi',
             'transportasi' => AcuanTransportasi::all(),
+            'kota' => Kota::select('kota')->get(),
         ]);
     }
 
@@ -28,8 +30,7 @@ class AcuanTransportasiController extends Controller
     public function create()
     {
         return view('layouts.acuan_transportasi.create', [
-            'tittle' => 'Tambah Data Acuan Biaya Transportasi',
-            'transportasi' => AcuanTransportasi::all(),
+            'tittle' => 'Tambah Data Acuan Biaya Transportasi'
         ]);
     }
 
@@ -43,8 +44,8 @@ class AcuanTransportasiController extends Controller
     {
         $validateData = $request->validate([
             'jenis_transportasi' => 'required',
-            'nama_transportasi' => 'required',
-            'kota_tujuan' => 'required',
+            'kota_asal' => 'required',
+            'kota_id' => 'required',
             'biaya_transportasi' => 'required',
         ]);
 
@@ -75,6 +76,7 @@ class AcuanTransportasiController extends Controller
         return view('layouts.acuan_transportasi.edit', [
             'tittle' => 'Edit Data Acuan Transportasi',
             'transportasi' => $acuanTransportasi,
+            'kota' => Kota::select('kota')->get(),
         ]);
     }
 
@@ -89,8 +91,8 @@ class AcuanTransportasiController extends Controller
     {
         $validateData = $request->validate([
             'jenis_transportasi' => 'required',
-            'nama_transportasi' => 'required',
-            'kota_tujuan' => 'required',
+            'kota_asal' => 'required',
+            'kota_id' => 'required',
             'biaya_transportasi' => 'required',
         ]);
 

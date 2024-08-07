@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\RincianRequest;
 use App\Models\AcuanBiaya;
-use App\Models\BiayaBbm;
 use App\Models\BiayaPenginapan;
+use App\Models\Golongan;
+use App\Models\Kota;
+use App\Models\Pegawai;
 use App\Models\RincianBiaya;
 use App\Models\Sppd;
 
@@ -20,10 +22,10 @@ class RincianBiayaController extends Controller
     {
         return view('layouts.rincian.rincian_biaya', [
             'tittle' => 'Rincian Biaya Perjalan Dinas',
-            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas,kegiatan_kode_rek', 'sppd.pengikuts:id,sppd_id,nama_pengikut', 'sppd.diperintahs:id,sppd_id,nama_diperintah'])
+            'rincian' => RincianBiaya::with(['sppd:id,full_no_sppd,no_sppd,tingkat_perjalanan_dinas,kegiatan_kode_rek,tempat_tujuan', 'sppd.pengikuts:id,sppd_id,nama_pengikut', 'sppd.diperintahs:id,sppd_id,nama_diperintah'])
                 ->where('sppd_id', $sppd->id)
                 ->get(),
-            'sppd' => $sppd
+            'sppd' => $sppd,
         ]);
     }
 
@@ -38,9 +40,10 @@ class RincianBiayaController extends Controller
             'tittle' => 'Tambah Data Rincian Biaya Perjalanan Dinas',
             'sppd' => $sppd,
             'pegawai' => $sppd->getCombinedNames(),
+            'bbm' => $sppd->bbm('kota_tujuan', 'biaya', 'jenis_bbm')->get(),
             'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
-            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya', 'jenis_bbm', 'harga_bbm')->get(),
+            'golongan' => Golongan::select('nama_golongan')->get(),
         ]);
     }
 
@@ -67,6 +70,7 @@ class RincianBiayaController extends Controller
                 ]);
             }
         }
+
         return to_route('sppd.rincian_biaya.index', $sppd)->with('success', 'Data Rincian Biaya Perjalanan Dinas berhasil ditambahkan!');
     }
 
@@ -101,8 +105,9 @@ class RincianBiayaController extends Controller
             'pegawai' => $sppd->getCombinedNames(),
             'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
-            'biayaBbm' => BiayaBbm::select('kota_tujuan', 'liter', 'biaya', 'jenis_bbm', 'harga_bbm')->get(),
             'inaps' => $rincianBiaya->inaps()->get(),
+            'golongan' => Golongan::select('nama_golongan')->get(),
+            'bbm' => $sppd->bbm('kota_tujuan', 'biaya', 'jenis_bbm')->get(),
         ]);
     }
 

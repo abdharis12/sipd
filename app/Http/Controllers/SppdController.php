@@ -7,6 +7,7 @@ use App\Models\Pegawai;
 use App\Models\Kegiatan;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SppdRequest;
+use App\Models\BiayaBbm;
 use App\Models\Divisi;
 use Carbon\Carbon;
 
@@ -26,6 +27,7 @@ class SppdController extends Controller
             'divisi' => Divisi::select('id', 'kode_bidang')->get(),
             'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
+            'biayaBbm' => BiayaBbm::select('id', 'kota_tujuan', 'jenis_bbm')->get(),
             'tittle' => 'Surat Perintah Perjalanan Dinas'
         ]);
     }
@@ -40,9 +42,6 @@ class SppdController extends Controller
         //menambahkan data ke dalam tabel
         return view('layouts.sppd.create', [
             'tittle' => 'Tambah Data SPPD',
-            'divisi' => Divisi::select('id', 'kode_bidang')->get(),
-            'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
-            'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
         ]);
     }
 
@@ -99,6 +98,7 @@ class SppdController extends Controller
             'var_pegawai' => Pegawai::select('id', 'nama', 'jab_nama_jabatan')->get(),
             'var_kegiatan' => Kegiatan::select('kode_rek')->get(),
             'divisi' => Divisi::select('id', 'kode_bidang')->get(),
+            'biayaBbm' => BiayaBbm::select('id', 'kota_tujuan', 'jenis_bbm')->get(),
             'tittle' => 'Edit Data SPPD'
         ]);
     }

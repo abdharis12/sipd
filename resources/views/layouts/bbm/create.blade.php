@@ -44,7 +44,7 @@
                         <div class="form-group">
                             <label for="liter">Konsumsi BBM *</label>
                             <div class="d-flex">
-                                <input type="text" id="liter" name="liter" class="form-control @error('liter') is-invalid @enderror" value="{{ old ('liter') }}">
+                                <input type="text" id="liter" name="liter" class="form-control @error('liter') is-invalid @enderror" value="{{ old('liter') }}">
                                 @error('liter')
                                 <div class="invalid-feedback">
                                     {{ $message }}
@@ -59,8 +59,7 @@
 
                         <div class="form-group">
                             <label for="harga_bbm">Harga BBM *</label>
-
-                            <input type="text" id="harga_bbm" name="harga_bbm" class="form-control @error('harga_bbm') is-invalid @enderror" value="{{ old ('harga_bbm') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
+                            <input type="text" id="harga_bbm" name="harga_bbm" class="form-control @error('harga_bbm') is-invalid @enderror" value="{{ old('harga_bbm') }}" autocomplete="off">
                             @error('harga_bbm')
                             <div class="invalid-feedback">
                                 {{ $message }}
@@ -71,8 +70,7 @@
 
                         <div class="form-group">
                             <label for="biaya">Biaya *</label>
-
-                            <input type="text" id="biaya" name="biaya" class="form-control @error('biaya') is-invalid @enderror" value="{{ old ('biaya') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true ">
+                            <input type="text" id="biaya" name="biaya" class="form-control @error('biaya') is-invalid @enderror" value="{{ old('biaya') }}" autocomplete="off" readonly>
                             @error('biaya')
                             <div class="invalid-feedback">
                                 {{ $message }}
@@ -103,29 +101,38 @@
     }
 </script>
 
-{{-- Input mask Jumlah --}}
+<!-- Input mask Jumlah -->
 <script>
     $(document).ready(function() {
-        $('#biaya').inputmask();
-        $('#harga_bbm').inputmask();
-    });
-</script>
+        $('#harga_bbm').inputmask({
+            alias: 'numeric',
+            prefix: 'Rp. ',
+            digits: 2,
+            groupSeparator: '.',
+            autoGroup: true,
+            digitsOptional: false,
+            removeMaskOnSubmit: true,
+            autoUnmask: true
+        });
+        $('#biaya').inputmask({
+            alias: 'numeric',
+            prefix: 'Rp. ',
+            digits: 2,
+            groupSeparator: '.',
+            autoGroup: true,
+            digitsOptional: false,
+            removeMaskOnSubmit: true,
+            autoUnmask: true
+        });
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const literInput = document.getElementById('liter');
-        const hargaBbmInput = document.getElementById('harga_bbm');
-        const biayaInput = document.getElementById('biaya');
+        $('#liter, #harga_bbm').on('input', calculateBbm);
 
-        function calculateBiaya() {
-            const liter = parseInt(literInput.value);
-            const hargaBbm = parseInt(hargaBbmInput.value);
-            const biaya = liter * hargaBbm;
-            biayaInput.value = biaya;
+        function calculateBbm() {
+            var liter = parseFloat($('#liter').val().replace(/,/g, '')) || 0;
+            var hargaBbm = parseFloat($('#harga_bbm').inputmask('unmaskedvalue')) || 0;
+            var biaya = liter * hargaBbm;
+            $('#biaya').val(biaya).trigger('input');
         }
-
-        literInput.addEventListener('input', calculateBiaya);
-        hargaBbmInput.addEventListener('input', calculateBiaya);
     });
 </script>
 

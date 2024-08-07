@@ -36,7 +36,8 @@ class SppdRequest extends FormRequest
             'kegiatan_kode_rek' => 'required',
             'tgl_surat' => 'required',
             'ket' => 'required',
-            'divisi_id' => 'nullable'
+            'divisi_id' => 'nullable',
+            'biaya_bbm_id' => 'required'
         ];
     }
 }

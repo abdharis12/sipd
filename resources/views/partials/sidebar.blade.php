@@ -111,6 +111,9 @@
                         <li class="nav-item"><a href="{{ route('penginapan.index') }}" class="nav-link {{ Request::is('penginapan*') ? 'active' : '' }}"><i class="nav-icon bi bi-buildings-fill pl-4"></i>
                                 <p class="p-subnav"> Biaya Hotel </p>
                             </a></li>
+                        <li class="nav-item"><a href="{{ route('kota.index') }}" class="nav-link {{ Request::is('kota*') ? 'active' : '' }}"><i class="bi bi-building-fill-add pl-4"></i>
+                                <p class="p-subnav"> Kota </p>
+                            </a></li>
                     </ul>
                 </li>
                 @endrole

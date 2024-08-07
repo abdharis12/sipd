@@ -17,6 +17,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DasarHukumController;
 use App\Http\Controllers\DiperintahController;
 use App\Http\Controllers\DivisiController;
+use App\Http\Controllers\KotaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RincianBiayaController;
@@ -99,6 +100,9 @@ Route::middleware(['auth'])->group(function () {
     // Route Surat Masuk dan Surat Keluar
     Route::resource('/surat_masuk', SuratMasukController::class);
     Route::resource('/surat_keluar', SuratKeluarController::class);
+
+    // Route Lainnya
+    Route::resource('/kota', KotaController::class);
 });
 
 Auth::routes();

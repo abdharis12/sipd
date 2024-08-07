@@ -49,6 +49,23 @@
                                         </div>
 
                                         <div class="form-group col-6">
+                                            <label for="golongan">Golongan *</label>
+                                            <select id="golongan" name="golongan" class="form-control @error('golongan') is-invalid @enderror">
+                                                <option value="">-- Pilih Salah Satu --</option>
+                                                @foreach ($golongan as $item)
+                                                <option value="{{ $item->nama_golongan }}" {{ old('golongan', $rincian->golongan) == $item->nama_golongan ? 'selected' : null }}>
+                                                    {{ $item->nama_golongan }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                            @error('golongan')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="form-group col-6">
                                             <label for="no_rek">No Rekening</label>
                                             <input type="text" id="no_rek" name="no_rek" class="form-control @error('no_rek') is-invalid @enderror" value="{{ old ('no_rek', $rincian->no_rek) }}">
                                             @error('no_rek')
@@ -187,64 +204,21 @@
                                         </div>
                                     </x-card>
 
-                                    <x-card titleHeader="Data Bahan Bakar Minyak yang digunakan">
+                                    <!-- <x-card titleHeader="Data Bahan Bakar Minyak yang digunakan">
                                         <div class="form-group col-6">
-                                            <label for="tujuan">Kota Tujuan *</label>
-                                            <select id="tujuan" name="tujuan" class="form-control @error('tujuan') is-invalid @enderror">
-                                                <option value="">-- Pilih Salah Satu --</option>
-                                                @foreach ($biayaBbm as $item)
-                                                <option value="{{ $item->kota_tujuan }}" data-liter="{{ $item->liter }}" data-biaya="{{ $item->biaya }}" data-hargabbm="{{ $item->harga_bbm }}" data-jenisbbm="{{ $item->jenis_bbm }}" {{ old('tujuan', $rincian->tujuan) == $item->kota_tujuan ? 'selected' : null }}>
-                                                    {{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}
-                                                </option>
-                                                @endforeach
-                                            </select>
-                                            @error('tujuan')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                            @enderror
+                                            <label>Jenis BBM</label>
+                                            @foreach ($bbm as $item)
+                                            <input type="text" id="jenis_bbm" class="form-control" value="{{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}" readonly>
+                                            @endforeach
                                         </div>
 
                                         <div class="form-group col-6">
-                                            <label for="jenisbbm">Jenis BBM</label>
-                                            <input type="text" id="jenisbbm" name="jenisbbm" class="form-control @error('jenisbbm') is-invalid @enderror" value="{{ old ('jenisbbm', $rincian->jenisbbm) }}" readonly>
-                                            @error('jenisbbm')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                            @enderror
+                                            <label>Biaya BBM</label>
+                                            @foreach ($bbm as $item)
+                                            <input type="text" id="biaya_bbm" class="form-control" value="{{ $item->biaya }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
+                                            @endforeach
                                         </div>
-
-                                        <div class="form-group col-6">
-                                            <label for="literasi">Pemakaian BBM</label>
-                                            <input type="text" id="literasi" name="literasi" class="form-control @error('literasi') is-invalid @enderror" value="{{ old ('literasi', $rincian->literasi) }}" readonly>
-                                            @error('literasi')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                            @enderror
-                                        </div>
-
-                                        <div class="form-group col-6">
-                                            <label for="hargabbm">Harga BBM /Liter</label>
-                                            <input type="text" id="hargabbm" name="hargabbm" class="form-control @error('hargabbm') is-invalid @enderror" value="{{ old ('hargabbm', $rincian->hargabbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                            @error('hargabbm')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                            @enderror
-                                        </div>
-
-                                        <div class="form-group col-6">
-                                            <label for="biaya_bbm">Biaya BBM</label>
-                                            <input type="text" id="biaya_bbm" name="biaya_bbm" class="form-control @error('biaya_bbm') is-invalid @enderror" value="{{ old ('biaya_bbm', $rincian->biaya_bbm) }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                            @error('biaya_bbm')
-                                            <div class="invalid-feedback">
-                                                {{ $message }}
-                                            </div>
-                                            @enderror
-                                        </div>
-                                    </x-card>
+                                    </x-card> -->
 
                                     <div class="form-group col-6">
                                         <label for="jumlah">Total Rincian Biaya Perjalanan Dinas</label>
@@ -281,10 +255,8 @@
         $('#uang_harian').inputmask();
         $('#total_uang_harian').inputmask();
         $('#total_inap').inputmask();
-        $('#biaya_bbm').inputmask();
         $('#uang_malam').inputmask();
         $('#jumlah').inputmask();
-        $('#hargabbm').inputmask();
 
         // card data biaya penginapan
         let fieldIndex = 1;
@@ -319,6 +291,7 @@
 
         $(document).on('input', '#uang_malam, input[name^="items["], select[name^="items["]', function() {
             calculateTotal();
+            calculateGrandTotal();
         });
 
         function calculateTotal() {
@@ -334,24 +307,6 @@
             $('#total_inap').val(totalInap);
         }
         // end card data biaya penginapan
-
-        // Update kota tujuan when tujuan changes
-        $('#tujuan').on('change', function() {
-            var selectedOption = $(this).find('option:selected');
-            var liter = selectedOption.data('liter');
-            var biaya = selectedOption.data('biaya');
-            var jenisbbm = selectedOption.data('jenisbbm');
-            var hargabbm = selectedOption.data('hargabbm');
-            $('#literasi').val(liter).trigger('input');
-            $('#biaya_bbm').val(biaya).trigger('input');
-            $('#jenis_bbm').val(jenisbbm).trigger('input');
-            $('#harga_bbm').val(hargabbm).trigger('input');
-        });
-
-        // Recalculate grand total when biaya_bbm changes
-        $('#biaya_bbm').on('input', function() {
-            calculateGrandTotal();
-        });
 
         // Update uang_harian when gol_perjalanan_dinas changes
         $('#gol_perjalanan_dinas').on('change', function() {
@@ -379,9 +334,8 @@
         function calculateGrandTotal() {
             var totalUangHarian = parseFloat($('#total_uang_harian').val().replace(/[^\d.-]/g, '')) || 0;
             var totalInap = parseFloat($('#total_inap').val().replace(/[^\d.-]/g, '')) || 0;
-            var biayaBbm = parseFloat($('#biaya_bbm').val().replace(/[^\d.-]/g, '')) || 0;
 
-            var grandTotal = totalUangHarian + totalInap + biayaBbm;
+            var grandTotal = totalUangHarian + totalInap;
 
             $('#jumlah').val(grandTotal);
         }

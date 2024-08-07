@@ -12,6 +12,8 @@ use App\Models\Divisi;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\hasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 class Sppd extends Model
@@ -81,6 +83,11 @@ class Sppd extends Model
     public function rincian(): hasMany
     {
         return $this->hasMany(RincianBiaya::class, 'sppd_id', 'id');
+    }
+
+    public function bbm(): BelongsTo
+    {
+        return $this->belongsTo(BiayaBbm::class, 'biaya_bbm_id', 'id');
     }
 
     // Booting the model untuk menggenerate full_no_sppd

@@ -139,7 +139,7 @@
                             <div class="form-group col-md-6">
                                 <label for="lama_perjalanan">Lama Perjalanan Dinas *</label>
                                 <div class="d-flex">
-                                    <input type="text" id="lama_perjalanan" name="lama_perjalanan" class="form-control" readonly>
+                                    <input type="text" id="lama_perjalanan" name="lama_perjalanan" class="form-control" value="{{ old ('lama_perjalanan') }}" readonly>
                                     <div class="input-group-append">
                                         <span class="input-group-text" id="basic-addon2">Hari</span>
                                     </div>
@@ -166,17 +166,17 @@
                         </div>
 
                         <div class="row justify-content-start">
-                            <div class="form-group col-md-6">
-                                <label for="kegiatan_kode_rek">Kode Rekening *</label>
-                                <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
+                            <div class="form-group col-6">
+                                <label for="biaya_bbm_id">BBM Yang Digunakan *</label>
+                                <select id="biaya_bbm_id" name="biaya_bbm_id" class="form-control @error('biaya_bbm_id') is-invalid @enderror">
                                     <option value="">-- Pilih Salah Satu --</option>
-                                    @foreach ($var_kegiatan as $item)
-                                    <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
-                                        {{ $item->kode_rek }}
+                                    @foreach ($biayaBbm as $item)
+                                    <option value="{{ $item->id }}" {{ old('biaya_bbm_id') == $item->id ? 'selected' : null }}>
+                                        {{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}
                                     </option>
                                     @endforeach
                                 </select>
-                                @error('kegiatan_kode_rek')
+                                @error('biaya_bbm_id')
                                 <div class="invalid-feedback">
                                     {{ $message }}
                                 </div>
@@ -199,14 +199,32 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="ket">Keterangan *</label>
-                            <input type="text" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket') }}">
-                            @error('ket')
-                            <div class="invalid-feedback">
-                                {{ $message }}
+                        <div class="row justify-content-start">
+                            <div class="form-group col-md-6">
+                                <label for="kegiatan_kode_rek">Kode Rekening *</label>
+                                <select id="kegiatan_kode_rek" name="kegiatan_kode_rek" class="form-control @error('kegiatan_kode_rek') is-invalid @enderror">
+                                    <option value="">-- Pilih Salah Satu --</option>
+                                    @foreach ($var_kegiatan as $item)
+                                    <option value="{{ $item->kode_rek }}" {{ old('kegiatan_kode_rek') == $item->kode_rek ? 'selected' : null }}>
+                                        {{ $item->kode_rek }}
+                                    </option>
+                                    @endforeach
+                                </select>
+                                @error('kegiatan_kode_rek')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                                @enderror
                             </div>
-                            @enderror
+                            <div class="form-group col-md-6">
+                                <label for="ket">Keterangan *</label>
+                                <input type="text" id="ket" name="ket" class="form-control @error('ket') is-invalid @enderror" value="{{ old ('ket') }}">
+                                @error('ket')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                                @enderror
+                            </div>
                         </div>
 
                     </div><!-- /.card-body -->
@@ -222,23 +240,23 @@
 
 @section('script')
 <script>
-      document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function() {
         const tglBerangkatInput = document.getElementById('tgl_berangkat');
         const tglKembaliInput = document.getElementById('tgl_kembali');
         const lamaPerjalananInput = document.getElementById('lama_perjalanan');
 
         function hitungLamaPerjalanan() {
-                const tglBerangkat = new Date(tglBerangkatInput.value);
-                const tglKembali = new Date(tglKembaliInput.value);
+            const tglBerangkat = new Date(tglBerangkatInput.value);
+            const tglKembali = new Date(tglKembaliInput.value);
 
-                if (tglBerangkatInput.value && tglKembaliInput.value && !isNaN(tglBerangkat) && !isNaN(tglKembali)) {
-                    const timeDifference = tglKembali - tglBerangkat;
-                    const dayDifference = timeDifference / (1000 * 60 * 60 * 24);
-                    lamaPerjalananInput.value = dayDifference;
-                } else {
-                    lamaPerjalananInput.value = 0;
-                }
+            if (tglBerangkatInput.value && tglKembaliInput.value && !isNaN(tglBerangkat) && !isNaN(tglKembali)) {
+                const timeDifference = tglKembali - tglBerangkat;
+                const dayDifference = timeDifference / (1000 * 60 * 60 * 24);
+                lamaPerjalananInput.value = dayDifference;
+            } else {
+                lamaPerjalananInput.value = 0;
             }
+        }
 
         $('#tgl_berangkat').on('change.datepicker', hitungLamaPerjalanan);
         $('#tgl_kembali').on('change.datepicker', hitungLamaPerjalanan);

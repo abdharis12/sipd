@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('sppds', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('biaya_bbm_id')->constrained('biaya_bbms')->onDelete('cascade');
             $table->string('no_sppd');
             $table->string('memerintah_pegawai_nama');
             $table->string('tingkat_perjalanan_dinas');
