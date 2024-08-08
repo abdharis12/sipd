@@ -199,22 +199,6 @@
                                         </div>
                                     </x-card>
 
-                                    <!-- <x-card titleHeader="Data Bahan Bakar Minyak yang digunakan">
-                                        <div class="form-group col-6">
-                                            <label>Jenis BBM</label>
-                                            @foreach ($bbm as $item)
-                                            <input type="text" id="jenis_bbm" class="form-control" value="{{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}" readonly>
-                                            @endforeach
-                                        </div>
-
-                                        <div class="form-group col-6">
-                                            <label>Biaya BBM</label>
-                                            @foreach ($bbm as $item)
-                                            <input type="text" id="biaya_bbm" class="form-control" value="{{ $item->biaya }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                            @endforeach
-                                        </div>
-                                    </x-card> -->
-
                                     <div class="form-group col-6">
                                         <label for="jumlah">Total Rincian Biaya Perjalanan Dinas</label>
                                         <input type="text" id="jumlah" name="jumlah" class="form-control @error('jumlah') is-invalid @enderror" value="{{ old ('jumlah') }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
@@ -263,28 +247,36 @@
             $('#uang_malam').val(biaya).trigger('input');
         });
 
+        // function to attach event listeners
+        function attachEventListeners() {
+            $('input[name^="items["], select[name^="items["], #uang_malam').off('input change').on('input change', function() {
+                calculateTotal();
+                calculateGrandTotal();
+            });
+        }
+
+        // Initial attachment of event listeners
+        attachEventListeners();
+
         $('#add-field').click(function() {
             $('#input-fields-container').append(
                 `<div class="input-group mb-3">
-                    <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam-${fieldIndex}" placeholder="Permalam">
-                    <select name="items[${fieldIndex}][inap]" class="form-control" id="inap-${fieldIndex}">
-                        <option value="1">Full</option>
-                        <option value="0.3">30%</option>
-                    </select>
-                    <div class="input-group-append">
-                        <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
-                    </div>
-                </div>`
+            <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam-${fieldIndex}" placeholder="Permalam">
+            <select name="items[${fieldIndex}][inap]" class="form-control" id="inap-${fieldIndex}">
+                <option value="1">Full</option>
+                <option value="0.3">30%</option>
+            </select>
+            <div class="input-group-append">
+                <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>`
             );
             fieldIndex++;
+            attachEventListeners(); // Re-attach event listeners for new fields
         });
 
         $(document).on('click', '.remove-field', function() {
             $(this).closest('.input-group').remove();
-            calculateTotal();
-        });
-
-        $(document).on('input', '#uang_malam, input[name^="items["], select[name^="items["]', function() {
             calculateTotal();
             calculateGrandTotal();
         });
@@ -293,8 +285,9 @@
             var uangMalam = parseInt($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
             var totalInap = 0;
 
-            $('input[name^="items["]').each(function(index, element) {
-                var permalam = parseInt($(element).val()) || 0;
+            $('input[name^="items["]').each(function() {
+                var permalam = parseInt($(this).val()) || 0;
+                var index = $(this).attr('name').match(/\d+/)[0];
                 var inap = parseFloat($('select[name="items[' + index + '][inap]"]').val()) || 0;
                 totalInap += uangMalam * permalam * inap;
             });

@@ -24,10 +24,10 @@ return new class extends Migration
             $table->bigInteger('uang_harian');
             $table->integer('selama_hari');
             $table->bigInteger('total_uang_harian');
-            $table->string('tingkat_jabatan')->nullable();
-            $table->bigInteger('uang_malam')->nullable();
-            $table->bigInteger('malam_inap')->nullable();
-            $table->bigInteger('total_inap')->nullable();
+            $table->string('tingkat_jabatan');
+            $table->bigInteger('uang_malam');
+            $table->bigInteger('malam_inap');
+            $table->bigInteger('total_inap');
             $table->bigInteger('jumlah');
             $table->timestamps();
         });

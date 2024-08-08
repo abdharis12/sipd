@@ -6,8 +6,6 @@ use App\Http\Requests\RincianRequest;
 use App\Models\AcuanBiaya;
 use App\Models\BiayaPenginapan;
 use App\Models\Golongan;
-use App\Models\Kota;
-use App\Models\Pegawai;
 use App\Models\RincianBiaya;
 use App\Models\Sppd;
 
@@ -40,7 +38,6 @@ class RincianBiayaController extends Controller
             'tittle' => 'Tambah Data Rincian Biaya Perjalanan Dinas',
             'sppd' => $sppd,
             'pegawai' => $sppd->getCombinedNames(),
-            'bbm' => $sppd->bbm('kota_tujuan', 'biaya', 'jenis_bbm')->get(),
             'biayaHarian' => AcuanBiaya::select('tingkat_jabatan_struktural', 'biaya_harian')->get(),
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
             'golongan' => Golongan::select('nama_golongan')->get(),
@@ -107,7 +104,6 @@ class RincianBiayaController extends Controller
             'biayaInap' => BiayaPenginapan::select('tingkatan_jabatan', 'biaya')->get(),
             'inaps' => $rincianBiaya->inaps()->get(),
             'golongan' => Golongan::select('nama_golongan')->get(),
-            'bbm' => $sppd->bbm('kota_tujuan', 'biaya', 'jenis_bbm')->get(),
         ]);
     }
 

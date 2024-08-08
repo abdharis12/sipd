@@ -43,7 +43,7 @@
                         <!-- /.card-header -->
                         <div class="card-body">
 
-                            <table class="table table-bordered mt-4">
+                            <table class="table table-borderless mt-4">
                                 <tr>
                                     <td colspan="3" style="text-align: center"><b>RINCIAN PERJALANAN DINAS</b></td>
                                 </tr>
@@ -52,7 +52,7 @@
                                     <td style="width: 6%">Nomor : </td>
                                     <td style="width: 40%">
                                         Biaya Perjalanan Dinas an. @foreach ($sppds->diperintahs as $item)
-                                            {{ $item->nama_diperintah }}
+                                        {{ $item->nama_diperintah }}
                                         @endforeach dan Pengikut, Sesuai dengan Surat Perintah Perjalanan Dinas Kepala Badan Pendapatan Daerah Kabupaten Muara Enim Nomor :
                                         {{ $sppds->full_no_sppd }} Tanggal {{ $sppds->tgl_surat->translatedFormat('d F Y') }} yang akan dipertangungjawabkan kemudian.
                                     </td>
@@ -83,104 +83,192 @@
                                     @php $iteration = 0; @endphp
                                     @foreach ($sppds->rincian as $item)
                                     @php $iteration++; @endphp
-                                        <tr>
-                                            <td>{{ $iteration }}</td>
-                                            <td><b>{{ $item->nama }}</b></td>
-                                            <td>{{ $item->no_rek }}</td>
-                                            <td>{{ $item->pangkat_temapat_kedudukan }}</td>
-                                            <td>{{ $item->gol_perjalanan_dinas }}</td>
-                                            <td>{{ Str::rp($item->uang_harian) }} x {{ $item->selama_hari }} Hari</td>
-                                            <td><b>{{ Str::rp($item->total_uang_harian) }}</b></td>
-                                            <td></td> <!-- Assuming there's no content for the "Tanda Tangan" column in this row -->
-                                        </tr>
-                                        <tr>
-                                            <td></td>
-                                            <td colspan="5"><b>Penginapan</b></td>
-                                            <td>
-                                                <b>{{ Str::rp($item->total_inap) }}</b>
-                                            </td>
-                                        </tr>
-                                        @foreach ($item->inaps as $inap)
-                                            <tr>
-                                                <td></td>
-                                                <td colspan="5">
-                                                    <ul class="no-bullets">
-                                                        <li>
-                                                            {{ $inap->permalam }} Malam x 1 Orang x {{ Str::rp($item->uang_malam) }}
-                                                                @if ($inap->inap == 1.00)
+                                    <tr>
+                                        <td>{{ $iteration }}</td>
+                                        <td><b>{{ $item->nama }}</b></td>
+                                        <td>{{ $item->no_rek }}</td>
+                                        <td>{{ $item->golongan }}</td>
+                                        <td>{{ $item->gol_perjalanan_dinas }}</td>
+                                        <td>{{ Str::rp($item->uang_harian) }} x {{ $item->selama_hari }} Hari</td>
+                                        <td><b>{{ Str::rp($item->total_uang_harian) }}</b></td>
+                                        <td>
+                                            {{ $iteration }}
+                                            <span class="signature-line"></span>
+                                        </td>
+                                    </tr>
 
-                                                                @elseif ($inap->inap == 0.30)
-                                                                    x 30%
-                                                                @else
-                                                                    {{ $inap->inap }}
-                                                                @endif
-                                                        </li>
-                                                    </ul>
-                                                </td>
-                                                <td>
-                                                    @php
-                                                        // Mendapatkan nilai dari variabel
-                                                        $permalam = $inap->permalam;
-                                                        $uangmalam = $item->uang_malam;
-                                                        $inap= $inap->inap;
+                                    <!-- Row Penginapan -->
+                                    <tr>
+                                        <td></td>
+                                        <td colspan="5"><b>Penginapan</b></td>
+                                        <td>
+                                            <b>{{ Str::rp($item->total_inap) }}</b>
+                                        </td>
+                                    </tr>
 
-                                                        // Menghitung total
-                                                        $total = $permalam * $uangmalam * $inap;
-                                                    @endphp
+                                    <!-- Row jumlah malam -->
+                                    @foreach ($item->inaps as $inap)
+                                    <tr>
+                                        <td></td>
+                                        <td colspan="5">
+                                            <ul class="no-bullets">
+                                                <li>
+                                                    {{ $inap->permalam }} Malam x 1 Orang x {{ Str::rp($item->uang_malam) }}
+                                                    @if ($inap->inap == 1.00)
 
-                                                    {{ Str::rp($total) }}
-                                                </td>
-                                                <td></td>
-                                            </tr>
-                                        @endforeach
-                                        @endforeach
+                                                    @elseif ($inap->inap == 0.30)
+                                                    x 30%
+                                                    @else
+                                                    {{ $inap->inap }}
+                                                    @endif
+                                                </li>
+                                            </ul>
+                                        </td>
+                                        <td>
                                             @php
-                                                // Menghitung total_uang_harian dari rincian
-                                                $totalUangHarian = $item->sum('total_uang_harian');
-                                                // Menghitung total_inap dari rincian
-                                                $totalInap = $item->sum('total_inap');
-                                                // Menghitung grand total
-                                                $grandtotal = $totalUangHarian + $totalInap + $item->biaya_bbm;
+                                            // Mendapatkan nilai dari variabel
+                                            $permalam = $inap->permalam;
+                                            $uangmalam = $item->uang_malam;
+                                            $inap= $inap->inap;
+
+                                            // Menghitung total
+                                            $total = $permalam * $uangmalam * $inap;
                                             @endphp
-                                        <tr>
-                                            @php $iteration++; @endphp
-                                            <td>{{ $iteration }}</td>
-                                            <td colspan="5">Biaya Kendaraan Dinas Muara Enim - {{ $item->tujuan }}, {{ $item->literasi }} x Rp. 19.200</td>
-                                            <td>{{ Str::rp($item->biaya_bbm) }}</td>
-                                            <td></td>
-                                        </tr>
-                                        <tr>
-                                            @php $iteration++; @endphp
-                                            <td>{{ $iteration }}</td>
-                                            <td colspan="5" style="text-align: center"><b>Jumlah Keseluruhan</b></td>
-                                            <td>
-                                                <b>{{ Str::rp($grandtotal) }}</b>
-                                            </td>
-                                        </tr>
+
+                                            {{ Str::rp($total) }}
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    @endforeach
+                                    <!-- Row BBM -->
+                                    <tr>
+                                        <td></td>
+                                        <td colspan="5"><b>Jumlah</b></td>
+                                        <td><b>{{ Str::rp($item->jumlah) }}</b></td>
+                                    </tr>
+                                    @php
+                                    // Menghitung total_uang_harian dari rincian
+                                    $totalUangHarian = $item->sum('total_uang_harian');
+                                    // Menghitung total_inap dari rincian
+                                    $totalInap = $item->sum('total_inap');
+                                    // Menghitung grand total
+                                    $grandtotal = $totalUangHarian + $totalInap + $sppds->bbm->biaya;
+                                    @endphp
+                                    <tr>
+                                        @php $iteration++; @endphp
+                                        <td>{{ $iteration }}</td>
+                                        <td colspan="5">Biaya Kendaraan Dinas Muara Enim - {{ $sppds->tempat_tujuan }}, {{ $sppds->bbm->liter }} x {{ Str::rp($sppds->bbm->harga_bbm) }}</td>
+                                        <td><b>{{ Str::rp($sppds->bbm->biaya) }}</b></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        @php $iteration++; @endphp
+                                        <td>{{ $iteration }}</td>
+                                        <td colspan="5" style="text-align: center"><b>Jumlah Keseluruhan</b></td>
+                                        <td>
+                                            <b>{{ Str::rp($grandtotal) }}</b>
+                                        </td>
+                                    </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
 
-                            <table class="table table-borderless">
-                                <tr>
-                                    <td style="width: 55%"></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>
-                                        <b>Kepala Badan Pendapatan Daerah</b> <br>
-                                        <b>Kabupaten Muara Enim</b> <br>
-                                        <br>
-                                        <br>
-                                        <br>
-                                        <br>
-                                        <br>
-                                        <strong><b><u>{{ $kabans->memerintahPegawai->nama }}</u></b></strong><br>
-                                        {{ $kabans->memerintahPegawai->pangkat_gol }}<br>
-                                        NIP : {{ $kabans->memerintahPegawai->nip }}
 
-                                    </td>
-                                </tr>
-                            </table>
+                            <div class="row mt-3">
+                                <div class="col-md-4">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td>
+                                                Telah dibayar UM / UP sejumlah :<br>
+                                                Rp. <br>
+                                                <br>
+                                                Bendahara Pengeluaran,<br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                @foreach ($bendahara as $item)
+                                                    <strong><b><u>{{ $item->nama }}</u></b></strong><br>
+                                                    {{ $item->pangkat_gol }}<br>
+                                                    NIP : {{ $item->nip }} <br>
+                                                @endforeach
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Perhitungan Biaya Rampung :<br>
+                                                Ditetapkan Semula <br>
+                                                Yang Telah Dibayar <br>
+                                                Sisa Kurang / Lebih
+                                            </td>
+                                            <td>
+                                                <br>
+                                                Rp.  .............. <br>
+                                                Rp.  .............. <br>
+                                                Rp.  ..............
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td>
+                                                Setuju dibayar<br>
+                                                <b>Kepala Badan Pendapatan Daerah</b><br>
+                                                <b>Kabupaten Muara Enim</b><br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <strong><b><u>{{ $kabans->memerintahPegawai->nama }}</u></b></strong><br>
+                                                {{ $kabans->memerintahPegawai->pangkat_gol }}<br>
+                                                NIP : {{ $kabans->memerintahPegawai->nip }}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-4">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td>
+                                                Muara Enim, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}<br>
+                                                telah diterima UM / UP sejumlah :<br>
+                                                Rp. <br>
+                                                Yang Menerima,
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                @foreach ($sppds->diperintahs as $item)
+                                                    <strong><b><u>{{ $item->nama_diperintah }}</u></b></strong><br>
+                                                    {{ $item->pangkat_gol_diperintah }}<br>
+                                                    NIP : {{ $item->nip_diperintah }} <br> <br>
+                                                @endforeach
+
+                                                Telah di Verifikasi oleh,<br>
+                                                Analis Keuangan Pusat dan Daerah <br>
+                                                Jumlah Rp. <br>
+                                                Tanggal : <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                <br>
+                                                @foreach ($verifikator as $item)
+                                                    <strong><b><u>{{ $item->nama }}</u></b></strong><br>
+                                                    {{ $item->pangkat_gol }}<br>
+                                                    NIP : {{ $item->nip }}
+                                                @endforeach
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
                         </div>
                         <!-- /.card-body -->
                     </div>

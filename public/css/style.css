@@ -37,6 +37,12 @@ body {
     font-weight: 500 !important;
 }
 
+.btn-warning,
+.btn-warning:hover,
+.btn-warning:not(.active) {
+    color: #000 !important;
+}
+
 .p-nav {
     font-weight: 400 !important;
 }
@@ -323,6 +329,26 @@ label i {
     background-color: #bfdbfe !important;
 }
 
+.bg-purple-950 {
+    background-color: #3b0764 !important;
+}
+
+.bg-purple-900 {
+    background-color: #581c87 !important;
+}
+
+.bg-purple-800 {
+    background-color: #6b21a8 !important;
+}
+
+.bg-purple-700 {
+    background-color: #7e22ce !important;
+}
+
+.bg-purple-600 {
+    background-color: #9333ea !important;
+}
+
 /* my form control for input datepicker */
 .my-form-control {
     display: block;
@@ -370,4 +396,10 @@ label i {
 .card-title {
     font-size: 0.875rem !important;
     font-weight: 400 !important;
+}
+
+.signature-line {
+    display: inline-block;
+    width: 150px; /* Adjust width as needed */
+    border-bottom: 1px dotted #000; /* Dotted line */
 }

@@ -187,14 +187,14 @@
                                             <label for="inap">Menginap</label>
                                             @foreach ($inaps as $index => $inap)
                                             <div class="input-group mb-3">
-                                                <input type="text" name="items[{{ $index }}][permalam]" id="permalam" class="form-control" placeholder="Permalam" value="{{ old('items.' . $index . '.permalam', $inap->permalam) }}">
-                                                <select name="items[{{ $index }}][inap]" id="inap" class="form-control">
+                                                <input type="text" name="items[{{ $index }}][permalam]" id="permalam-{{ $index }}" class="form-control" value="{{ old('items.' . $index . '.permalam', $inap->permalam) }}">
+                                                <select name="items[{{ $index }}][inap]" id="inap-{{ $index }}" class="form-control">
                                                     <option value="1" {{ old('items.' . $index . '.inap', $inap->inap) == '1' ? 'selected' : '' }}>Full</option>
                                                     <option value="0.3" {{ old('items.' . $index . '.inap', $inap->inap) == '0.3' ? 'selected' : '' }}>30%</option>
                                                 </select>
                                             </div>
                                             @endforeach
-                                            <div class="">
+                                            <div>
                                                 <button type="button" id="add-field" class="btn btn-primary">
                                                     <i class="bi bi-file-earmark-plus-fill"></i>
                                                     Tambah
@@ -203,22 +203,6 @@
                                             <span class="text-xs font-light text-danger">* Permalam = Malam yang digunakan untuk menginap, harus berupa ANGKA.</span>
                                         </div>
                                     </x-card>
-
-                                    <!-- <x-card titleHeader="Data Bahan Bakar Minyak yang digunakan">
-                                        <div class="form-group col-6">
-                                            <label>Jenis BBM</label>
-                                            @foreach ($bbm as $item)
-                                            <input type="text" id="jenis_bbm" class="form-control" value="{{ $item->kota_tujuan }} - {{ $item->jenis_bbm }}" readonly>
-                                            @endforeach
-                                        </div>
-
-                                        <div class="form-group col-6">
-                                            <label>Biaya BBM</label>
-                                            @foreach ($bbm as $item)
-                                            <input type="text" id="biaya_bbm" class="form-control" value="{{ $item->biaya }}" autocomplete="off" onkeypress="return number(event)" data-inputmask="'alias': 'numeric', 'prefix': 'Rp. ', 'digits': 2, 'groupSeparator': '.', 'autoGroup': true, 'digitsOptional': false, 'removeMaskOnSubmit': true, 'autoUnmask': true " readonly>
-                                            @endforeach
-                                        </div>
-                                    </x-card> -->
 
                                     <div class="form-group col-6">
                                         <label for="jumlah">Total Rincian Biaya Perjalanan Dinas</label>
@@ -248,6 +232,7 @@
 @endsection
 
 @section('script')
+
 <!-- Input mask uang harian -->
 <script>
     $(document).ready(function() {
@@ -259,7 +244,7 @@
         $('#jumlah').inputmask();
 
         // card data biaya penginapan
-        let fieldIndex = 1;
+        let fieldIndex = {{$inaps -> count()}};
 
         // Update uang_malam when tingkat_jabatan changes
         $('#tingkat_jabatan').on('change', function() {
@@ -269,27 +254,40 @@
         });
 
         $('#add-field').click(function() {
-            $('#input-fields-container').append(
+            let newField =
                 `<div class="input-group mb-3">
-            <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam-${fieldIndex}" placeholder="Permalam">
-            <select name="items[${fieldIndex}][inap]" class="form-control" id="inap-${fieldIndex}">
-                <option value="1">Full</option>
-                <option value="0.3">30%</option>
-            </select>
-            <div class="input-group-append">
-                <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
-            </div>
-        </div>`
-            );
+                    <input type="number" name="items[${fieldIndex}][permalam]" class="form-control" id="permalam-${fieldIndex}" placeholder="Permalam">
+                    <select name="items[${fieldIndex}][inap]" class="form-control" id="inap-${fieldIndex}">
+                        <option value="1">Full</option>
+                        <option value="0.3">30%</option>
+                    </select>
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`;
+
+            $('#input-fields-container').append(newField);
+
             fieldIndex++;
+
+            // Re-attach event listeners to new elements
+            $('input[name^="items["], select[name^="items["]').off('input change').on('input change', function() {
+                calculateTotal();
+                calculateGrandTotal();
+            });
+
+            calculateTotal(); // Hitung ulang total setelah menambahkan field baru
+            calculateGrandTotal();
         });
 
         $(document).on('click', '.remove-field', function() {
             $(this).closest('.input-group').remove();
             calculateTotal();
+            calculateGrandTotal();
         });
 
-        $(document).on('input', '#uang_malam, input[name^="items["], select[name^="items["]', function() {
+        // Attach event listeners to existing elements
+        $('input[name^="items["], select[name^="items["]').on('input change', function() {
             calculateTotal();
             calculateGrandTotal();
         });
@@ -298,8 +296,9 @@
             var uangMalam = parseInt($('#uang_malam').val().replace(/[^\d.-]/g, '')) || 0;
             var totalInap = 0;
 
-            $('input[name^="items["]').each(function(index, element) {
-                var permalam = parseInt($(element).val()) || 0;
+            $('input[name^="items["]').each(function() {
+                var permalam = parseInt($(this).val()) || 0;
+                var index = $(this).attr('name').match(/\d+/)[0];
                 var inap = parseFloat($('select[name="items[' + index + '][inap]"]').val()) || 0;
                 totalInap += uangMalam * permalam * inap;
             });
@@ -339,6 +338,7 @@
 
             $('#jumlah').val(grandTotal);
         }
+
     });
 </script>
 
@@ -352,32 +352,6 @@
     } else {
         alert("Terjadi kesalahan saat menghitung inap per malam.");
     }
-</script>
-
-<!-- add remove button -->
-<script>
-    $(document).ready(function() {
-        let fieldIndex = 1;
-        $('#add-field').click(function() {
-            $('#input-fields-container').append(
-                `<div class="input-group mb-3">
-                        <input type="text" name="items[${fieldIndex}][permalam]" class="form-control" placeholder="Permalam">
-                        <select name="items[${fieldIndex}][inap]" class="form-control">
-                            <option value="1">Full</option>
-                            <option value="0.3">30%</option>
-                        </select>
-                        <div class="input-group-append">
-                            <button type="button" class="btn btn-danger remove-field"><i class="fas fa-trash"></i></button>
-                        </div>
-                    </div>`
-            );
-            fieldIndex++;
-        });
-
-        $(document).on('click', '.remove-field', function() {
-            $(this).closest('.input-group').remove();
-        });
-    });
 </script>
 @endsection
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Sppd;
 use App\Http\Controllers\Controller;
+use App\Models\Pegawai;
 
 class CetaksppdController extends Controller
 {
@@ -81,12 +82,28 @@ class CetaksppdController extends Controller
             abort(404);
         }
 
-        // dd(Sppd::with('rincian.inaps')->where('id', $id)->first());
-
         return view('layouts.cetak_sppd.cetak_rincian', [
             'tittle' => 'Cetak Rincian',
-            'sppds' => Sppd::with('rincian.inaps')->where('id', $id)->first(),
-            'kabans' => Sppd::with('memerintahPegawai')->find($id)
+            'sppds' => Sppd::with('rincian.inaps', 'bbm')->where('id', $id)->first(),
+            'kabans' => Sppd::with('memerintahPegawai')->find($id),
+            'bendahara' => Pegawai::where('jab_nama_jabatan', 'Bendahara')->get(),
+            'verifikator' => Pegawai::where('jab_nama_jabatan', 'Analis Keuangan Pusat dan Daeerah')->get(),
+        ]);
+    }
+
+    public function cetak_rincianprov($id)
+    {
+        $sppd = Sppd::find($id);
+        if (!$sppd || $sppd->id != $id) {
+            abort(404);
+        }
+
+        return view('layouts.cetak_sppd.cetak_rincianprov', [
+            'tittle' => 'Cetak Rincian Provinsi',
+            'sppds' => Sppd::with('rincianProv.inaps', 'bbm')->where('id', $id)->first(),
+            'kabans' => Sppd::with('memerintahPegawai')->find($id),
+            'bendahara' => Pegawai::where('jab_nama_jabatan', 'Bendahara')->get(),
+            'verifikator' => Pegawai::where('jab_nama_jabatan', 'Analis Keuangan Pusat dan Daeerah')->get(),
         ]);
     }
 }

@@ -81,6 +81,7 @@
                                             {{ $message }}
                                         </div>
                                         @enderror
+                                        <span class="text-danger text-xs font-thin">* Jumlah biaya transportasi Pergi-Pulang (PP)</span>
                                     </div>
                                 </div>
 

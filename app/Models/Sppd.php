@@ -85,6 +85,11 @@ class Sppd extends Model
         return $this->hasMany(RincianBiaya::class, 'sppd_id', 'id');
     }
 
+    public function rincianProv(): hasMany
+    {
+        return $this->hasMany(RincianProv::class, 'sppd_id', 'id');
+    }
+
     public function bbm(): BelongsTo
     {
         return $this->belongsTo(BiayaBbm::class, 'biaya_bbm_id', 'id');

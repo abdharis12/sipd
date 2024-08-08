@@ -21,6 +21,7 @@ use App\Http\Controllers\KotaController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RincianBiayaController;
+use App\Http\Controllers\RincianProvController;
 use App\Http\Controllers\SuratKeluarController;
 use App\Http\Controllers\SuratMasukController;
 use App\Http\Controllers\UpdatePasswordController;
@@ -65,24 +66,24 @@ Route::middleware(['auth'])->group(function () {
     // Route Master Rincian
     Route::middleware(['role:admin'])->group(function () {
         Route::resource('/sppd.rincian_biaya', RincianBiayaController::class);
+        Route::resource('/sppd.rincian_prov', RincianProvController::class);
         Route::resource('/acuan_biaya', AcuanBiayaController::class);
         Route::resource('/acuan_transportasi', AcuanTransportasiController::class);
         Route::resource('/bbm', BiayabbmController::class);
         Route::resource('/penginapan', BiayapenginapanController::class);
+
+        // Route Lainnya
+        Route::resource('/kota', KotaController::class);
     });
 
     // Route SPPD
     Route::resource('/sppd', SppdController::class);
-
     // Route Dasar yg terintegrasi dengan Route SPPD
     Route::resource('/sppd.dasar', DasarController::class);
-
     // Route Pengikut yg terintegrasi dengan Route SPPD
     Route::resource('/sppd.pengikut', PengikutController::class);
-
     // Route Diperintah yg terintegrasi dengan Route SPPD
     Route::resource('/sppd.diperintah', DiperintahController::class);
-
     // Route Dasar Hukum
     Route::resource('/dasar_hukum', DasarHukumController::class);
 
@@ -92,6 +93,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('cetak_surat/sppd/{id}', [CetaksppdController::class, 'cetak_sppd'])->name('cetak_sppd');
     Route::get('cetak_surat/lampiran/{id}', [CetaksppdController::class, 'cetak_lampiran'])->name('cetak_lampiran');
     Route::get('cetak_surat/rincian/{id}', [CetaksppdController::class, 'cetak_rincian'])->name('cetak_rincian');
+    Route::get('cetak_surat/rincian_prov/{id}', [CetaksppdController::class, 'cetak_rincianprov'])->name('cetak_rincianprov');
 
     // Route Laporan SPPD
     Route::get('/laporan', [LaporanController::class, 'laporan'])->name('laporan');
@@ -100,9 +102,6 @@ Route::middleware(['auth'])->group(function () {
     // Route Surat Masuk dan Surat Keluar
     Route::resource('/surat_masuk', SuratMasukController::class);
     Route::resource('/surat_keluar', SuratKeluarController::class);
-
-    // Route Lainnya
-    Route::resource('/kota', KotaController::class);
 });
 
 Auth::routes();

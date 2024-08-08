@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('rincian_provs', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('sppd_id')->constrained('sppds')->onDelete('cascade');
+            $table->foreignId('acuan_transportasi_id')->constrained('acuan_transportasis')->onDelete('cascade');
+            $table->string('nama');
+            $table->string('golongan');
+            $table->string('no_rek')->nullable();
+            $table->string('kode_rek_kegiatan');
+            $table->string('gol_perjalanan_dinas');
+            $table->bigInteger('uang_harian');
+            $table->integer('selama_hari');
+            $table->bigInteger('total_uang_harian');
+            $table->string('tingkat_jabatan');
+            $table->bigInteger('uang_malam');
+            $table->bigInteger('malam_inap');
+            $table->bigInteger('total_inap');
+            $table->bigInteger('jumlah');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('rincian_provs');
+    }
+};
