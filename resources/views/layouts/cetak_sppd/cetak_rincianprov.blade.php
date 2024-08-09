@@ -80,8 +80,16 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @php $iteration = 0; @endphp
-                                    @forelse ($sppds->rincianProv as $item)
+                                    @if ($sppds->rincianProv->isEmpty())
+                                        <tr>
+                                            <td colspan="8" style="text-align: center">Tidak ada rincian perjalanan dinas yang tersedia.</td>
+                                        </tr>
+                                    @else
+                                    @php
+                                        $iteration = 0;
+                                        $grandtotal = 0;
+                                    @endphp
+                                    @foreach ($sppds->rincianProv as $item)
                                     @php $iteration++; @endphp
                                     <tr>
                                         <td>{{ $iteration }}</td>
@@ -103,6 +111,17 @@
                                         <td colspan="5"><b>Penginapan</b></td>
                                         <td>
                                             <b>{{ Str::rp($item->total_inap) }}</b>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Row Transportasi -->
+                                    <tr></tr>
+                                        <td></td>
+                                        <td colspan="5">
+                                            Biaya {{ $item->transport->jenis_transportasi }} {{ $item->transport->kota_asal }} - {{ $item->transport->kota_id }} (PP) x 1 (Satu) Orang x {{ Str::rp($item->transport->biaya_transportasi) }},-
+                                        </td>
+                                        <td>
+                                            <b>{{ Str::rp($item->transport->biaya_transportasi) }}</b>
                                         </td>
                                     </tr>
 
@@ -144,20 +163,22 @@
                                     <tr>
                                         <td></td>
                                         <td colspan="5"><b>Jumlah</b></td>
-                                        <td><b>{{ Str::rp($item->jumlah) }}</b></td>
+                                        <td>
+                                            <b>{{ Str::rp($item->jumlah) }}</b>
+                                        </td>
                                     </tr>
                                     @php
-                                    // Menghitung total_uang_harian dari rincian
-                                    $totalUangHarian = $item->sum('total_uang_harian');
-                                    // Menghitung total_inap dari rincian
-                                    $totalInap = $item->sum('total_inap');
+                                    // Menghitung total jumlah
+                                    $totalJum = $item->sum('jumlah');
+
                                     // Menghitung grand total
-                                    $grandtotal = $totalUangHarian + $totalInap + $sppds->bbm->biaya;
+                                    $grandtotal = $totalJum + $sppds->bbm->biaya;
                                     @endphp
+                                    @endforeach
                                     <tr>
                                         @php $iteration++; @endphp
                                         <td>{{ $iteration }}</td>
-                                        <td colspan="5">Biaya Kendaraan Dinas Muara Enim - {{ $sppds->tempat_tujuan }}, {{ $sppds->bbm->liter }} x {{ Str::rp($sppds->bbm->harga_bbm) }}</td>
+                                        <td colspan="5">Biaya Kendaraan Dinas Muara Enim - {{ $sppds->bbm->kota_tujuan }}, {{ $sppds->bbm->liter }} x {{ Str::rp($sppds->bbm->harga_bbm) }}</td>
                                         <td><b>{{ Str::rp($sppds->bbm->biaya) }}</b></td>
                                         <td></td>
                                     </tr>
@@ -169,14 +190,9 @@
                                             <b>{{ Str::rp($grandtotal) }}</b>
                                         </td>
                                     </tr>
-                                    @empty
-                                    <tr>
-                                        <td colspan="8" class="text-center">Data tidak ditemukan.</td>
-                                    </tr>
-                                    @endforelse
+                                    @endif
                                 </tbody>
                             </table>
-
 
                             <div class="row mt-3">
                                 <div class="col-md-4">

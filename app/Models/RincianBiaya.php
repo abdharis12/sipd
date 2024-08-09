@@ -28,9 +28,4 @@ class RincianBiaya extends Model
     {
         return $this->hasMany(Inap::class, 'rincian_biaya_id', 'id');
     }
-
-    public function transport(): HasMany
-    {
-        return $this->hasMany(AcuanTransportasi::class, 'rincian_biaya_id', 'id');
-    }
 }

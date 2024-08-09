@@ -42,7 +42,6 @@
                     <div class="card" id="dataToPrint">
                         <!-- /.card-header -->
                         <div class="card-body">
-
                             <table class="table table-borderless mt-4">
                                 <tr>
                                     <td colspan="3" style="text-align: center"><b>RINCIAN PERJALANAN DINAS</b></td>
@@ -80,7 +79,15 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @php $iteration = 0; @endphp
+                                    @if ($sppds->rincian->isEmpty())
+                                        <tr>
+                                            <td colspan="8" style="text-align: center">Tidak ada rincian perjalanan dinas yang tersedia.</td>
+                                        </tr>
+                                    @else
+                                    @php
+                                        $iteration = 0;
+                                        $grandtotal = 0;
+                                    @endphp
                                     @foreach ($sppds->rincian as $item)
                                     @php $iteration++; @endphp
                                     <tr>
@@ -154,10 +161,11 @@
                                     // Menghitung grand total
                                     $grandtotal = $totalUangHarian + $totalInap + $sppds->bbm->biaya;
                                     @endphp
+                                    @endforeach
                                     <tr>
                                         @php $iteration++; @endphp
                                         <td>{{ $iteration }}</td>
-                                        <td colspan="5">Biaya Kendaraan Dinas Muara Enim - {{ $sppds->tempat_tujuan }}, {{ $sppds->bbm->liter }} x {{ Str::rp($sppds->bbm->harga_bbm) }}</td>
+                                        <td colspan="5">Biaya Kendaraan Dinas Muara Enim - {{ $sppds->bbm->kota_tujuan }}, {{ $sppds->bbm->liter }} x {{ Str::rp($sppds->bbm->harga_bbm) }}</td>
                                         <td><b>{{ Str::rp($sppds->bbm->biaya) }}</b></td>
                                         <td></td>
                                     </tr>
@@ -169,10 +177,9 @@
                                             <b>{{ Str::rp($grandtotal) }}</b>
                                         </td>
                                     </tr>
-                                    @endforeach
+                                    @endif
                                 </tbody>
                             </table>
-
 
                             <div class="row mt-3">
                                 <div class="col-md-4">
@@ -230,6 +237,7 @@
                                         </tr>
                                     </table>
                                 </div>
+
                                 <div class="col-md-4">
                                     <table class="table table-borderless">
                                         <tr>
@@ -269,20 +277,14 @@
                                 </div>
                             </div>
 
-                        </div>
-                        <!-- /.card-body -->
-                    </div>
-                    <!-- /.card -->
-                </div>
-                <!-- /.col -->
-            </div>
-            <!-- /.row -->
-        </div>
-        <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-</div>
-<!-- /.content-wrapper -->
+                        </div><!-- /.card-body -->
+                    </div><!-- /.card -->
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </section><!-- /.content -->
+</div><!-- /.content-wrapper -->
+
 
 <script>
     function printData() {

@@ -58,9 +58,9 @@
                                         <td>{{ $sppd->tempat_tujuan }}</td>
                                         <td>{{ $sppd->kegiatan_kode_rek }}</td>
                                         <td>
-                                            <a href="{{ route('cetak_spt', $sppd->id) }}" class="btn btn-xs btn-success mb-1"><i class="fa fa-print mr-1"></i> Cetak SPT</a><br>
+                                            <a href="{{ route('cetak_spt', $sppd->id) }}" class="btn btn-xs btn-success mb-1"><i class="fa fa-print mr-1"></i> Cetak SPT</a>
                                             <a href="{{ route('cetak_sppd', $sppd->id) }}" class="btn btn-xs btn-warning mb-1 text-dark"><i class="fa fa-print mr-1"></i> Cetak SPPD</a>
-                                            <a href="{{ route('cetak_lampiran', $sppd->id) }}" class="btn btn-xs btn-danger mb-1"><i class="fa fa-print mr-1"></i> Cetak Lampiran</a>
+                                            <a href="{{ route('cetak_lampiran', $sppd->id) }}" class="btn btn-xs btn-danger mb-1"><i class="fa fa-print mr-1"></i> Cetak Lampiran</a><br>
                                             <a href="{{ route('cetak_rincian', $sppd->id) }}" class="btn btn-xs btn-info mb-1"><i class="fa fa-print mr-1"></i> Cetak Rincian</a>
                                             <a href="{{ route('cetak_rincianprov', $sppd->id) }}" class="btn btn-xs bg-primary mb-1"><i class="fa fa-print mr-1"></i> Cetak Rincian Provinsi</a>
                                         </td>

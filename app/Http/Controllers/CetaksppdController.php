@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Sppd;
 use App\Http\Controllers\Controller;
 use App\Models\Pegawai;
+use Illuminate\Support\Facades\DB;
 
 class CetaksppdController extends Controller
 {
@@ -100,10 +101,10 @@ class CetaksppdController extends Controller
 
         return view('layouts.cetak_sppd.cetak_rincianprov', [
             'tittle' => 'Cetak Rincian Provinsi',
-            'sppds' => Sppd::with('rincianProv.inaps', 'bbm')->where('id', $id)->first(),
+            'sppds' => Sppd::with('rincianProv.inaps', 'bbm', 'rincianProv.transport')->where('id', $id)->first(),
             'kabans' => Sppd::with('memerintahPegawai')->find($id),
             'bendahara' => Pegawai::where('jab_nama_jabatan', 'Bendahara')->get(),
-            'verifikator' => Pegawai::where('jab_nama_jabatan', 'Analis Keuangan Pusat dan Daeerah')->get(),
+            'verifikator' => Pegawai::where('jab_nama_jabatan', 'Analis Keuangan Pusat dan Daeerah')->get()
         ]);
     }
 }

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AcuanTransportasi extends Model
@@ -13,9 +12,9 @@ class AcuanTransportasi extends Model
     protected $guarded = ['id'];
     protected $table = 'acuan_transportasis';
 
-    public function rincian(): BelongsTo
+    public function rincian(): HasMany
     {
-        return $this->belongsTo(RincianBiaya::class, 'rincian_biaya_id', 'id');
+        return $this->hasMany(RincianProv::class, 'acuan_transportasi_id', 'id');
     }
 
     public function kota(): HasMany
