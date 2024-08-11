@@ -26,7 +26,7 @@
                             <div class="form-group col-md-6">
                                 <label for="tanggal_surat">Tanggal *</label>
                                 <div class="input-group">
-                                    <input type="text" id="tanggal_surat" name="tanggal_surat" class="my-form-control @error('tanggal_surat') is-invalid @enderror" value="{{ old ('tanggal_surat') }}">
+                                    <input type="text" id="tanggal_surat" name="tanggal_surat" class="form-control @error('tanggal_surat') is-invalid @enderror" value="{{ old ('tanggal_surat') }}">
                                     <div class="input-group-append">
                                         <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                     </div>
