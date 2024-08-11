@@ -286,6 +286,12 @@
             $('#tanggal_surat').datepicker({
                 dateFormat: 'yy/m/d',
             });
+            $('#tgl_awal').datepicker({
+                dateFormat: 'yy/m/d',
+            });
+            $('#tgl_akhir').datepicker({
+                dateFormat: 'yy/m/d',
+            });
         });
     </script>
 
