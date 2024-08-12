@@ -136,32 +136,39 @@
         });
     </script>
 
-    <!-- sweat alert 2 -->
-    <script>
-        $(".swal-confirm").click(function(e) {
-            id = e.target.dataset.id;
+      <!-- sweat alert 2 -->
+      <script>
+        function initializeSweetAlert() {
+             $(document).on('click', '.swal-confirm', function(e) {
+                 e.preventDefault();
 
-            Swal.fire({
-                title: 'Apakah anda yakin?',
-                text: "Anda akan menghapus data ini!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Ya, Hapus!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    Swal.fire(
-                        'Terhapus!',
-                        'data berhasil dihapus!.',
-                        'success'
-                    )
-                    $(`#delete${id}`).submit();
-                }
-            });
+                 var formId = $(this).data('id');
+                 Swal.fire({
+                     title: 'Apakah Anda yakin?',
+                     text: "Data yang dihapus tidak dapat dikembalikan!",
+                     icon: 'warning',
+                     showCancelButton: true,
+                     confirmButtonColor: '#3085d6',
+                     cancelButtonColor: '#d33',
+                     confirmButtonText: 'Ya, hapus!'
+                 }).then((result) => {
+                     if (result.isConfirmed) {
+                         $('#delete' + formId).submit();
+                     }
+                 });
+             });
+         }
 
-        });
-    </script>
+         // Inisialisasi pada saat dokumen siap
+         $(document).ready(function() {
+             initializeSweetAlert();
+         });
+
+         // Re-inisialisasi jika ada event resize atau lainnya
+         $(window).resize(function() {
+             initializeSweetAlert();
+         });
+     </script>
 
     <!-- Alert Success toast and Error -->
     <script>
